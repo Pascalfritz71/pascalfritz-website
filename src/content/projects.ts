@@ -275,7 +275,7 @@ export const projects: Project[] = [
     cutoutAlt: { en: "The fan car from the side", de: "Das Fan-Car von der Seite" },
     facts: [
       { value: same("Fusion 360"), label: { en: "design", de: "Konstruktion" } },
-      { value: { en: "3D printing", de: "3D-Druck" }, label: { en: "duct, cage", de: "Kanal, Käfig" } },
+      { value: { en: "3D printing", de: "3D-Druck" }, label: { en: "floor, duct", de: "Boden, Kanal" } },
     ],
     page: {
       intro: [
