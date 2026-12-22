@@ -177,7 +177,7 @@ export default async function KartPage() {
           <Eyebrow>{k.overviewLabel}</Eyebrow>
           <h2 className="type-h2">{k.overviewTitle}</h2>
         </Container>
-        <div className="relative mx-auto mt-6 h-[24rem] max-w-[72rem] sm:h-[34rem] lg:h-[38rem]">
+        <div className="relative mx-auto mt-6 h-[24rem] max-w-[80rem] [mask-image:radial-gradient(ellipse_70%_75%_at_50%_55%,black_62%,transparent_100%)] sm:h-[34rem] lg:h-[38rem]">
           <KartViewer
             modelUrl={site.modelUrl}
             modelRotation={site.modelRotation}
