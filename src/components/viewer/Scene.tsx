@@ -36,7 +36,7 @@ export type SceneProps = {
 const TARGET = new Vector3(-0.02, 0.24, 0);
 const END = new Vector3(2.1, 0.56, 1.8);
 const START = new Vector3(3.3, 0.32, 0.2);
-const HORIZON = "#2a2c31"; // colour the floor fades into, matches the dark section behind the viewer
+const HORIZON = "#222327"; // colour the floor fades into, matches the dark section behind the viewer
 const KART_LENGTH = 1.4; // metres, the real model is scaled to this
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -219,7 +219,7 @@ function RetroFloor() {
     <>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, 0]}>
         <planeGeometry args={[80, 80]} />
-        <meshBasicMaterial color="#1d1e22" />
+        <meshBasicMaterial color="#1f2023" />
       </mesh>
       <Grid
         position={[0, 0.001, 0]}

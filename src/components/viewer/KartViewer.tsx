@@ -76,7 +76,7 @@ export function KartViewer(props: {
           onClick={() => setPlaying(true)}
           disabled={playing}
           aria-pressed={playing}
-          className="absolute top-4 right-4 z-30 flex items-center gap-2 rounded-md border-[1.5px] border-fg bg-night/70 px-3.5 py-2 text-label font-[760] tracking-[0.04em] text-fg uppercase transition-colors hover:bg-fg hover:text-night disabled:cursor-default disabled:border-accent disabled:text-accent disabled:hover:bg-night/70"
+          className="absolute top-4 right-[11%] z-30 flex items-center gap-2 rounded-md border-[1.5px] border-fg bg-night/70 px-3.5 py-2 text-label font-[760] tracking-[0.04em] text-fg uppercase transition-colors hover:bg-fg hover:text-night disabled:cursor-default disabled:border-accent disabled:text-accent disabled:hover:bg-night/70"
         >
           <svg aria-hidden viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M1 8c1.2 0 1.2-3 2.5-3S5 11 6.3 11 7.7 5 9 5s1.3 6 2.6 6S13.8 8 15 8" />
