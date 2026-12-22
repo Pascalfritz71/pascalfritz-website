@@ -126,7 +126,7 @@ export const projects: Project[] = [
       en: "An extra brake caliper for a hydraulic handbrake on the rear axle, with a bracket I designed for the hub carrier.",
       de: "Eigener Bremssattel für die Handbremse an der Hinterachse, mit selbst konstruiertem Halter am Radträger.",
     },
-    cutout: "/images/projects/mx5-handbrake.webp",
+    cutout: "/images/projects/mx5-handbrake-v2.webp",
     cutoutAlt: { en: "CAD model of the rear axle with the extra brake caliper", de: "CAD-Modell der Hinterachse mit zusätzlichem Bremssattel" },
     facts: [
       { value: same("Fusion 360"), label: { en: "design", de: "Konstruktion" } },
@@ -266,7 +266,6 @@ export const projects: Project[] = [
     slug: "fan-car",
     name: same("Fan-Car"),
     category: "model",
-    year: same("2024"),
     summary: {
       en: "RC car with a fan that sucks the air from under the floor and presses the car onto the road.",
       de: "RC-Auto, bei dem ein Lüfter die Luft unter dem Boden absaugt und das Auto auf die Fahrbahn drückt.",

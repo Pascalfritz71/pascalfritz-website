@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { Hotspot } from "./Scene";
 
 // Some browsers have WebGL switched off (e.g. hardware acceleration disabled on a work laptop).
@@ -42,7 +42,8 @@ export function KartViewer(props: {
   const [playing, setPlaying] = useState(false);
   const webgl = useSyncExternalStore(subscribeNothing, hasWebgl, () => true);
 
-  // Only draw frames while the viewer is on screen
+  // Only draw frames while the viewer is on screen and no assembly popup covers it
+  const behindPopup = /\/projects\/ekart\/[^/]+$/.test(usePathname());
   const box = useRef<HTMLDivElement>(null);
   const [onScreen, setOnScreen] = useState(true);
   useEffect(() => {
@@ -65,8 +66,8 @@ export function KartViewer(props: {
     <div ref={box} className="absolute inset-0">
       <Scene
         {...sceneProps}
-        running={onScreen}
-        onNavigate={(href) => router.push(href)}
+        running={onScreen && !behindPopup}
+        onNavigate={(href) => router.push(href, { scroll: false })}
         suspensionPlaying={playing}
         onSuspensionDone={() => setPlaying(false)}
       />

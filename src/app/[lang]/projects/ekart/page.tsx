@@ -200,9 +200,9 @@ export default async function KartPage() {
           <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {components.map((c) => (
               <li key={c.slug}>
-                <Link href={`${base}/${c.slug}`} className="lift group flex h-full flex-col overflow-hidden rounded-card bg-panel">
+                <Link href={`${base}/${c.slug}`} scroll={false} className="lift group flex h-full flex-col overflow-hidden rounded-card bg-panel">
                   <span className="stage-tile relative block aspect-[4/3]">
-                    <Image src={`/images/${c.slug}/cad-cut.webp`} alt="" fill sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" className="cutout object-contain px-[18%] py-[10%]" />
+                    <Image src={`/images/${c.slug}/cad-dark.webp`} alt="" fill sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" className="cutout object-contain px-[18%] py-[10%]" />
                     <span className="type-label absolute top-3 left-3.5 !text-cad">{c.pos}</span>
                     <span className="absolute right-3 bottom-3 block aspect-[4/3] w-[30%] overflow-hidden rounded-md border-[3px] border-panel">
                       <Image src={c.tilePhoto} alt="" fill sizes="90px" className="object-cover" />

@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+export default async function RootLayout({ children, modal }: LayoutProps<"/[lang]">) {
   const { locale, dict } = await getDictionary();
 
   return (
@@ -61,6 +61,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {children}
         </main>
         <SiteFooter locale={locale} dict={dict} />
+        {/* Assembly popup when a tile or a number in the 3D viewer was clicked */}
+        {modal}
       </body>
     </html>
   );
