@@ -234,6 +234,7 @@ export const projects: Project[] = [
         { src: "/images/compcorde/top-full.jpg", caption: { en: "Chassis from above", de: "Chassis von oben" } },
         { src: "/images/compcorde/side.jpg", caption: { en: "From the side with wheels", de: "Von der Seite mit Rädern" } },
         { src: "/images/compcorde/gearbox.jpg", caption: { en: "Gearbox and rear axle", de: "Getriebe und Hinterachse" } },
+        { src: "/images/compcorde/prototype.jpg", caption: { en: "Early prototype with a printed cage", de: "Früher Prototyp mit gedrucktem Käfig" } },
       ],
       video: {
         id: "iUgmbJDGN5k",
@@ -283,8 +284,8 @@ export const projects: Project[] = [
           de: "Inspiriert von den Fan-Cars im Motorsport: Ein Lüfter am Heck saugt die Luft unter dem Boden ab. Der Unterdruck darunter drückt das Auto auf die Fahrbahn und gibt Grip, auch ohne Tempo.",
         },
         {
-          en: "Floor, air duct and cage are my own design in Fusion 360 and 3D-printed.",
-          de: "Boden, Luftkanal und Käfig habe ich selbst in Fusion 360 konstruiert und 3D-gedruckt.",
+          en: "Floor and air duct are my own design in Fusion 360 and 3D-printed.",
+          de: "Boden und Luftkanal habe ich selbst in Fusion 360 konstruiert und 3D-gedruckt.",
         },
       ],
       highlights: [
@@ -299,23 +300,14 @@ export const projects: Project[] = [
         {
           title: { en: "Designed as a whole in CAD", de: "Komplett im CAD konstruiert" },
           body: {
-            en: "Chassis, duct and cage modelled together, so everything fits before the first print.",
-            de: "Chassis, Kanal und Käfig zusammen modelliert, so passt alles schon vor dem ersten Druck.",
+            en: "Chassis and duct modelled together, so everything fits before the first print.",
+            de: "Chassis und Kanal zusammen modelliert, so passt alles schon vor dem ersten Druck.",
           },
           image: "/images/fan-car/cad.jpg",
-        },
-        {
-          title: { en: "Printed cage", de: "Gedruckter Käfig" },
-          body: {
-            en: "A tube-frame cage in the style of a race car, printed in one piece.",
-            de: "Ein Käfig im Stil eines Rennwagen-Rohrrahmens, in einem Stück gedruckt.",
-          },
-          image: "/images/fan-car/cage.jpg",
         },
       ],
       gallery: [
         { src: "/images/fan-car/cad-top.jpg", caption: { en: "Duct in CAD", de: "Kanal im CAD" } },
-        { src: "/images/fan-car/cad-cage.jpg", caption: { en: "Cage in CAD", de: "Käfig im CAD" } },
         { src: "/images/fan-car/cad-duct.jpg", caption: { en: "Floor and duct", de: "Boden und Kanal" } },
       ],
     },
@@ -373,6 +365,12 @@ export const projects: Project[] = [
         { src: "/images/prc3/three-quarter.jpg", caption: { en: "From the front at an angle", de: "Schräg von vorne" } },
         { src: "/images/prc3/side.jpg", caption: { en: "From the side", de: "Von der Seite" } },
         { src: "/images/prc3/pair.jpg", caption: { en: "Two versions side by side", de: "Zwei Versionen nebeneinander" } },
+      ],
+      links: [
+        {
+          label: { en: "Files on Cults3D", de: "Dateien auf Cults3D" },
+          url: "https://cults3d.com/de/modell-3d/spiel/prc-3-1-24-rwd-drift-car-mini-z",
+        },
       ],
     },
   },
