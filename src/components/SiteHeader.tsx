@@ -20,7 +20,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           </ul>
           <LanguageSwitch label={dict.nav.switchTo} ariaLabel={dict.nav.switchLabel} />
           {owner.cv ? (
-            <a href={owner.cv} className="rounded-md bg-fg px-3.5 py-2 text-label font-[760] tracking-[0.04em] text-night uppercase">
+            <a href={owner.cv} target="_blank" className="rounded-md bg-fg px-3.5 py-2 text-label font-[760] tracking-[0.04em] text-night uppercase">
               {dict.nav.cv}
             </a>
           ) : (

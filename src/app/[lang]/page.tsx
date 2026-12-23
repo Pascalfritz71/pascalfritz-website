@@ -81,7 +81,7 @@ export default async function Home() {
           <div className="flex flex-wrap gap-3">
             <Link href={`/${locale}/contact`} className="btn">{dict.nav.contact}</Link>
             {owner.cv && (
-              <a href={owner.cv} className="btn-outline" download>
+              <a href={owner.cv} target="_blank" className="btn-outline">
                 {dict.nav.cv}
               </a>
             )}

@@ -7,7 +7,7 @@ export const owner = {
   email: "pascalfritz71@gmail.com",
   linkedin: "https://www.linkedin.com/in/pascal-fritz-84b270257/" as string | null,
   /** Your CV as a PDF in public/, e.g. "/lebenslauf.pdf". null hides the CV buttons. */
-  cv: null as string | null,
+  cv: "/CV_Pascal_Fritz_EN.pdf" as string | null,
   portrait: "/images/projects/portrait.webp",
 };
 
