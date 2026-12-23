@@ -17,7 +17,13 @@ export type Project = {
   /** Two or three figures on the cards and the stage */
   facts: Fact[];
   /** The project in the big banner on the home page. Give it to your latest or largest project, only one at a time. */
-  banner?: { image: string; alt: L; video?: string };
+  banner?: {
+    image: string;
+    alt: L;
+    video?: string;
+    /** Figures on leader lines around the cut-out: label position x/y and the point it points at tx/ty, in % of the picture box */
+    leaders?: { value: L; label: L; x: number; y: number; tx: number; ty: number }[];
+  };
   page?: ProjectPage;
 };
 
@@ -55,6 +61,12 @@ export const projects: Project[] = [
       image: "/images/workshop/kart-hero.jpg",
       alt: { en: "The finished electric go-kart in the workshop, headlight on", de: "Das fertige Elektro-Go-Kart in der Werkstatt, Scheinwerfer an" },
       video: "/projects/ekart#video",
+      leaders: [
+        { value: same("52 km/h"), label: { en: "measured", de: "gemessen" }, x: 22, y: 38, tx: 32, ty: 52 },
+        { value: same("50 kW"), label: { en: "peak power", de: "Spitzenleistung" }, x: 78, y: 28, tx: 64, ty: 44 },
+        { value: same("Full Suspension"), label: { en: "on all four wheels", de: "an allen vier Rädern" }, x: 80, y: 80, tx: 70, ty: 63 },
+        { value: same("≈ 600"), label: { en: "CAD parts", de: "CAD-Teile" }, x: 22, y: 78, tx: 36, ty: 70 },
+      ],
     },
   },
   {

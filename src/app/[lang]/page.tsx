@@ -51,6 +51,20 @@ export default async function Home() {
   const { locale, dict } = await getDictionary();
   const featured = projects.find((p) => p.banner) ?? projects[0];
   const banner = featured.banner;
+  // Figures around the cut-out: the banner's own, or the project's facts on standard positions
+  const spots = [
+    { x: 22, y: 40, tx: 32, ty: 54 },
+    { x: 78, y: 30, tx: 66, ty: 46 },
+    { x: 78, y: 74, tx: 70, ty: 66 },
+  ];
+  const leaders = (banner?.leaders ?? featured.facts.slice(0, 3).map((f, i) => ({ ...f, ...spots[i] }))).map((l) => ({
+    value: l.value[locale],
+    label: l.label[locale],
+    x: l.x,
+    y: l.y,
+    tx: l.tx,
+    ty: l.ty,
+  }));
 
   return (
     <>
@@ -74,12 +88,8 @@ export default async function Home() {
 
       {/* Banner with the latest or largest project: cut out on the stage, figures on leader lines */}
       {banner && (
-        <section className="stage overflow-hidden border-t border-line pt-14 sm:pt-16">
-          <div className="px-5 text-center">
-            <p className="type-label !text-cad">{dict.home.latest}</p>
-            <h2 className="type-display mx-auto mt-3 max-w-[16ch]">{featured.name[locale]}</h2>
-            <p className="mx-auto mt-4 max-w-[40rem] text-lead text-fg-soft">{featured.summary[locale]}</p>
-          </div>
+        <section className="stage overflow-hidden border-t border-line pt-12">
+          <h2 className="type-h2 px-5 text-center text-[clamp(1.5rem,2.6vw,2.25rem)]">{featured.name[locale]}</h2>
           <Link
             href={projectHref(featured.slug, locale)}
             {...newTab}
@@ -97,23 +107,13 @@ export default async function Home() {
               sizes="(min-width: 1024px) 640px, 75vw"
               className="cutout absolute top-[52%] left-1/2 w-[54%] -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none max-md:w-[72%]"
             />
-            <Leaders
-              items={featured.facts.slice(0, 3).map((f, i) => ({
-                value: f.value[locale],
-                label: f.label[locale],
-                ...[
-                  { x: 22, y: 40, tx: 32, ty: 54 },
-                  { x: 78, y: 30, tx: 66, ty: 46 },
-                  { x: 78, y: 74, tx: 70, ty: 66 },
-                ][i],
-              }))}
-            />
+            <Leaders items={leaders} />
           </Link>
-          <dl className="mx-auto grid max-w-[44rem] grid-cols-3 gap-4 px-5 text-center xl:hidden">
-            {featured.facts.slice(0, 3).map((f) => (
-              <div key={f.label.en} className="flex flex-col-reverse">
-                <dt className="text-small text-fg-soft">{f.label[locale]}</dt>
-                <dd className="text-[1.375rem] leading-tight font-[800] uppercase [font-stretch:110%]">{f.value[locale]}</dd>
+          <dl className="mx-auto grid max-w-[56rem] grid-cols-2 gap-4 px-5 text-center md:grid-cols-4 xl:hidden">
+            {leaders.map((l) => (
+              <div key={l.label} className="flex flex-col-reverse">
+                <dt className="text-small text-fg-soft">{l.label}</dt>
+                <dd className="text-[1.375rem] leading-tight font-[800] uppercase [font-stretch:110%]">{l.value}</dd>
               </div>
             ))}
           </dl>
