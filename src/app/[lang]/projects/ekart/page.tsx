@@ -98,8 +98,8 @@ export default async function KartPage() {
             ]}
           />
         </div>
-        {/* On phones the figures sit below the kart instead of on leader lines */}
-        <dl className="mx-5 grid grid-cols-2 gap-4 md:hidden">
+        {/* Below 1280 px the figures sit below the kart instead of on leader lines */}
+        <dl className="mx-auto grid max-w-[56rem] grid-cols-2 gap-4 px-5 md:grid-cols-4 md:text-center xl:hidden">
           {k.leaders.map((l) => (
             <div key={l.label}>
               <dd className="text-[1.375rem] leading-tight font-[800] uppercase [font-stretch:110%]">{l.value}</dd>

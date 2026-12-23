@@ -1,10 +1,10 @@
 /**
  * Figures on thin leader lines pointing at a spot on the vehicle picture.
- * x/y: where the label sits, tx/ty: the point it points at, all in % of the box. Hidden on phones.
+ * x/y: where the label sits, tx/ty: the point it points at, all in % of the box. Shown from 1280 px; narrower screens show the figures as a row below the picture instead.
  */
 export function Leaders({ items }: { items: { value: string; label: string; x: number; y: number; tx: number; ty: number }[] }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 max-md:hidden">
+    <div aria-hidden className="pointer-events-none absolute inset-0 max-xl:hidden">
       <svg className="absolute inset-0 size-full overflow-visible">
         {items.map((l) => {
           const right = l.x > 50;

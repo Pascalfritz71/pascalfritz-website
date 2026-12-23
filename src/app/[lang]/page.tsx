@@ -5,6 +5,7 @@ import { defence, home, owner } from "@/content/portfolio";
 import { projects, projectHref, type Project } from "@/content/projects";
 import type { Locale } from "@/i18n/config";
 import { Chevron, Container, Eyebrow, Stripes } from "@/components/ui";
+import { Leaders } from "@/components/Leaders";
 
 const newTab = { target: "_blank" } as const;
 
@@ -71,26 +72,57 @@ export default async function Home() {
         </Container>
       </section>
 
-      {/* Banner with the latest or largest project, full width like a car maker's home page */}
+      {/* Banner with the latest or largest project: cut out on the stage, figures on leader lines */}
       {banner && (
-        <section className="theme-dark relative isolate flex min-h-[34rem] items-end overflow-hidden sm:min-h-[44rem] lg:h-[min(52rem,88vh)]">
-          <Image src={banner.image} alt={banner.alt[locale]} fill preload sizes="100vw" className="-z-10 object-cover object-[50%_60%]" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(18_19_22/0.94)_0%,rgb(18_19_22/0.72)_34%,rgb(18_19_22/0.12)_66%,rgb(18_19_22/0)_100%)] max-sm:bg-[linear-gradient(to_top,rgb(18_19_22/0.95)_0%,rgb(18_19_22/0.82)_55%,rgb(18_19_22/0.2)_85%)]" />
-          <Container className="w-full pb-12 text-center sm:pb-16">
-            <p className="type-label !text-paper">{dict.home.latest}</p>
-            <h2 className="type-display mt-2 text-[clamp(2.5rem,6vw,5.5rem)] text-paper">{featured.name[locale]}</h2>
-            <p className="mx-auto mt-3 max-w-[40rem] text-lead text-paper/85">{featured.summary[locale]}</p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href={projectHref(featured.slug, locale)} {...newTab} className="btn !border-paper !bg-paper !text-ink">
-                {dict.home.viewProject}
-              </Link>
-              {banner.video && (
-                <Link href={`/${locale}${banner.video}`} {...newTab} className="btn-outline !border-paper !text-paper hover:!bg-paper hover:!text-ink">
-                  {dict.home.watchVideo}
-                </Link>
-              )}
-            </div>
-          </Container>
+        <section className="stage overflow-hidden border-t border-line pt-14 sm:pt-16">
+          <div className="px-5 text-center">
+            <p className="type-label !text-cad">{dict.home.latest}</p>
+            <h2 className="type-display mx-auto mt-3 max-w-[16ch]">{featured.name[locale]}</h2>
+            <p className="mx-auto mt-4 max-w-[40rem] text-lead text-fg-soft">{featured.summary[locale]}</p>
+          </div>
+          <Link
+            href={projectHref(featured.slug, locale)}
+            {...newTab}
+            aria-label={`${dict.home.viewProject}: ${featured.name[locale]}`}
+            className="group relative mx-auto mt-2 block aspect-[1180/640] w-[min(1180px,94%)]"
+          >
+            <Stripes width={260} bar={22} className="absolute right-[3%] bottom-[2%] max-md:hidden" />
+            <span aria-hidden className="floor-shadow absolute inset-x-[26%] bottom-[9%] h-[9%]" />
+            <Image
+              src={featured.cutout}
+              alt={featured.cutoutAlt[locale]}
+              width={1100}
+              height={790}
+              preload
+              sizes="(min-width: 1024px) 640px, 75vw"
+              className="cutout absolute top-[52%] left-1/2 w-[54%] -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none max-md:w-[72%]"
+            />
+            <Leaders
+              items={featured.facts.slice(0, 3).map((f, i) => ({
+                value: f.value[locale],
+                label: f.label[locale],
+                ...[
+                  { x: 22, y: 40, tx: 32, ty: 54 },
+                  { x: 78, y: 30, tx: 66, ty: 46 },
+                  { x: 78, y: 74, tx: 70, ty: 66 },
+                ][i],
+              }))}
+            />
+          </Link>
+          <dl className="mx-auto grid max-w-[44rem] grid-cols-3 gap-4 px-5 text-center xl:hidden">
+            {featured.facts.slice(0, 3).map((f) => (
+              <div key={f.label.en} className="flex flex-col-reverse">
+                <dt className="text-small text-fg-soft">{f.label[locale]}</dt>
+                <dd className="text-[1.375rem] leading-tight font-[800] uppercase [font-stretch:110%]">{f.value[locale]}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="flex flex-wrap justify-center gap-3 px-5 pt-8 pb-16">
+            <Link href={projectHref(featured.slug, locale)} {...newTab} className="btn">{dict.home.viewProject}</Link>
+            {banner.video && (
+              <Link href={`/${locale}${banner.video}`} {...newTab} className="btn-outline">{dict.home.watchVideo}</Link>
+            )}
+          </div>
         </section>
       )}
 
