@@ -50,7 +50,7 @@ export const projects: Project[] = [
       en: "Fully suspended kart with a 96-volt drive, designed, welded, wired and programmed on my own.",
       de: "Vollgefedertes Kart mit 96-Volt-Antrieb, allein konstruiert, geschweißt, verdrahtet und programmiert.",
     },
-    cutout: "/images/projects/ekart.webp",
+    cutout: "/images/projects/ekart-v2.webp",
     cutoutAlt: { en: "The finished electric go-kart with its light on", de: "Das fertige Elektro-Go-Kart mit eingeschaltetem Licht" },
     facts: [
       { value: same("52 km/h"), label: { en: "measured", de: "gemessen" } },
@@ -58,14 +58,14 @@ export const projects: Project[] = [
       { value: same("≈ 600"), label: { en: "CAD parts", de: "CAD-Teile" } },
     ],
     banner: {
-      image: "/images/workshop/kart-hero.jpg",
+      image: "/images/workshop/kart-finished.jpg",
       alt: { en: "The finished electric go-kart in the workshop, headlight on", de: "Das fertige Elektro-Go-Kart in der Werkstatt, Scheinwerfer an" },
       video: "/projects/ekart#video",
       leaders: [
-        { value: same("52 km/h"), label: { en: "measured", de: "gemessen" }, x: 22, y: 38, tx: 32, ty: 52 },
-        { value: same("50 kW"), label: { en: "peak power", de: "Spitzenleistung" }, x: 78, y: 28, tx: 64, ty: 44 },
-        { value: same("Full Suspension"), label: { en: "on all four wheels", de: "an allen vier Rädern" }, x: 80, y: 80, tx: 70, ty: 63 },
-        { value: same("≈ 600"), label: { en: "CAD parts", de: "CAD-Teile" }, x: 22, y: 78, tx: 36, ty: 70 },
+        { value: same("52 km/h"), label: { en: "measured", de: "gemessen" }, x: 21, y: 32, tx: 28, ty: 54 },
+        { value: same("50 kW"), label: { en: "peak power", de: "Spitzenleistung" }, x: 79, y: 26, tx: 57, ty: 52 },
+        { value: same("Full Suspension"), label: { en: "on all four wheels", de: "an allen vier Rädern" }, x: 23, y: 80, tx: 33, ty: 61 },
+        { value: same("≈ 600"), label: { en: "CAD parts", de: "CAD-Teile" }, x: 80, y: 70, tx: 51, ty: 63 },
       ],
     },
   },

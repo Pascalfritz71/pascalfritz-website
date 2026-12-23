@@ -58,7 +58,7 @@ export const timeline: { when: L; title: L; body: L; image?: string; upcoming?: 
   },
   {
     when: { en: "Dec 2026", de: "Dez. 2026" },
-    image: "/images/workshop/rolling-chassis.jpg",
+    image: "/images/workshop/kart-finished.jpg",
     title: { en: "Completed", de: "Fertiggestellt" },
     body: {
       en: "Final details done. The kart is ready for drift sessions.",

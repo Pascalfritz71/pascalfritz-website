@@ -105,11 +105,11 @@ export default async function Home() {
             <Image
               src={featured.cutout}
               alt={featured.cutoutAlt[locale]}
-              width={1100}
-              height={790}
+              width={1253}
+              height={991}
               preload
               sizes="(min-width: 1024px) 640px, 75vw"
-              className="cutout absolute top-[52%] left-1/2 w-[54%] -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none max-md:w-[72%]"
+              className="cutout absolute top-[52%] left-1/2 w-[50%] -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none max-md:w-[72%]"
             />
             <Leaders items={leaders} />
           </Link>

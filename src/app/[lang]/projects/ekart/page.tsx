@@ -25,17 +25,17 @@ export async function generateMetadata(): Promise<Metadata> {
 const stepImages = [
   "/images/workshop/kart-cad.jpg",
   "/images/workshop/pascal-welding.jpg",
-  "/images/workshop/firmware-code.jpg",
-  "/images/workshop/kart-complete.jpg",
+  "/images/control-system/electronics-box.jpg",
+  "/images/workshop/kart-finished-rear.jpg",
 ];
-/** One photo per skill card, in the order of `skills` (the last one, AI, gets the firmware picture) */
+/** One photo per skill card on the kart page, in order: CAD, kinematics, fabrication, high voltage, embedded, testing */
 const skillImages = [
   "/images/workshop/kart-cad.jpg",
   "/images/front-suspension/overview.jpg",
   "/images/frame/welding-table.jpg",
-  "/images/drivetrain/motor-in-frame.jpg",
+  "/images/workshop/battery-work.jpg",
   "/images/control-system/electronics-plate.jpg",
-  "/images/workshop/rolling-chassis.jpg",
+  "/video/drift-poster.jpg",
 ];
 /** One photo per solved problem, in the order of `problems` */
 const problemImages = [
@@ -81,20 +81,20 @@ export default async function KartPage() {
           <Stripes width={260} bar={22} className="absolute right-[3%] bottom-[2%] max-md:hidden" />
           <span aria-hidden className="floor-shadow absolute inset-x-[26%] bottom-[9%] h-[9%]" />
           <Image
-            src="/images/projects/ekart.webp"
+            src="/images/projects/ekart-v2.webp"
             alt={k.heroAlt}
-            width={1100}
-            height={790}
+            width={1253}
+            height={991}
             preload
             sizes="(min-width: 1024px) 640px, 70vw"
-            className="cutout absolute top-[52%] left-1/2 w-[54%] -translate-x-1/2 -translate-y-1/2 max-md:w-[70%]"
+            className="cutout absolute top-[52%] left-1/2 w-[50%] -translate-x-1/2 -translate-y-1/2 max-md:w-[70%]"
           />
           <Leaders
             items={[
-              { ...k.leaders[0], x: 17, y: 40, tx: 30, ty: 54 },
-              { ...k.leaders[1], x: 82, y: 28, tx: 66, ty: 46 },
-              { ...k.leaders[2], x: 84, y: 74, tx: 72, ty: 66 },
-              { ...k.leaders[3], x: 16, y: 80, tx: 30, ty: 76 },
+              { ...k.leaders[0], x: 18, y: 34, tx: 28, ty: 54 },
+              { ...k.leaders[1], x: 80, y: 26, tx: 57, ty: 52 },
+              { ...k.leaders[2], x: 80, y: 70, tx: 51, ty: 63 },
+              { ...k.leaders[3], x: 18, y: 80, tx: 33, ty: 61 },
             ]}
           />
         </div>

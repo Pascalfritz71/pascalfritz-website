@@ -47,7 +47,7 @@ export const components: KartComponent[] = [
   {
     slug: "frame",
     plain: { en: "The backbone: welded steel tubes that carry everything.", de: "Das Grundgerüst: geschweißte Stahlrohre, die alles tragen." },
-    tilePhoto: "/images/frame/frame-tacked.jpg",
+    tilePhoto: "/images/frame/frame-finished.jpg",
     pos: 1,
     name: { en: "Frame", de: "Rahmen" },
     summary: {
@@ -159,6 +159,8 @@ export const components: KartComponent[] = [
         { caption: { en: "Battery bay test-fitted on the floor rails", de: "Batteriefach auf den Bodenrohren zur Probe montiert" }, src: "/images/frame/battery-bay.jpg" },
         { caption: { en: "Frame clamped on the welding table", de: "Rahmen auf dem Schweißtisch gespannt" }, src: "/images/frame/welding-table.jpg" },
         { caption: { en: "Frame after tacking", de: "Rahmen nach dem Heften" }, src: "/images/frame/frame-tacked.jpg" },
+        { caption: { en: "The finished frame in silver", de: "Der fertige Rahmen in Silber" }, src: "/images/frame/frame-finished.jpg" },
+        { caption: { en: "With the finished frame in the workshop", de: "Mit dem fertigen Rahmen in der Werkstatt" }, src: "/images/workshop/pascal-frame.jpg" },
       ],
     },
     hotspot: [0.05, 0.36, 0.34],
@@ -282,6 +284,7 @@ export const components: KartComponent[] = [
         { caption: { en: "Milling the tubes by hand", de: "Händisches Fräsen der Rohre" }, src: "/images/front-suspension/milling.jpg" },
         { caption: { en: "Printed welding fixtures and the tacked wishbones", de: "Gedruckte Schweißvorrichtungen und geheftete Querlenker" }, src: "/images/front-suspension/welding-fixture.jpg" },
         { caption: { en: "Spherical joint in the hand-cut M10 thread", de: "Gelenklager im handgeschnittenen M10-Gewinde" }, src: "/images/front-suspension/spherical-joint.jpg" },
+        { caption: { en: "Wishbones, uprights and tie rods, finished and laid out", de: "Querlenker, Radträger und Spurstangen, fertig und ausgelegt" }, src: "/images/front-suspension/parts-finished.jpg" },
       ],
     },
     hotspot: [0.52, 0.26, 0.3],
@@ -479,7 +482,7 @@ export const components: KartComponent[] = [
   {
     slug: "steering-wheel",
     plain: { en: "Throttle and both brakes on the wheel, no pedals.", de: "Gas und beide Bremsen am Lenkrad, keine Pedale." },
-    tilePhoto: "/images/steering-wheel/finished-wheel.jpg",
+    tilePhoto: "/images/steering-wheel/final-wheel.jpg",
     pos: 5,
     name: { en: "Steering wheel and controls", de: "Lenkrad und Bedienung" },
     summary: {
@@ -580,6 +583,7 @@ export const components: KartComponent[] = [
         { caption: { en: "Printed steering wheel, fully assembled", de: "Gedrucktes Lenkrad, komplett montiert" }, src: "/images/steering-wheel/printed-wheel.jpg" },
         { caption: { en: "Laser-cut steel plate, wired on the bench", de: "Lasergeschnittene Stahlplatte, auf der Werkbank verdrahtet" }, src: "/images/steering-wheel/metal-plate-wired.jpg" },
         { caption: { en: "Finished steering wheel with its harness", de: "Fertiges Lenkrad mit Kabelbaum" }, src: "/images/steering-wheel/finished-wheel.jpg" },
+        { caption: { en: "The final steering wheel with buttons and paddle", de: "Das finale Lenkrad mit Tastern und Schaltwippe" }, src: "/images/steering-wheel/final-wheel.jpg" },
       ],
     },
     hotspot: [0.22, 0.6, 0],
@@ -589,7 +593,7 @@ export const components: KartComponent[] = [
   {
     slug: "rear-suspension",
     plain: { en: "A sprung swingarm, driven by chain.", de: "Gefederte Schwinge, angetrieben per Kette." },
-    tilePhoto: "/images/rear-suspension/swingarm-welded.jpg",
+    tilePhoto: "/images/rear-suspension/swingarm-finished.jpg",
     pos: 6,
     name: { en: "Rear suspension", de: "Hinterachse" },
     summary: {
@@ -679,6 +683,9 @@ export const components: KartComponent[] = [
         { caption: { en: "Welded swingarm with printed bushings", de: "Geschweißte Schwinge mit gedruckten Lagern" }, src: "/images/rear-suspension/swingarm-welded.jpg" },
         { caption: { en: "Rear axle, hubs and sprocket test-fitted", de: "Hinterachse, Naben und Kettenrad zur Probe montiert" }, src: "/images/rear-suspension/swingarm-axle.jpg" },
         { caption: { en: "Swingarm with shock and chain drive in the kart", de: "Schwinge mit Dämpfer und Kettenantrieb im Kart" }, src: "/images/rear-suspension/swingarm-installed.jpg" },
+        { caption: { en: "Finished swingarm with axle, brake disc and sprocket", de: "Fertige Schwinge mit Achse, Bremsscheibe und Kettenrad" }, src: "/images/rear-suspension/swingarm-finished.jpg" },
+        { caption: { en: "Rear axle and chain drive in the finished frame", de: "Hinterachse und Kettenantrieb im fertigen Rahmen" }, src: "/images/rear-suspension/rear-chain-side.jpg" },
+        { caption: { en: "Axle bearing and hub from close up", de: "Achslager und Nabe aus der Nähe" }, src: "/images/rear-suspension/rear-axle-finished.jpg" },
       ],
     },
     hotspot: [-0.52, 0.2, 0.32],
@@ -688,7 +695,7 @@ export const components: KartComponent[] = [
   {
     slug: "drivetrain",
     plain: { en: "96-volt battery, motor controller and electric motor.", de: "96-Volt-Akku, Motorcontroller und Elektromotor." },
-    tilePhoto: "/images/drivetrain/motor-test-fit.jpg",
+    tilePhoto: "/images/drivetrain/motor-finished.jpg",
     pos: 7,
     name: { en: "Drivetrain electronics", de: "Antriebselektronik" },
     summary: {
@@ -800,6 +807,9 @@ export const components: KartComponent[] = [
       figures: [
         { caption: { en: "Motor test-fitted on the floor rails", de: "Motor zur Probe auf den Bodenrohren" }, src: "/images/drivetrain/motor-test-fit.jpg" },
         { caption: { en: "Motor in the tacked frame", de: "Motor im gehefteten Rahmen" }, src: "/images/drivetrain/motor-in-frame.jpg" },
+        { caption: { en: "Motor and controller in the finished frame", de: "Motor und Controller im fertigen Rahmen" }, src: "/images/drivetrain/motor-finished.jpg" },
+        { caption: { en: "Frame with motor and high-voltage cables", de: "Rahmen mit Motor und Hochvoltkabeln" }, src: "/images/drivetrain/motor-frame-workshop.jpg" },
+        { caption: { en: "Working on the battery with insulating gloves", de: "Arbeit am Akku mit Isolierhandschuhen" }, src: "/images/drivetrain/battery-work.jpg" },
       ],
     },
     hotspot: [0.15, 0.23, -0.12],
@@ -810,7 +820,7 @@ export const components: KartComponent[] = [
   {
     slug: "control-system",
     plain: { en: "My own electronics that switch the battery on safely.", de: "Eigene Elektronik, die den Akku sicher zuschaltet." },
-    tilePhoto: "/images/control-system/electronics-plate.jpg",
+    tilePhoto: "/images/control-system/electronics-box.jpg",
     pos: 8,
     name: { en: "Safety control", de: "Sicherheitssteuerung" },
     summary: {
@@ -905,7 +915,7 @@ export const components: KartComponent[] = [
         },
       ],
       figures: [
-        { caption: { en: "Start sequence: contactors and precharge", de: "Startablauf: Schütze und Vorladung" } },
+        { caption: { en: "Electronics box with contactors, main fuse and relay board", de: "Elektronikbox mit Schützen, Hauptsicherung und Relaisplatine" }, src: "/images/control-system/electronics-box.jpg" },
         { caption: { en: "Wiring plan with low-voltage and high-voltage box", de: "Kabelplan mit LV- und HV-Box" } },
       ],
     },
@@ -964,6 +974,7 @@ export const components: KartComponent[] = [
       figures: [
         { caption: { en: "Crimping the Superseal connectors", de: "Crimpen der Superseal-Stecker" }, src: "/images/control-system/crimping.jpg" },
         { caption: { en: "Electronics plate and high-voltage wiring in the kart", de: "Elektronikplatte und Hochvolt-Verkabelung im Kart" }, src: "/images/control-system/electronics-plate.jpg" },
+        { caption: { en: "Final assembly on the workbench", de: "Endmontage auf dem Werktisch" }, src: "/images/control-system/assembly-table.jpg" },
       ],
     },
     hotspot: [-0.46, 0.33, 0.16],
