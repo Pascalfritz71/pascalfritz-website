@@ -14,6 +14,8 @@ export type Project = {
   summary: L;
   cutout: string;
   cutoutAlt: L;
+  /** Optional photo shown at the top of the project page instead of the cut-out (the cut-out stays on the tiles) */
+  heroPhoto?: { src: string; alt: L };
   /** Two or three figures on the cards and the stage */
   facts: Fact[];
   /** The project in the big banner on the home page. Give it to your latest or largest project, only one at a time. */
@@ -146,6 +148,7 @@ export const projects: Project[] = [
       de: "Eigener Bremssattel für die Handbremse an der Hinterachse, mit selbst konstruiertem Halter am Radträger.",
     },
     cutout: "/images/projects/mx5-handbrake-v2.webp",
+    heroPhoto: { src: "/images/mx5-handbrake/parts.jpg", alt: { en: "Wilwood calipers, brackets, bolts and pads laid out before fitting", de: "Wilwood-Sättel, Halter, Schrauben und Beläge vor dem Einbau" } },
     cutoutAlt: { en: "CAD model of the rear axle with the extra brake caliper", de: "CAD-Modell der Hinterachse mit zusätzlichem Bremssattel" },
     facts: [
       { value: same("Fusion 360"), label: { en: "design", de: "Konstruktion" } },
@@ -185,7 +188,7 @@ export const projects: Project[] = [
             en: "Two Wilwood calipers, brackets, bolts and pads, laid out before fitting. Behind the wheel, the original caliper and the handbrake caliper now sit side by side on the same disc.",
             de: "Zwei Wilwood-Sättel, Halter, Schrauben und Beläge, vor dem Einbau bereitgelegt. Hinter der Felge sitzen jetzt Serien- und Handbremssattel nebeneinander an derselben Scheibe.",
           },
-          image: "/images/mx5-handbrake/parts.jpg",
+          image: "/images/mx5-handbrake/finished.jpg",
         },
       ],
       specs: [
@@ -197,7 +200,6 @@ export const projects: Project[] = [
         { src: "/images/mx5-handbrake/bench.jpg", caption: { en: "Original caliper next to the Wilwood caliper with bracket", de: "Seriensattel neben dem Wilwood-Sattel mit Halter" } },
         { src: "/images/mx5-handbrake/bracket-side.jpg", caption: { en: "Bracket on the hub carrier, brake line to the Wilwood caliper", de: "Halter am Radträger, Bremsleitung zum Wilwood-Sattel" } },
         { src: "/images/mx5-handbrake/installed-2.jpg", caption: { en: "Fitted on the other side", de: "Eingebaut auf der anderen Seite" } },
-        { src: "/images/mx5-handbrake/finished.jpg", caption: { en: "Finished: both calipers behind the wheel", de: "Fertig: beide Sättel hinter der Felge" } },
         { src: "/images/mx5-handbrake/cad-phone.jpg", caption: { en: "Bracket on the hub carrier in CAD", de: "Halter am Radträger im CAD" } },
       ],
     },

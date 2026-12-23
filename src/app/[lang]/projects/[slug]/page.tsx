@@ -6,6 +6,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getProject, projectHref, projects } from "@/content/projects";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { Chevron, Container, Eyebrow, Stripes } from "@/components/ui";
+import { imageSize } from "@/lib/imageSize";
 
 // One project besides the e-kart (which has its own pages): /en/projects/compcorde
 
@@ -27,6 +28,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   if (!p?.page) notFound();
   const { locale, dict } = await getDictionary();
   const page = p.page;
+  const heroSize = p.heroPhoto ? imageSize(p.heroPhoto.src) : null;
+  const heroRatio = heroSize ? `${heroSize.width} / ${heroSize.height}` : "3 / 4";
   const i = projects.indexOf(p);
   const previous = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];
@@ -47,7 +50,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           <h1 className="type-display mt-2">{p.name[locale]}</h1>
           <p className="mx-auto mt-4 max-w-[42ch] text-lead text-fg-soft">{p.summary[locale]}</p>
         </div>
-        <div className="relative mx-auto aspect-[1100/560] w-[min(1100px,94%)]">
+        <div className={`relative mx-auto w-[min(1100px,94%)] ${p.heroPhoto ? "aspect-[1100/700] max-sm:aspect-[4/5]" : "aspect-[1100/560]"}`}>
           <Link href={projectHref(previous.slug, locale)} aria-label={`${dict.home.previous}: ${previous.name[locale]}`} className="arrow absolute top-1/2 left-0 z-10 -translate-y-1/2">
             <Chevron dir="left" />
           </Link>
@@ -55,8 +58,14 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             <Chevron dir="right" />
           </Link>
           <Stripes width={240} bar={20} className="absolute right-[10%] bottom-[14%] max-md:hidden" />
-          <span aria-hidden className="floor-shadow absolute inset-x-[24%] bottom-[7%] h-[10%]" />
-          <Image src={p.cutout} alt={p.cutoutAlt[locale]} fill preload sizes="(min-width: 1024px) 640px, 70vw" className="cutout object-contain px-[18%] py-[4%]" />
+          {!p.heroPhoto && <span aria-hidden className="floor-shadow absolute inset-x-[24%] bottom-[7%] h-[10%]" />}
+          {p.heroPhoto ? (
+            <div className="absolute inset-y-[3%] left-1/2 -translate-x-1/2 overflow-hidden rounded-card shadow-[0_24px_48px_-20px_rgb(0_0_0/0.45)]" style={{ aspectRatio: heroRatio }}>
+              <Image src={p.heroPhoto.src} alt={p.heroPhoto.alt[locale]} fill preload sizes="(min-width: 1024px) 480px, 60vw" className="object-cover" />
+            </div>
+          ) : (
+            <Image src={p.cutout} alt={p.cutoutAlt[locale]} fill preload sizes="(min-width: 1024px) 640px, 70vw" className="cutout object-contain px-[18%] py-[4%]" />
+          )}
         </div>
         <Container className="pb-14">
           <dl className="mx-auto flex max-w-[44rem] flex-wrap justify-center gap-x-12 gap-y-4 border-t border-line-strong pt-5">
@@ -94,11 +103,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           )}
           {page.highlights?.map((h, n) => (
             <div key={h.title.en} className={`mt-16 flex flex-wrap items-center gap-x-14 gap-y-7 ${n % 2 ? "flex-row-reverse" : ""}`}>
-              {h.image && (
-                <div className="relative aspect-[4/3] flex-[1_1_26rem] overflow-hidden rounded-card">
-                  <Image src={h.image} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
-                </div>
-              )}
+              {h.image && <HighlightImage src={h.image} />}
               <div className="flex-[1_1_24rem]">
                 <h2 className="type-h2 text-[clamp(1.5rem,2.4vw,2.125rem)]">{h.title[locale]}</h2>
                 <p className="mt-4 text-fg-soft">{h.body[locale]}</p>
@@ -199,5 +204,19 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         </Container>
       </section>
     </>
+  );
+}
+
+/** A highlight photo in its own format, so portrait photos are not cut off */
+function HighlightImage({ src }: { src: string }) {
+  const size = imageSize(src);
+  const portrait = size ? size.height > size.width : false;
+  return (
+    <div
+      className={`relative overflow-hidden rounded-card ${portrait ? "mx-auto w-full max-w-[22rem] flex-[0_1_22rem]" : "flex-[1_1_26rem]"}`}
+      style={{ aspectRatio: size ? `${size.width} / ${size.height}` : "4 / 3" }}
+    >
+      <Image src={src} alt="" fill sizes={portrait ? "(min-width: 1024px) 420px, 100vw" : "(min-width: 1024px) 560px, 100vw"} className="object-cover" />
+    </div>
   );
 }

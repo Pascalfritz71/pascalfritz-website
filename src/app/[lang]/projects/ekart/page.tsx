@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
-import { site, keyFigures, skills } from "@/content/site";
-import { about } from "@/content/about";
+import { site, skills } from "@/content/site";
 import { components } from "@/content/components";
 import { problems } from "@/content/story";
 import { timeline } from "@/content/timeline";
@@ -25,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const stepImages = [
   "/images/workshop/kart-cad.jpg",
   "/images/workshop/pascal-welding.jpg",
-  "/images/control-system/electronics-box.jpg",
+  "/images/workshop/battery-work.jpg",
   "/images/workshop/kart-finished-rear.jpg",
 ];
 /** One photo per skill card on the kart page, in order: CAD, kinematics, fabrication, high voltage, embedded, testing */
@@ -33,7 +32,7 @@ const skillImages = [
   "/images/workshop/kart-cad.jpg",
   "/images/front-suspension/overview.jpg",
   "/images/frame/welding-table.jpg",
-  "/images/workshop/battery-work.jpg",
+  "/images/control-system/electronics-box.jpg",
   "/images/control-system/electronics-plate.jpg",
   "/video/drift-poster.jpg",
 ];
@@ -113,43 +112,23 @@ export default async function KartPage() {
         </div>
       </section>
 
-      {/* About the project, test-drive video, key figures */}
-      <section className="theme-dark py-24">
+      {/* 3D model with numbered assemblies */}
+      <section id="technik" className="theme-dark scroll-mt-16 bg-[radial-gradient(ellipse_at_50%_58%,#34363c_0%,#1d1e22_62%)] pt-24 pb-14">
         <Container>
-          <div className="flex flex-wrap items-center gap-x-16 gap-y-10">
-            <div className="flex-[1_1_27rem]">
-              <Eyebrow>{k.aboutLabel}</Eyebrow>
-              <p className="text-lead">{about.text[locale]}</p>
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-small text-fg-soft">
-                {about.goals.map((g) => (
-                  <li key={g.en} className="flex items-center gap-2">
-                    <span aria-hidden className="size-2 rounded-full bg-accent" />
-                    {g[locale]}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {site.video && (
-              <figure id="video" className="flex-[1_1_30rem] scroll-mt-24">
-                <div className="overflow-hidden rounded-card">
-                  <VideoClip src={site.video.src} poster={site.video.poster} label={k.videoCaption} />
-                </div>
-                <figcaption className="mt-2 text-small text-fg-soft">{k.videoCaption}</figcaption>
-              </figure>
-            )}
-          </div>
-          <dl className="mt-16 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3 lg:grid-cols-6">
-            {keyFigures.map((f) => (
-              <div key={f.label.en} className="flex flex-col-reverse justify-end border-t border-line-strong pt-4">
-                <dt className="mt-1 text-small text-fg-soft">
-                  {f.label[locale]}
-                  {f.note && `, ${f.note[locale]}`}
-                </dt>
-                <dd className="text-[1.5rem] leading-tight font-[800] uppercase [font-stretch:110%]">{f.value[locale]}</dd>
-              </div>
-            ))}
-          </dl>
+          <Eyebrow>{k.overviewLabel}</Eyebrow>
+          <h2 className="type-h2">{k.overviewTitle}</h2>
         </Container>
+        <div className="relative mx-auto mt-6 h-[24rem] max-w-[80rem] [mask-image:linear-gradient(to_right,transparent,black_9%,black_91%,transparent)] sm:h-[34rem] lg:h-[38rem]">
+          <KartViewer
+            modelUrl={site.modelUrl}
+            modelRotation={site.modelRotation}
+            hotspots={hotspots}
+            loadingLabel={k.viewerLoading}
+            noWebglLabel={k.viewerNoWebgl}
+            suspensionLabel={k.suspensionButton}
+          />
+        </div>
+        <p className="mt-2 text-center text-small text-fg-soft">{k.viewerHint}</p>
       </section>
 
       {/* From idea to reality */}
@@ -168,26 +147,15 @@ export default async function KartPage() {
               </li>
             ))}
           </ol>
+          {site.video && (
+            <figure id="video" className="mx-auto mt-16 max-w-[56rem] scroll-mt-24">
+              <div className="overflow-hidden rounded-card">
+                <VideoClip src={site.video.src} poster={site.video.poster} label={k.videoCaption} />
+              </div>
+              <figcaption className="mt-2 text-small text-fg-soft">{k.videoCaption}</figcaption>
+            </figure>
+          )}
         </Container>
-      </section>
-
-      {/* 3D model with numbered assemblies */}
-      <section id="technik" className="theme-dark scroll-mt-16 bg-[radial-gradient(ellipse_at_50%_58%,#34363c_0%,#1d1e22_62%)] pt-24 pb-14">
-        <Container>
-          <Eyebrow>{k.overviewLabel}</Eyebrow>
-          <h2 className="type-h2">{k.overviewTitle}</h2>
-        </Container>
-        <div className="relative mx-auto mt-6 h-[24rem] max-w-[80rem] [mask-image:linear-gradient(to_right,transparent,black_9%,black_91%,transparent)] sm:h-[34rem] lg:h-[38rem]">
-          <KartViewer
-            modelUrl={site.modelUrl}
-            modelRotation={site.modelRotation}
-            hotspots={hotspots}
-            loadingLabel={k.viewerLoading}
-            noWebglLabel={k.viewerNoWebgl}
-            suspensionLabel={k.suspensionButton}
-          />
-        </div>
-        <p className="mt-2 text-center text-small text-fg-soft">{k.viewerHint}</p>
       </section>
 
       {/* The eight assemblies */}
