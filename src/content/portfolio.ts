@@ -18,11 +18,8 @@ export const defence = {
 
 export const home = {
   eyebrow: { en: "Design, suspension and high voltage", de: "Konstruktion, Fahrwerk und Hochvolt" } as L,
-  title: { en: "Vehicles. Designed myself. Built myself.", de: "Fahrzeuge. Selbst entwickelt. Selbst gebaut." } as L,
-  lead: {
-    en: "I'm Pascal Fritz. I design and build vehicles, from the CAD model to the first test drive.",
-    de: "Ich bin Pascal Fritz. Ich konstruiere und baue Fahrzeuge, vom CAD-Modell bis zur ersten Testfahrt.",
-  } as L,
+  title: { en: "Pascal Fritz Projects", de: "Pascal Fritz Projekte" } as L,
+  lead: { en: "Industrial Engineer, Franco-German", de: "Industrial Engineer, deutsch-französisch" } as L,
   portraitAlt: { en: "Pascal Fritz in the workshop", de: "Pascal Fritz in der Werkstatt" } as L,
   about: {
     en: "My projects are private, from the first sketch to the finished vehicle. I design in Fusion 360, check with FEM, weld myself, wire high-voltage systems and program the controls.",

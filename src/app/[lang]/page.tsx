@@ -71,16 +71,20 @@ export default async function Home() {
       {/* About me, kept short: who, what, portrait */}
       <section className="stage -mt-16 overflow-hidden pt-16">
         <Container className="flex flex-wrap items-center gap-x-14 gap-y-8 pt-8 pb-12 sm:pt-10 sm:pb-14">
-          <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-full shadow-[0_14px_30px_rgb(0_0_0/0.18)] sm:w-36">
-            <Image src={owner.portrait} alt={home.portraitAlt[locale]} fill preload sizes="144px" className="object-cover object-top" />
+          <div className="relative aspect-square w-40 shrink-0 overflow-hidden rounded-full shadow-[0_18px_40px_rgb(0_0_0/0.2)] sm:w-56">
+            <Image src={owner.portrait} alt={home.portraitAlt[locale]} fill preload sizes="224px" className="object-cover object-top" />
           </div>
           <div className="min-w-0 flex-[1_1_28rem]">
-            <h1 className="type-display text-[clamp(2rem,4vw,3.5rem)]">{home.title[locale]}</h1>
-            <p className="mt-4 max-w-[40rem] text-lead text-fg-soft">{home.lead[locale]}</p>
+            <h1 className="type-display text-[clamp(2.25rem,4.4vw,4rem)]">{home.title[locale]}</h1>
+            <p className="mt-3 text-lead text-fg-soft">{home.lead[locale]}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {owner.cv && <a href={owner.cv} className="btn">{dict.home.cvPdf}</a>}
-            <Link href={`/${locale}/contact`} className={owner.cv ? "btn-outline" : "btn"}>{dict.nav.contact}</Link>
+            <Link href={`/${locale}/contact`} className="btn">{dict.nav.contact}</Link>
+            {owner.cv && (
+              <a href={owner.cv} className="btn-outline" download>
+                {dict.nav.cv}
+              </a>
+            )}
             {owner.linkedin && <a href={owner.linkedin} className="btn-outline" rel="me">LinkedIn</a>}
           </div>
         </Container>
