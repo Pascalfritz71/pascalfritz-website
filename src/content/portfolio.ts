@@ -11,12 +11,17 @@ export const owner = {
   portrait: "/images/projects/portrait.webp",
 };
 
+/** Defence projects: shown only as placeholders, details on request */
+export const defence = {
+  count: 2,
+};
+
 export const home = {
   eyebrow: { en: "Design, suspension and high voltage", de: "Konstruktion, Fahrwerk und Hochvolt" } as L,
   title: { en: "Vehicles. Designed myself. Built myself.", de: "Fahrzeuge. Selbst entwickelt. Selbst gebaut." } as L,
   lead: {
-    en: "I'm Pascal Fritz. I design and build vehicles, from the CAD model through welding and electronics to the first test drive.",
-    de: "Ich bin Pascal Fritz. Ich konstruiere und baue Fahrzeuge, vom CAD-Modell über Schweißen und Elektronik bis zur ersten Testfahrt.",
+    en: "I'm Pascal Fritz. I design and build vehicles, from the CAD model to the first test drive.",
+    de: "Ich bin Pascal Fritz. Ich konstruiere und baue Fahrzeuge, vom CAD-Modell bis zur ersten Testfahrt.",
   } as L,
   portraitAlt: { en: "Pascal Fritz in the workshop", de: "Pascal Fritz in der Werkstatt" } as L,
   about: {

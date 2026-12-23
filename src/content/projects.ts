@@ -16,6 +16,8 @@ export type Project = {
   cutoutAlt: L;
   /** Two or three figures on the cards and the stage */
   facts: Fact[];
+  /** The project in the big banner on the home page. Give it to your latest or largest project, only one at a time. */
+  banner?: { image: string; alt: L; video?: string };
   page?: ProjectPage;
 };
 
@@ -49,6 +51,11 @@ export const projects: Project[] = [
       { value: same("50 kW"), label: { en: "peak", de: "Spitze" } },
       { value: same("≈ 600"), label: { en: "CAD parts", de: "CAD-Teile" } },
     ],
+    banner: {
+      image: "/images/workshop/kart-hero.jpg",
+      alt: { en: "The finished electric go-kart in the workshop, headlight on", de: "Das fertige Elektro-Go-Kart in der Werkstatt, Scheinwerfer an" },
+      video: "/projects/ekart#video",
+    },
   },
   {
     slug: "drift-quad",

@@ -16,7 +16,6 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         <nav aria-label="Main" className="flex items-center gap-5 sm:gap-7">
           <ul className="hidden items-center gap-7 md:flex">
             <li><Link href={`${base}#projekte`} className="type-label transition-colors hover:!text-fg">{dict.nav.projects}</Link></li>
-            <li><Link href={`${base}#ueber-mich`} className="type-label transition-colors hover:!text-fg">{dict.nav.about}</Link></li>
             <li><Link href={`${base}/contact`} className="type-label transition-colors hover:!text-fg">{dict.nav.contact}</Link></li>
           </ul>
           <LanguageSwitch label={dict.nav.switchTo} ariaLabel={dict.nav.switchLabel} />
