@@ -25,7 +25,7 @@ const stepImages = [
   "/images/workshop/kart-cad.jpg",
   "/images/workshop/pascal-welding.jpg",
   "/images/workshop/battery-work.jpg",
-  "/images/workshop/kart-finished-rear.jpg",
+  "/images/workshop/firmware-start.jpg",
 ];
 /** One photo per skill card on the kart page, in order: CAD, kinematics, fabrication, high voltage, embedded, testing */
 const skillImages = [

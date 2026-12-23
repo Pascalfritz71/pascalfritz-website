@@ -66,8 +66,8 @@ const en = {
     steps: [
       { title: "Designed", text: "Every part drawn in CAD" },
       { title: "Welded", text: "Frame and suspension welded myself" },
-      { title: "Wired and programmed", text: "Own firmware for the safety controller" },
-      { title: "Driven", text: "Up to 52 km/h measured" },
+      { title: "Wired", text: "High- and low-voltage wiring done myself" },
+      { title: "Programmed", text: "Own firmware for the safety controller" },
     ],
     overviewLabel: "Technical overview",
     overviewTitle: "Eight assemblies. All my own.",
@@ -220,8 +220,8 @@ const de: Dictionary = {
     steps: [
       { title: "Konstruiert", text: "Jedes Teil im CAD gezeichnet" },
       { title: "Geschweißt", text: "Rahmen und Fahrwerk selbst geschweißt" },
-      { title: "Verkabelt und programmiert", text: "Eigene Firmware für die Sicherheitssteuerung" },
-      { title: "Gefahren", text: "Bis 52 km/h gemessen" },
+      { title: "Verkabelt", text: "Hoch- und Niedervolt-Verkabelung selbst gemacht" },
+      { title: "Programmiert", text: "Eigene Firmware für die Sicherheitssteuerung" },
     ],
     overviewLabel: "Technische Übersicht",
     overviewTitle: "Acht Baugruppen. Alles selbst.",
