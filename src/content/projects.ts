@@ -87,8 +87,8 @@ export const projects: Project[] = [
     cutout: "/images/projects/compcorde.webp",
     cutoutAlt: { en: "The Compcorde chassis from the front, from above", de: "Das Compcorde-Chassis schräg von vorne oben" },
     facts: [
-      { value: same("0°"), label: { en: "camber change", de: "Sturzänderung" } },
-      { value: same("5 / 5"), label: same("Cults3D") },
+      { value: { en: "9,800", de: "9.800" }, label: { en: "views on Cults3D", de: "Aufrufe auf Cults3D" } },
+      { value: same("31"), label: same("Downloads") },
       { value: { en: "13,500", de: "13.500" }, label: { en: "video views", de: "Video-Aufrufe" } },
     ],
     page: {
@@ -111,8 +111,8 @@ export const projects: Project[] = [
         steer: { en: "Show rear steering", de: "Hinterachslenkung zeigen" },
         susp: { en: "Show suspension", de: "Federung zeigen" },
         steerNote: {
-          en: "Top view, bulkhead, top deck and ESC mounts hidden. Orange: servo horn with pin, steering lever, tie rods, knuckles.",
-          de: "Draufsicht, Bulkhead, Top Deck und ESC-Halter ausgeblendet. Orange: Servohorn mit Stift, Lenkhebel, Spurstangen, Achsschenkel.",
+          en: "Top view, bulkhead, top deck and ESC mounts hidden. Orange: servo horn with pin, steering lever, tie rods, knuckles. Front wheels only sketched.",
+          de: "Draufsicht, Bulkhead, Top Deck und ESC-Halter ausgeblendet. Orange: Servohorn mit Stift, Lenkhebel, Spurstangen, Achsschenkel. Vorderräder nur angedeutet.",
         },
         suspNote: {
           en: "First both trailing arms move together, then in turn. Orange: trailing arms and camber links.",

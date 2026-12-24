@@ -28,6 +28,8 @@ const ARM_PIVOT = (y: number) => new THREE.Vector3(-71, 52 * y, 0); // front bal
 const KINGPIN = (y: number) => new THREE.Vector3(0, 66.5 * y, 0); // vertical kingpin in the carrier
 const TIE_IN = (y: number) => new THREE.Vector3(-36.77, 10.58 * y, 4); // tie rod on the lever
 const TIE_OUT = (y: number) => new THREE.Vector3(-26, 63.5 * y, 4); // tie rod on the knuckle
+const FRONT_AXLE_X = -257; // front wheels are not in the CAD file: sketched at the front suspension mount
+const FRONT_KINGPIN = (y: number) => new THREE.Vector3(FRONT_AXLE_X, 70 * y, 0);
 const CAMBER = (y: number, z0: number, z1: number) => ({
   inner: new THREE.Vector3(-17, 19.45 * y, z0),
   outer: new THREE.Vector3(-17, 57.5 * y, z1),
@@ -97,6 +99,9 @@ function solve(servo: number, arms: { L: number; R: number }, prevSteer: { L: nu
       out[`camber_${s}${k}`] = rod(c.inner, c.outer, c.inner, c.outer.clone().applyMatrix4(armM));
     }
   }
+  // front wheels: steered by the same servo, in the opposite direction to the rear (sketch, no CAD)
+  const front = -1.9 * ((prevSteer.L + prevSteer.R) / 2);
+  for (const { s, y } of SIDES) out[`wheelF_${s}`] = rotAbout(Z, front, FRONT_KINGPIN(y));
   return out;
 }
 
@@ -116,7 +121,7 @@ const MOVING: Record<Exclude<Demo, null>, (n: string) => boolean> = {
 // Camera: three units are 1 cm here (group scale 0.01 on mm)
 const VIEWS = {
   idle: { pos: new THREE.Vector3(-2.6, 2.1, 3.2), target: new THREE.Vector3(0, 0.05, 0) },
-  steer: { pos: new THREE.Vector3(0, 4.5, 0.02), target: new THREE.Vector3(0, 0, 0) },
+  steer: { pos: new THREE.Vector3(0, 5.0, 0.02), target: new THREE.Vector3(0, 0, 0) },
   susp: { pos: new THREE.Vector3(2.6, 1.15, -3.9), target: new THREE.Vector3(0.75, 0.12, 0) },
 };
 const CENTER_X = -125; // mm, middle of the chassis
@@ -154,6 +159,10 @@ function Model({ demo, onDone, controls }: { demo: Demo; onDone: () => void; con
       w.userData.part = `wheel_${s}`;
       root.add(w);
       map[`wheel_${s}`] = w;
+      const f = new THREE.Mesh(g.clone().translate(FRONT_AXLE_X, 0, 0), w.material);
+      f.userData.part = `wheelF_${s}`;
+      root.add(f);
+      map[`wheelF_${s}`] = f;
     }
     return { root, map };
   }, [scene]);
@@ -173,7 +182,7 @@ function Model({ demo, onDone, controls }: { demo: Demo; onDone: () => void; con
         mat.depthWrite = demo !== "steer";
         mat.needsUpdate = true;
       }
-      if (!name.startsWith("wheel_")) {
+      if (!name.startsWith("wheel")) {
         const moving = demo ? MOVING[demo](name) : false;
         mat.color.set(moving ? ACCENT : baseColor(name).color);
       }
