@@ -7,6 +7,7 @@ import { getProject, projectHref, projects } from "@/content/projects";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { Chevron, Container, Eyebrow, Stripes } from "@/components/ui";
 import { imageSize } from "@/lib/imageSize";
+import { CompcordeViewer } from "@/components/viewer/CompcordeViewer";
 
 // One project besides the e-kart (which has its own pages): /en/projects/compcorde
 
@@ -112,6 +113,27 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           ))}
         </Container>
       </section>
+
+      {/* Interactive 3D model with the mechanisms */}
+      {page.viewer && (
+        <section className="stage py-20">
+          <Container>
+            <h2 className="type-h2">{page.viewer.title[locale]}</h2>
+            <p className="mt-4 max-w-[62ch] text-fg-soft">{page.viewer.text[locale]}</p>
+          </Container>
+          <div className="mt-8">
+            <CompcordeViewer
+              steerLabel={page.viewer.steer[locale]}
+              suspLabel={page.viewer.susp[locale]}
+              steerNote={page.viewer.steerNote[locale]}
+              suspNote={page.viewer.suspNote[locale]}
+              hint={page.viewer.hint[locale]}
+              loadingLabel={dict.kart.viewerLoading}
+              noWebglLabel={dict.kart.viewerNoWebgl}
+            />
+          </div>
+        </section>
+      )}
 
       {/* Key data, response and video */}
       {(page.specs || page.features || page.stats || page.video) && (

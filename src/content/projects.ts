@@ -36,6 +36,8 @@ export type ProjectPage = {
   specs?: Fact[];
   /** Short feature list, shown with the key data */
   features?: L[];
+  /** Interactive 3D model with animated mechanisms */
+  viewer?: { title: L; text: L; steer: L; susp: L; steerNote: L; suspNote: L; hint: L };
   gallery?: { src: string; caption: L }[];
   video?: { id: string; title: string; channel: string; date: L; length: string; poster: string };
   stats?: { asOf: L; items: Fact[] };
@@ -100,6 +102,24 @@ export const projects: Project[] = [
           de: "Die Druckdateien verkaufe ich mit Bauanleitung und Teileliste auf Cults3D. Der amerikanische Kanal Ideal Auto Factory hat das Chassis getestet und in einem eigenen Video vorgestellt, als erstes 3D-gedrucktes Chassis auf dem Kanal.",
         },
       ],
+      viewer: {
+        title: { en: "Rear steering and suspension", de: "Hinterachslenkung und Federung" },
+        text: {
+          en: "The servo at the front also steers the rear wheels. An M3 pin in the servo horn sits in the slot of the rear-steering lever and swings it about its own pivot; the lever pushes the tie rods. At the rear, trailing arms carry the wheels, each guided by two camber links.",
+          de: "Das Servo vorne lenkt auch die Hinterräder. Ein M3-Stift im Servohorn sitzt im Langloch des Hinterachs-Lenkhebels und schwenkt ihn um seinen eigenen Drehpunkt, der Hebel schiebt die Spurstangen. Hinten führen Längslenker (Trailing Arms) die Räder, jeweils mit zwei Sturzstreben.",
+        },
+        steer: { en: "Show rear steering", de: "Hinterachslenkung zeigen" },
+        susp: { en: "Show suspension", de: "Federung zeigen" },
+        steerNote: {
+          en: "Top view, bulkhead, top deck and ESC mounts hidden. Orange: servo horn with pin, steering lever, tie rods, knuckles.",
+          de: "Draufsicht, Bulkhead, Top Deck und ESC-Halter ausgeblendet. Orange: Servohorn mit Stift, Lenkhebel, Spurstangen, Achsschenkel.",
+        },
+        suspNote: {
+          en: "First both trailing arms move together, then in turn. Orange: trailing arms and camber links.",
+          de: "Erst federn beide Trailing Arms gemeinsam, dann gegenläufig. Orange: Trailing Arms und Sturzstreben.",
+        },
+        hint: { en: "Drag to rotate, scroll to zoom. Wheels only sketched.", de: "Ziehen zum Drehen, scrollen zum Zoomen. Räder nur angedeutet." },
+      },
       highlights: [
         {
           title: { en: "Rear axle without camber change", de: "Hinterachse ohne Sturzänderung" },
