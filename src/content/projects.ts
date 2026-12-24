@@ -72,139 +72,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "drift-quad",
-    name: { en: "Mini drift quad", de: "Mini-Drift-Quad" },
-    category: "vehicle",
-    summary: {
-      en: "A 125 cc quad from China rebuilt for drifting, with plastic sleeves on the rear wheels, kart tyres at the front and a hand-painted tank.",
-      de: "125er-Quad aus China zum Drift-Quad umgebaut, mit Kunststoffhülsen hinten, Kartreifen vorne und selbst bemaltem Tank.",
-    },
-    cutout: "/images/projects/drift-quad.webp",
-    cutoutAlt: { en: "The drift quad from above at an angle", de: "Das Drift-Quad schräg von oben" },
-    facts: [
-      { value: same("125 cm³"), label: { en: "Lifan engine", de: "Lifan-Motor" } },
-      { value: { en: "3 gears", de: "3 Gänge" }, label: { en: "gearbox", de: "Getriebe" } },
-    ],
-    page: {
-      intro: [
-        {
-          en: "The starting point was a red KMD 125 cc quad from China with a three-speed Lifan engine. I turned it into a drift quad that slides in a controlled way on grass and tarmac.",
-          de: "Ausgangsbasis war ein rotes KMD-Quad aus China mit 125-cm³-Lifan-Motor und drei Gängen. Daraus habe ich ein Drift-Quad gemacht, das auf Gras und Asphalt kontrolliert rutscht.",
-        },
-        {
-          en: "At the rear, smooth plastic sleeves over the tyres take away the grip, at the front kart tyres keep it. I painted the frame and painted the tank by hand.",
-          de: "Hinten nehmen glatte Kunststoffhülsen über den Reifen den Grip, vorne sorgen Kartreifen für Halt. Den Rahmen habe ich lackiert und den Tank von Hand bemalt.",
-        },
-      ],
-      highlights: [
-        {
-          title: { en: "Sleeves at the rear", de: "Hülsen hinten" },
-          body: {
-            en: "Plastic sleeves over the rear tyres let the back slide out at low speed, so the quad drifts without much power.",
-            de: "Kunststoffhülsen über den Hinterreifen lassen das Heck schon bei wenig Tempo ausbrechen, so driftet das Quad ohne viel Leistung.",
-          },
-          image: "/images/drift-quad/rear-sleeve.jpg",
-        },
-        {
-          title: { en: "Kart tyres at the front", de: "Kartreifen vorne" },
-          body: {
-            en: "Wide kart tyres give the front axle grip, so the quad can be steered through the drift.",
-            de: "Breite Kartreifen geben der Vorderachse Grip, so lässt sich das Quad durch den Drift lenken.",
-          },
-          image: "/images/drift-quad/front-tyre.jpg",
-        },
-        {
-          title: { en: "Hand-painted tank", de: "Von Hand bemalter Tank" },
-          body: {
-            en: "New paint on the frame, and the tank painted by hand with a sunset motif.",
-            de: "Neuer Lack am Rahmen und der Tank von Hand mit einem Sonnenuntergang bemalt.",
-          },
-          image: "/images/drift-quad/tank.jpg",
-        },
-      ],
-      specs: [
-        { label: { en: "Base", de: "Basis" }, value: { en: "KMD quad from China", de: "KMD-Quad aus China" } },
-        { label: { en: "Engine", de: "Motor" }, value: { en: "Lifan, 125 cm³, 3 gears", de: "Lifan, 125 cm³, 3 Gänge" } },
-        { label: { en: "Rear", de: "Hinten" }, value: { en: "Plastic sleeves over the tyres", de: "Kunststoffhülsen über den Reifen" } },
-        { label: { en: "Front", de: "Vorne" }, value: { en: "Kart tyres", de: "Kartreifen" } },
-        { label: { en: "Finish", de: "Optik" }, value: { en: "Frame painted, tank painted by hand", de: "Rahmen lackiert, Tank von Hand bemalt" } },
-      ],
-      gallery: [
-        { src: "/images/drift-quad/base.jpg", caption: { en: "The red quad as I bought it", de: "Das rote Quad im Ausgangszustand" } },
-        { src: "/images/drift-quad/side.jpg", caption: { en: "Finished, from the side", de: "Fertig, von der Seite" } },
-        { src: "/images/drift-quad/front.jpg", caption: { en: "Bars and tank", de: "Lenker und Tank" } },
-        { src: "/images/drift-quad/bars.jpg", caption: { en: "Cockpit", de: "Cockpit" } },
-        { src: "/images/drift-quad/garden.jpg", caption: { en: "On the lawn", de: "Auf dem Rasen" } },
-        { src: "/images/drift-quad/drift.jpg", caption: { en: "Ready to drift", de: "Bereit zum Driften" } },
-      ],
-    },
-  },
-  {
-    slug: "mx5-handbrake",
-    name: { en: "MX-5 handbrake", de: "Handbremse MX-5" },
-    category: "vehicle",
-    summary: {
-      en: "An extra brake caliper for a hydraulic handbrake on the rear axle, with a bracket I designed for the hub carrier.",
-      de: "Eigener Bremssattel für die Handbremse an der Hinterachse, mit selbst konstruiertem Halter am Radträger.",
-    },
-    cutout: "/images/projects/mx5-handbrake-v2.webp",
-    heroPhoto: { src: "/images/mx5-handbrake/parts.jpg", alt: { en: "Wilwood calipers, brackets, bolts and pads laid out before fitting", de: "Wilwood-Sättel, Halter, Schrauben und Beläge vor dem Einbau" } },
-    cutoutAlt: { en: "CAD model of the rear axle with the extra brake caliper", de: "CAD-Modell der Hinterachse mit zusätzlichem Bremssattel" },
-    facts: [
-      { value: same("Fusion 360"), label: { en: "design", de: "Konstruktion" } },
-      { value: same("Wilwood"), label: { en: "brake caliper", de: "Bremssattel" } },
-    ],
-    page: {
-      intro: [
-        {
-          en: "For drifting, a Mazda MX-5 needs a handbrake that locks the rear wheels on demand. I added a second, separate brake caliper on each rear wheel for it.",
-          de: "Zum Driften braucht ein Mazda MX-5 eine Handbremse, die die Hinterräder auf Knopfdruck blockiert. Dafür habe ich an jedem Hinterrad einen zweiten, getrennten Bremssattel vorgesehen.",
-        },
-        {
-          en: "The bracket that holds the Wilwood caliper on the hub carrier is my own design in Fusion 360, fitted to the existing mounting points.",
-          de: "Den Halter, der den Wilwood-Sattel am Radträger hält, habe ich selbst in Fusion 360 konstruiert, passend zu den vorhandenen Befestigungspunkten.",
-        },
-      ],
-      highlights: [
-        {
-          title: { en: "Designed around the existing parts", de: "Um die vorhandenen Teile herum konstruiert" },
-          body: {
-            en: "Hub carrier and brake disc modelled first, then the bracket designed to fit the free space and the original mounting points.",
-            de: "Zuerst Radträger und Bremsscheibe nachmodelliert, dann den Halter in den freien Bauraum und an die originalen Befestigungspunkte konstruiert.",
-          },
-          image: "/images/mx5-handbrake/cad.jpg",
-        },
-        {
-          title: { en: "Separate caliper for the handbrake", de: "Eigener Sattel für die Handbremse" },
-          body: {
-            en: "The second caliper works independently of the service brake, so the handbrake can be pulled hard without affecting it.",
-            de: "Der zweite Sattel arbeitet unabhängig von der Betriebsbremse, so kann die Handbremse kräftig gezogen werden, ohne sie zu beeinflussen.",
-          },
-          image: "/images/mx5-handbrake/installed.jpg",
-        },
-        {
-          title: { en: "From the parts to the car", de: "Von den Teilen zum Auto" },
-          body: {
-            en: "Two Wilwood calipers, brackets, bolts and pads, laid out before fitting. Behind the wheel, the original caliper and the handbrake caliper now sit side by side on the same disc.",
-            de: "Zwei Wilwood-Sättel, Halter, Schrauben und Beläge, vor dem Einbau bereitgelegt. Hinter der Felge sitzen jetzt Serien- und Handbremssattel nebeneinander an derselben Scheibe.",
-          },
-          image: "/images/mx5-handbrake/finished.jpg",
-        },
-      ],
-      specs: [
-        { label: { en: "Vehicle", de: "Fahrzeug" }, value: same("Mazda MX-5") },
-        { label: { en: "Caliper", de: "Bremssattel" }, value: same("Wilwood") },
-        { label: { en: "Bracket", de: "Halter" }, value: { en: "Own design, Fusion 360", de: "Eigene Konstruktion, Fusion 360" } },
-      ],
-      gallery: [
-        { src: "/images/mx5-handbrake/bench.jpg", caption: { en: "Original caliper next to the Wilwood caliper with bracket", de: "Seriensattel neben dem Wilwood-Sattel mit Halter" } },
-        { src: "/images/mx5-handbrake/bracket-side.jpg", caption: { en: "Bracket on the hub carrier, brake line to the Wilwood caliper", de: "Halter am Radträger, Bremsleitung zum Wilwood-Sattel" } },
-        { src: "/images/mx5-handbrake/installed-2.jpg", caption: { en: "Fitted on the other side", de: "Eingebaut auf der anderen Seite" } },
-        { src: "/images/mx5-handbrake/cad-phone.jpg", caption: { en: "Bracket on the hub carrier in CAD", de: "Halter am Radträger im CAD" } },
-      ],
-    },
-  },
-  {
     slug: "compcorde",
     name: same("Compcorde"),
     category: "model",
@@ -294,6 +161,139 @@ export const projects: Project[] = [
           label: { en: "Files and build guide on Cults3D", de: "Dateien und Bauanleitung auf Cults3D" },
           url: "https://cults3d.com/en/3d-model/game/compcorde-1-10-rc-drift-chassis-reved-rdx-conversion",
         },
+      ],
+    },
+  },
+  {
+    slug: "drift-quad",
+    name: { en: "Mini drift quad", de: "Mini-Drift-Quad" },
+    category: "vehicle",
+    summary: {
+      en: "A 125 cc quad from China rebuilt for drifting, with plastic sleeves on the rear wheels, kart tyres at the front and a hand-painted tank.",
+      de: "125er-Quad aus China zum Drift-Quad umgebaut, mit Kunststoffhülsen hinten, Kartreifen vorne und selbst bemaltem Tank.",
+    },
+    cutout: "/images/projects/drift-quad.webp",
+    cutoutAlt: { en: "The drift quad from above at an angle", de: "Das Drift-Quad schräg von oben" },
+    facts: [
+      { value: same("125 cm³"), label: { en: "Lifan engine", de: "Lifan-Motor" } },
+      { value: { en: "3 gears", de: "3 Gänge" }, label: { en: "gearbox", de: "Getriebe" } },
+    ],
+    page: {
+      intro: [
+        {
+          en: "The starting point was a red KMD 125 cc quad from China with a three-speed Lifan engine. I turned it into a drift quad that slides in a controlled way on grass and tarmac.",
+          de: "Ausgangsbasis war ein rotes KMD-Quad aus China mit 125-cm³-Lifan-Motor und drei Gängen. Daraus habe ich ein Drift-Quad gemacht, das auf Gras und Asphalt kontrolliert rutscht.",
+        },
+        {
+          en: "At the rear, smooth plastic sleeves over the tyres take away the grip, at the front kart tyres keep it. I painted the frame and painted the tank by hand.",
+          de: "Hinten nehmen glatte Kunststoffhülsen über den Reifen den Grip, vorne sorgen Kartreifen für Halt. Den Rahmen habe ich lackiert und den Tank von Hand bemalt.",
+        },
+      ],
+      highlights: [
+        {
+          title: { en: "Sleeves at the rear", de: "Hülsen hinten" },
+          body: {
+            en: "Plastic sleeves over the rear tyres let the back slide out at low speed, so the quad drifts without much power.",
+            de: "Kunststoffhülsen über den Hinterreifen lassen das Heck schon bei wenig Tempo ausbrechen, so driftet das Quad ohne viel Leistung.",
+          },
+          image: "/images/drift-quad/rear-sleeve.jpg",
+        },
+        {
+          title: { en: "Kart tyres at the front", de: "Kartreifen vorne" },
+          body: {
+            en: "Wide kart tyres give the front axle grip, so the quad can be steered through the drift.",
+            de: "Breite Kartreifen geben der Vorderachse Grip, so lässt sich das Quad durch den Drift lenken.",
+          },
+          image: "/images/drift-quad/front-tyre.jpg",
+        },
+        {
+          title: { en: "Hand-painted tank", de: "Von Hand bemalter Tank" },
+          body: {
+            en: "New paint on the frame, and the tank painted by hand with a sunset motif.",
+            de: "Neuer Lack am Rahmen und der Tank von Hand mit einem Sonnenuntergang bemalt.",
+          },
+          image: "/images/drift-quad/tank.jpg",
+        },
+      ],
+      specs: [
+        { label: { en: "Base", de: "Basis" }, value: { en: "KMD quad from China", de: "KMD-Quad aus China" } },
+        { label: { en: "Engine", de: "Motor" }, value: { en: "Lifan, 125 cm³, 3 gears", de: "Lifan, 125 cm³, 3 Gänge" } },
+        { label: { en: "Rear", de: "Hinten" }, value: { en: "Plastic sleeves over the tyres", de: "Kunststoffhülsen über den Reifen" } },
+        { label: { en: "Front", de: "Vorne" }, value: { en: "Kart tyres", de: "Kartreifen" } },
+        { label: { en: "Finish", de: "Optik" }, value: { en: "Frame painted, tank painted by hand", de: "Rahmen lackiert, Tank von Hand bemalt" } },
+      ],
+      gallery: [
+        { src: "/images/drift-quad/base.jpg", caption: { en: "The red quad as I bought it", de: "Das rote Quad im Ausgangszustand" } },
+        { src: "/images/drift-quad/side.jpg", caption: { en: "Finished, from the side", de: "Fertig, von der Seite" } },
+        { src: "/images/drift-quad/front.jpg", caption: { en: "Bars and tank", de: "Lenker und Tank" } },
+        { src: "/images/drift-quad/bars.jpg", caption: { en: "Cockpit", de: "Cockpit" } },
+        { src: "/images/drift-quad/garden.jpg", caption: { en: "On the lawn", de: "Auf dem Rasen" } },
+        { src: "/images/drift-quad/drift.jpg", caption: { en: "Ready to drift", de: "Bereit zum Driften" } },
+      ],
+    },
+  },
+  {
+    slug: "mx5-handbrake",
+    name: { en: "MX-5 handbrake", de: "Handbremse MX-5" },
+    category: "vehicle",
+    summary: {
+      en: "An extra brake caliper for a hydraulic handbrake on the rear axle, with a bracket I designed for the hub carrier.",
+      de: "Eigener Bremssattel für die Handbremse an der Hinterachse, mit selbst konstruiertem Halter am Radträger.",
+    },
+    cutout: "/images/projects/mx5-handbrake-v2.webp",
+    cutoutAlt: { en: "CAD model of the rear axle with the extra brake caliper", de: "CAD-Modell der Hinterachse mit zusätzlichem Bremssattel" },
+    facts: [
+      { value: same("Fusion 360"), label: { en: "design", de: "Konstruktion" } },
+      { value: same("Wilwood"), label: { en: "brake caliper", de: "Bremssattel" } },
+    ],
+    page: {
+      intro: [
+        {
+          en: "For drifting, a Mazda MX-5 needs a handbrake that locks the rear wheels on demand. I added a second, separate brake caliper on each rear wheel for it.",
+          de: "Zum Driften braucht ein Mazda MX-5 eine Handbremse, die die Hinterräder auf Knopfdruck blockiert. Dafür habe ich an jedem Hinterrad einen zweiten, getrennten Bremssattel vorgesehen.",
+        },
+        {
+          en: "The bracket that holds the Wilwood caliper on the hub carrier is my own design in Fusion 360, fitted to the existing mounting points.",
+          de: "Den Halter, der den Wilwood-Sattel am Radträger hält, habe ich selbst in Fusion 360 konstruiert, passend zu den vorhandenen Befestigungspunkten.",
+        },
+      ],
+      highlights: [
+        {
+          title: { en: "Ready to fit", de: "Bereit für den Einbau" },
+          body: {
+            en: "Two Wilwood calipers, my own brackets, bolts and pads, laid out before fitting.",
+            de: "Zwei Wilwood-Sättel, die eigenen Halter, Schrauben und Beläge, vor dem Einbau bereitgelegt.",
+          },
+          image: "/images/mx5-handbrake/parts.jpg",
+        },
+        {
+          title: { en: "Designed around the existing parts", de: "Um die vorhandenen Teile herum konstruiert" },
+          body: {
+            en: "Hub carrier and brake disc modelled first, then the bracket designed to fit the free space and the original mounting points.",
+            de: "Zuerst Radträger und Bremsscheibe nachmodelliert, dann den Halter in den freien Bauraum und an die originalen Befestigungspunkte konstruiert.",
+          },
+          image: "/images/mx5-handbrake/cad.jpg",
+        },
+        {
+          title: { en: "Separate caliper for the handbrake", de: "Eigener Sattel für die Handbremse" },
+          body: {
+            en: "The second caliper works independently of the service brake, so the handbrake can be pulled hard without affecting it.",
+            de: "Der zweite Sattel arbeitet unabhängig von der Betriebsbremse, so kann die Handbremse kräftig gezogen werden, ohne sie zu beeinflussen.",
+          },
+          image: "/images/mx5-handbrake/installed.jpg",
+        },
+      ],
+      specs: [
+        { label: { en: "Vehicle", de: "Fahrzeug" }, value: same("Mazda MX-5") },
+        { label: { en: "Caliper", de: "Bremssattel" }, value: same("Wilwood") },
+        { label: { en: "Bracket", de: "Halter" }, value: { en: "Own design, Fusion 360", de: "Eigene Konstruktion, Fusion 360" } },
+      ],
+      gallery: [
+        { src: "/images/mx5-handbrake/finished.jpg", caption: { en: "Finished: original and handbrake caliper side by side behind the wheel", de: "Fertig: Serien- und Handbremssattel nebeneinander hinter der Felge" } },
+        { src: "/images/mx5-handbrake/bench.jpg", caption: { en: "Original caliper next to the Wilwood caliper with bracket", de: "Seriensattel neben dem Wilwood-Sattel mit Halter" } },
+        { src: "/images/mx5-handbrake/bracket-side.jpg", caption: { en: "Bracket on the hub carrier, brake line to the Wilwood caliper", de: "Halter am Radträger, Bremsleitung zum Wilwood-Sattel" } },
+        { src: "/images/mx5-handbrake/installed-2.jpg", caption: { en: "Fitted on the other side", de: "Eingebaut auf der anderen Seite" } },
+        { src: "/images/mx5-handbrake/cad-phone.jpg", caption: { en: "Bracket on the hub carrier in CAD", de: "Halter am Radträger im CAD" } },
       ],
     },
   },

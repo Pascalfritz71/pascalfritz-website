@@ -1,106 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Pascal Fritz, CV</title>
-<style>
+<html lang="en"><head><meta charset="utf-8"><title>Pascal Fritz, CV</title><style>
 @font-face { font-family: "Archivo"; src: url("../src/fonts/archivo-wdth.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --fg: #1d1e22; --soft: #55585f; --line: #c3c5c9; --panel: #e6e7e9;
-  --accent: #ff5a1f; --cad: #a8370b;
-  --s1: #d9451c; --s2: #f08a24; --s3: #e8d3ab;
-  --dark: #1d1e22; --dark-panel: #26272b; --dark-fg: #f1f1f2; --dark-soft: #a3a6ad; --dark-line: #34363c;
-}
+:root { --fg: #1d1e22; --soft: #5a5d64; --line: #d3d5d9; --panel: #eff0f2; --accent: #ff5a1f; --cad: #a8370b; --s1: #d9451c; --s2: #f08a24; --s3: #e8d3ab; }
 html, body { width: 210mm; height: 297mm; }
-body {
-  font-family: "Archivo", sans-serif; font-size: 8.7pt; line-height: 1.38; color: var(--fg);
-  background: #eeeff0; -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  position: relative; overflow: hidden;
-}
-.label { font-size: 7pt; font-weight: 760; font-stretch: 105%; letter-spacing: .06em; text-transform: uppercase; }
-h2 { font-size: 10.5pt; font-weight: 830; font-stretch: 112%; text-transform: uppercase; letter-spacing: .01em; margin: 0 0 2.4mm; display: flex; align-items: center; gap: 2.5mm; }
+body { font-family: "Archivo", sans-serif; font-size: 8.7pt; line-height: 1.4; color: var(--fg); background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; padding: 12mm 12mm 0; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
+.name { font-size: 30pt; line-height: .95; font-weight: 830; font-stretch: 112%; text-transform: uppercase; }
+.role { margin-top: 2.2mm; font-size: 11.5pt; font-weight: 600; font-stretch: 105%; color: var(--soft); }
+.tags { margin-top: 3.2mm; display: flex; flex-wrap: wrap; gap: 1.5mm; }
+.tags span { border: .3mm solid var(--fg); border-radius: 1.2mm; padding: .6mm 2mm; font-size: 6.7pt; font-weight: 760; font-stretch: 105%; letter-spacing: .05em; text-transform: uppercase; }
+.portrait { width: 31mm; aspect-ratio: 4 / 5; flex: none; border-radius: 2.4mm; overflow: hidden; border: .9mm solid #fff; box-shadow: 0 0 0 .3mm var(--line), 0 2mm 4mm rgb(0 0 0 / .14); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.rule { display: flex; align-items: center; gap: 1.2mm; margin: 5mm 0 5.5mm; }
+.rule i { width: 7mm; height: 1.8mm; transform: skewX(-28deg); border-radius: .3mm; }
+.rule i:nth-child(1) { background: var(--s1); } .rule i:nth-child(2) { background: var(--s2); } .rule i:nth-child(3) { background: var(--s3); }
+.rule b { flex: 1; height: .3mm; background: var(--line); margin-left: 1.5mm; }
+main { display: grid; grid-template-columns: 58mm 1fr; gap: 7mm; }
+aside { background: var(--panel); border-radius: 3mm; padding: 5mm; display: flex; flex-direction: column; height: 223mm; }
+aside section + section { margin-top: 5.5mm; }
+.label { font-size: 7pt; font-weight: 780; font-stretch: 105%; letter-spacing: .07em; text-transform: uppercase; color: var(--cad); margin-bottom: 2mm; }
+.kv dt { font-size: 6.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.kv dd { margin-bottom: 1.9mm; font-size: 8.5pt; }
+.skillgroup + .skillgroup { margin-top: 2.4mm; }
+.skillgroup h3 { font-size: 8.1pt; font-weight: 760; font-stretch: 105%; margin-bottom: 1.2mm; }
+.chips { display: flex; flex-wrap: wrap; gap: 1.1mm; }
+.chips span { background: #fff; border-radius: 1.1mm; padding: .4mm 1.6mm; font-size: 7pt; color: #33353a; }
+.lang { display: flex; justify-content: space-between; padding: 1.1mm 0; border-bottom: .25mm solid var(--line); }
+.lang .lvl { color: var(--soft); font-size: 7.6pt; }
+.qr { margin-top: auto !important; display: flex; gap: 3mm; align-items: center; font-size: 7.3pt; color: var(--soft); }
+.qr img { width: 16mm; height: 16mm; background: #fff; padding: 1.2mm; border-radius: 1.2mm; flex: none; }
+.qr b { display: block; color: var(--fg); font-size: 8.2pt; font-weight: 780; font-stretch: 105%; text-transform: uppercase; margin-bottom: .5mm; }
+h2 { font-size: 10.5pt; font-weight: 830; font-stretch: 112%; text-transform: uppercase; margin: 0 0 2.4mm; display: flex; align-items: center; gap: 2.5mm; }
 h2::after { content: ""; flex: 1; height: .3mm; background: var(--line); }
-
-/* Header on the stage */
-header {
-  position: relative; height: 54mm; padding: 7mm 12mm 0 12mm;
-  background: radial-gradient(ellipse at 40% 75%, #f6f6f7 0%, #dcdde0 55%, #c4c6ca 100%);
-  display: flex; gap: 8mm; align-items: center;
-}
-.portrait { width: 38mm; height: 38mm; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 2.2mm 3.5mm rgb(0 0 0 / .22); border: .9mm solid #f1f1f2; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
-.name { font-size: 33pt; line-height: .95; font-weight: 830; font-stretch: 112%; text-transform: uppercase; letter-spacing: .005em; }
-.role { margin-top: 2.6mm; font-size: 12pt; font-weight: 600; font-stretch: 105%; color: var(--soft); }
-.role b { color: var(--accent); font-weight: 760; }
-.tags { margin-top: 3.4mm; display: flex; flex-wrap: wrap; gap: 1.6mm; }
-.tags span { border: .3mm solid var(--fg); border-radius: 1.4mm; padding: .7mm 2.2mm; font-size: 6.9pt; font-weight: 760; font-stretch: 105%; letter-spacing: .05em; text-transform: uppercase; }
-.stripes { position: absolute; right: 9mm; top: 7mm; width: 34mm; }
-.stripes i { display: block; height: 2.6mm; margin-bottom: 1.1mm; transform: skewX(-28deg); border-radius: .4mm; }
-.stripes i:nth-child(1) { background: var(--s1); margin-left: 6mm; }
-.stripes i:nth-child(2) { background: var(--s2); margin-left: 3mm; margin-right: 3mm; }
-.stripes i:nth-child(3) { background: var(--s3); margin-right: 6mm; }
-
-main { display: grid; grid-template-columns: 62mm 1fr; gap: 7mm; padding: 5mm 12mm 0 12mm; }
-
-/* Dark sidebar like the site's dark sections */
-aside { background: var(--dark); color: var(--dark-fg); border-radius: 4mm; padding: 6mm 5.5mm; margin-top: -14mm; position: relative; display: flex; flex-direction: column; }
-aside .label { color: var(--accent); margin-bottom: 2.2mm; }
-aside section + section { margin-top: 6mm; }
-.kv dt { font-size: 6.6pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--dark-soft); }
-.kv dd { margin-bottom: 2.1mm; font-size: 8.6pt; }
-.skillgroup + .skillgroup { margin-top: 2.6mm; }
-.skillgroup h3 { font-size: 8.2pt; font-weight: 760; font-stretch: 105%; margin-bottom: 1.3mm; }
-.chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
-.chips span { background: var(--dark-panel); border: .25mm solid var(--dark-line); border-radius: 1.2mm; padding: .45mm 1.7mm; font-size: 7.1pt; color: #d9dadd; }
-.lang { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.8mm; }
-.lang { border-bottom: .25mm solid var(--dark-line); padding-bottom: 1.4mm; }
-.lang .lvl { font-size: 7.6pt; color: var(--dark-soft); }
-
-/* Main column */
-.summary { font-size: 9pt; color: #33353a; border-left: .8mm solid var(--accent); padding-left: 3.2mm; margin-bottom: 4mm; }
-.job { position: relative; padding-left: 4.6mm; margin-bottom: 2.8mm; }
-.job::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--accent); }
-.job::after { content: ""; position: absolute; left: 1mm; top: 4.6mm; bottom: -2.6mm; width: .25mm; background: var(--line); }
-.job:last-child::after { display: none; }
+.summary { font-size: 9pt; color: #33353a; margin-bottom: 4.2mm; }
+section.block { margin-bottom: 3.6mm; }
+.job { padding-left: 3.6mm; margin-bottom: 2.7mm; border-left: .5mm solid var(--line); }
+.job::before, .job::after { display: none; }
 .jobhead { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-.jobhead strong { font-size: 9.8pt; font-weight: 780; font-stretch: 105%; }
-.jobhead .when { font-size: 7.6pt; font-weight: 700; color: var(--soft); white-space: nowrap; }
-.org { font-size: 8.3pt; font-weight: 650; color: var(--cad); margin-bottom: .8mm; }
+.jobhead strong { font-size: 9.6pt; font-weight: 780; font-stretch: 105%; }
+.jobhead .when { font-size: 7.5pt; font-weight: 700; color: var(--soft); white-space: nowrap; }
+.org { font-size: 8.2pt; font-weight: 650; color: var(--cad); margin-bottom: .7mm; }
 .org span { color: var(--soft); font-weight: 400; }
 ul { list-style: none; }
 li { position: relative; padding-left: 3mm; }
-li::before { content: ""; position: absolute; left: 0; top: 2.05mm; width: 1.4mm; height: .3mm; background: var(--soft); }
-section.block { margin-bottom: 3.4mm; }
-
+li::before { content: ""; position: absolute; left: 0; top: 2mm; width: 1.4mm; height: .3mm; background: var(--soft); }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
-.card { position: relative; background: var(--panel); border-radius: 3mm; padding: 3.2mm 3.4mm; overflow: hidden; }
-.card strong { display: block; font-size: 8.8pt; font-weight: 800; font-stretch: 108%; text-transform: uppercase; }
-.card .when { font-size: 7.2pt; font-weight: 700; color: var(--cad); margin-bottom: .8mm; }
-.card p { font-size: 8pt; position: relative; z-index: 1; }
-.card img.pic { position: absolute; right: -1mm; bottom: 1.5mm; width: 27mm; filter: drop-shadow(0 1.4mm 1.2mm rgb(0 0 0 / .25)); }
-.qr { margin-top: auto !important; display: flex; gap: 3mm; align-items: center; padding-top: 4mm; border-top: .25mm solid var(--dark-line); font-size: 7.4pt; color: var(--dark-soft); }
-.qr img { width: 17mm; height: 17mm; background: #f1f1f2; padding: 1.4mm; border-radius: 1.4mm; flex: none; }
-.qr b { display: block; color: var(--dark-fg); font-size: 8.4pt; font-weight: 780; font-stretch: 105%; text-transform: uppercase; margin-bottom: .6mm; }
-.weblink { display: flex; gap: 3mm; align-items: center; margin-top: 3mm; padding: 2.6mm 3.2mm; border: .3mm solid var(--line); border-radius: 3mm; }
-.weblink img { width: 15mm; height: 15mm; }
-.weblink b { display: block; font-size: 8.6pt; font-weight: 780; font-stretch: 105%; text-transform: uppercase; }
-.weblink a { color: var(--fg); text-decoration: none; font-size: 8.3pt; }
-.weblink small { display: block; color: var(--soft); font-size: 7.6pt; }
-</style>
-</head>
+.card { position: relative; border-radius: 3mm; overflow: hidden; background: radial-gradient(ellipse at 50% 80%, #f7f7f8 0%, #e6e7e9 65%, #d6d8db 100%); padding: 3mm 3.2mm 0; height: 43mm; }
+.card strong { display: block; font-size: 8.6pt; font-weight: 800; font-stretch: 108%; text-transform: uppercase; }
+.card .when { font-size: 7.1pt; font-weight: 700; color: var(--cad); }
+.card p { font-size: 7.8pt; margin-top: .6mm; color: #33353a; }
+.card img { position: absolute; left: 50%; bottom: 1.6mm; transform: translateX(-50%); height: 19mm; max-width: 80%; object-fit: contain; filter: drop-shadow(0 1.3mm 1.1mm rgb(0 0 0 / .22)); }
+</style></head>
 <body>
 <header>
-  <div class="portrait"><img src="portrait.jpg" alt="Pascal Fritz"></div>
   <div>
     <div class="name">Pascal Fritz</div>
     <div class="role">Prototyping &amp; Industrial Engineer</div>
     <div class="tags"><span>High Voltage</span><span>CAD</span><span>Rapid Manufacturing</span><span>Small Series</span><span>Supply Chain</span></div>
   </div>
-  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="portrait"><img src="portrait.jpg" alt="Pascal Fritz"></div>
 </header>
-
+<div class="rule" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 <main>
   <aside>
     <section>
@@ -118,24 +80,24 @@ section.block { margin-bottom: 3.4mm; }
       <div class="skillgroup"><h3>Manufacturing</h3><div class="chips"><span>FDM / SLA</span><span>CNC milling &amp; turning</span><span>Laser cutting</span><span>Sheet metal</span><span>Carbon</span></div></div>
       <div class="skillgroup"><h3>Electrics &amp; Integration</h3><div class="chips"><span>HV qualification 3S</span><span>HV/LV design</span><span>Battery systems</span><span>Soldering</span><span>Sensor integration</span><span>Field testing</span></div></div>
       <div class="skillgroup"><h3>Processes &amp; Supply Chain</h3><div class="chips"><span>Assembly &amp; inspection</span><span>Process optimization</span><span>Root cause analysis</span><span>Supplier mgmt.</span><span>Procurement</span></div></div>
+
     </section>
     <section>
       <div class="label">Languages</div>
       <div class="lang"><span>German</span><span class="lvl">Native</span></div>
-      <div class="lang"><span>French</span><span class="lvl">Native</span></div>
-      <div class="lang"><span>English</span><span class="lvl">Native</span></div>
-      <div class="lang"><span>Spanish</span><span class="lvl">B2</span></div>
-      <div class="lang"><span>Italian</span><span class="lvl">B1</span></div>
+<div class="lang"><span>French</span><span class="lvl">Native</span></div>
+<div class="lang"><span>English</span><span class="lvl">Native</span></div>
+<div class="lang"><span>Spanish</span><span class="lvl">B2</span></div>
+<div class="lang"><span>Italian</span><span class="lvl">B1</span></div>
+
     </section>
     <section class="qr">
       <img src="qr.svg" alt="">
       <div><b>All projects online</b>Kart, RC cars and more, with photos, CAD and videos</div>
     </section>
   </aside>
-
   <div>
     <p class="summary">German-French industrial engineer (KIT) with three years of hands-on experience building complete vehicle and energy systems, from concept and material selection to prototype. I design in CAD, manufacture with CNC, 3D printing and sheet metal, build HV/LV electrics myself and lead teams from engineers to assembly staff. Lived in Asia for ten years.</p>
-
     <section class="block">
       <h2>Experience</h2>
       <div class="job">
@@ -169,7 +131,6 @@ section.block { margin-bottom: 3.4mm; }
         </ul>
       </div>
     </section>
-
     <section class="block">
       <h2>Education</h2>
       <div class="job">
@@ -181,23 +142,13 @@ section.block { margin-bottom: 3.4mm; }
         <div class="org">Wagenburg-Gymnasium Stuttgart <span>· Grade 1.5</span></div>
       </div>
     </section>
-
     <section class="block" style="margin-bottom:0">
       <h2>Projects</h2>
       <div class="projects">
-        <div class="card">
-          <strong>Self-built electric kart</strong>
-          <div class="when">since 2025</div>
-          <p>96 V, 50 kW, 80 km/h, 9 kWh, 120 kg. Frame, battery and drivetrain designed and built myself.</p>
-        </div>
-        <div class="card">
-          <strong>RC drift cars</strong>
-          <div class="when">since 2021</div>
-          <p>Developed my own multi-link axle; sold 50 cars and CAD files worldwide.</p>
-        </div>
+        <div class="card"><strong>Self-built electric kart</strong><div class="when">since 2025</div><p>96 V, 50 kW, 80 km/h, 9 kWh, 120 kg. Frame, battery and drivetrain designed and built myself.</p><img src="kart.png" alt=""></div>
+        <div class="card"><strong>RC drift cars</strong><div class="when">since 2021</div><p>Developed my own multi-link axle; sold 50 cars and CAD files worldwide.</p><img src="rc.png" alt=""></div>
       </div>
     </section>
   </div>
 </main>
-</body>
-</html>
+</body></html>

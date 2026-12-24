@@ -71,7 +71,7 @@ export default async function Home() {
       {/* About me, kept short: who, what, portrait */}
       <section className="stage -mt-16 overflow-hidden pt-16">
         <Container className="flex flex-wrap items-center gap-x-14 gap-y-8 pt-8 pb-12 sm:pt-10 sm:pb-14">
-          <div className="relative aspect-square w-40 shrink-0 overflow-hidden rounded-full shadow-[0_18px_40px_rgb(0_0_0/0.2)] sm:w-56">
+          <div className="relative aspect-[4/5] w-36 shrink-0 overflow-hidden rounded-card border-4 border-[#f4f4f5] shadow-[0_18px_40px_rgb(0_0_0/0.2)] sm:w-48">
             <Image src={owner.portrait} alt={home.portraitAlt[locale]} fill preload sizes="224px" className="object-cover object-top" />
           </div>
           <div className="min-w-0 flex-[1_1_28rem]">
@@ -134,20 +134,13 @@ export default async function Home() {
       <section id="projekte" className="scroll-mt-16 py-24">
         <Container>
           <h2 className="type-h2">{dict.home.allProjects}</h2>
-          {(["vehicle", "model"] as const).map((cat) => (
-            <div key={cat}>
-              <h3 className="type-label mt-10">{cat === "vehicle" ? dict.home.vehicles : dict.home.models}</h3>
-              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {projects
-                  .filter((p) => p.category === cat)
-                  .map((p) => (
-                    <li key={p.slug}>
-                      <ProjectCard p={p} locale={locale} />
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))}
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p) => (
+              <li key={p.slug}>
+                <ProjectCard p={p} locale={locale} />
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
