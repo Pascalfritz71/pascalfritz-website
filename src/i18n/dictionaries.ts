@@ -119,6 +119,7 @@ const en = {
     photos: "Photos",
     videoTitle: "Video",
     statsTitle: "Response",
+    features: "Features",
     nextProject: "Next project",
   },
   video: {
@@ -273,6 +274,7 @@ const de: Dictionary = {
     photos: "Fotos",
     videoTitle: "Video",
     statsTitle: "Resonanz",
+    features: "Funktionen",
     nextProject: "Nächstes Projekt",
   },
   video: {

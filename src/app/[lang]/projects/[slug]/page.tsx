@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
       </section>
 
       {/* Key data, response and video */}
-      {(page.specs || page.stats || page.video) && (
+      {(page.specs || page.features || page.stats || page.video) && (
         <section className="theme-dark py-24">
           <Container>
             {page.specs && (
@@ -129,6 +129,19 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                   ))}
                 </dl>
               </>
+            )}
+            {page.features && (
+              <div className={page.specs ? "mt-16" : ""}>
+                <h3 className="type-h3">{dict.project.features}</h3>
+                <ul className="mt-6 grid gap-x-12 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {page.features.map((f) => (
+                    <li key={f.en} className="flex gap-3">
+                      <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{f[locale]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
             {page.stats && (
               <div className={page.specs ? "mt-16" : ""}>

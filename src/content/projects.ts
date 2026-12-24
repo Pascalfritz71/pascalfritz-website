@@ -34,6 +34,8 @@ export type ProjectPage = {
   /** What makes it special, each next to a photo */
   highlights?: { title: L; body: L; image?: string }[];
   specs?: Fact[];
+  /** Short feature list, shown with the key data */
+  features?: L[];
   gallery?: { src: string; caption: L }[];
   video?: { id: string; title: string; channel: string; date: L; length: string; poster: string };
   stats?: { asOf: L; items: Fact[] };
@@ -351,40 +353,48 @@ export const projects: Project[] = [
     name: same("PRC 3"),
     category: "model",
     summary: {
-      en: "1:24 RC drift car with rear-wheel drive and a printed gearbox. Files on Cults3D.",
-      de: "RC-Drift-Auto im Maßstab 1:24 mit Heckantrieb und gedrucktem Getriebe. Dateien auf Cults3D.",
+      en: "1:24 RC drift car with all-wheel steering, about the size of an iPhone 13. Files on Cults3D.",
+      de: "RC-Drift-Auto im Maßstab 1:24 mit Allradlenkung, etwa so groß wie ein iPhone 13. Dateien auf Cults3D.",
     },
     cutout: "/images/projects/prc3.webp",
     cutoutAlt: { en: "The small RC chassis with a red motor", de: "Das kleine RC-Chassis mit rotem Motor" },
     facts: [
       { value: same("1:24"), label: { en: "scale", de: "Maßstab" } },
-      { value: same("7500 KV"), label: { en: "motor", de: "Motor" } },
+      { value: same("4"), label: { en: "steered wheels", de: "gelenkte Räder" } },
     ],
     page: {
       intro: [
         {
-          en: "The PRC 3 is a small drift car at 1:24, in the size of a Mini-Z. It has rear-wheel drive, and even the gears are 3D-printed.",
-          de: "Der PRC 3 ist ein kleines Drift-Auto im Maßstab 1:24, in der Größe eines Mini-Z. Er hat Heckantrieb, und selbst die Zahnräder sind 3D-gedruckt.",
+          en: "The PRC 3 is a small drift car at 1:24, about the size of an iPhone 13. All four wheels steer, it has rear-wheel drive, and even the helical gears are 3D-printed in PLA+.",
+          de: "Der PRC 3 ist ein kleines Drift-Auto im Maßstab 1:24, etwa so groß wie ein iPhone 13. Alle vier Räder lenken, angetrieben wird hinten, und selbst die schrägverzahnten Zahnräder sind aus PLA+ gedruckt.",
         },
         {
-          en: "I sell the print files on Cults3D: front gear, rear gear, pinion and gearbox included.",
-          de: "Die Druckdateien verkaufe ich auf Cults3D: Vorder- und Hinterrad, Ritzel und Getriebe inklusive.",
+          en: "Almost everything can be adjusted: wheelbase, Ackermann, caster and the motor mount. I sell the print files on Cults3D.",
+          de: "Fast alles lässt sich einstellen: Radstand, Ackermann, Nachlauf und die Motorhalterung. Die Druckdateien verkaufe ich auf Cults3D.",
         },
       ],
       highlights: [
         {
+          title: { en: "All four wheels steer", de: "Alle vier Räder lenken" },
+          body: {
+            en: "The rear wheels steer as well, with dynamic toe at the rear. For the axles and knuckles, Mini-Z parts can be fitted as an option.",
+            de: "Auch die Hinterräder lenken mit, hinten mit dynamischer Spur. Für Achsen und Achsschenkel passen optional Teile vom Mini-Z.",
+          },
+          image: "/images/prc3/three-quarter.jpg",
+        },
+        {
           title: { en: "Printed gears", de: "Gedruckte Zahnräder" },
           body: {
-            en: "Pinion, spur gear and gearbox are printed, so the whole drivetrain can be made at home.",
-            de: "Ritzel, Stirnrad und Getriebe sind gedruckt, so lässt sich der ganze Antrieb zu Hause herstellen.",
+            en: "Helical gears and gearbox are printed in PLA+ and run fully on ball bearings. The transmission can be reversed.",
+            de: "Schrägverzahnte Zahnräder und Getriebe sind aus PLA+ gedruckt und laufen komplett kugelgelagert. Das Getriebe ist umkehrbar.",
           },
           image: "/images/prc3/gears.jpg",
         },
         {
           title: { en: "Compact at 1:24", de: "Kompakt im Maßstab 1:24" },
           body: {
-            en: "Motor, electronics and steering fit onto a chassis the size of a hand, with a 7500 KV motor for drifting.",
-            de: "Motor, Elektronik und Lenkung passen auf ein Chassis in Handgröße, mit einem 7500-KV-Motor zum Driften.",
+            en: "Motor, electronics and steering fit onto a chassis the size of a phone. Different platforms take different electronics, the motor is a 7500 KV unit.",
+            de: "Motor, Elektronik und Lenkung passen auf ein Chassis in Handygröße. Verschiedene Plattformen nehmen unterschiedliche Elektronik auf, der Motor hat 7500 KV.",
           },
           image: "/images/prc3/top.jpg",
         },
@@ -393,10 +403,26 @@ export const projects: Project[] = [
         { label: { en: "Scale", de: "Maßstab" }, value: same("1:24") },
         { label: { en: "Drive", de: "Antrieb" }, value: { en: "Rear-wheel drive", de: "Heckantrieb" } },
         { label: { en: "Motor", de: "Motor" }, value: same("7500 KV") },
-        { label: { en: "Printed parts", de: "Gedruckte Teile" }, value: { en: "Chassis, gears, gearbox", de: "Chassis, Zahnräder, Getriebe" } },
+        { label: { en: "Size", de: "Größe" }, value: { en: "About an iPhone 13", de: "Etwa ein iPhone 13" } },
+        { label: { en: "Steering", de: "Lenkung" }, value: { en: "All-wheel steering", de: "Allradlenkung" } },
+        { label: { en: "Shocks", de: "Dämpfer" }, value: { en: "SCX24, adjustable", de: "SCX24, einstellbar" } },
+        { label: { en: "Printed parts", de: "Gedruckte Teile" }, value: { en: "PLA+: chassis, gears, gearbox", de: "PLA+: Chassis, Zahnräder, Getriebe" } },
+      ],
+      features: [
+        { en: "Dynamic toe at the rear", de: "Dynamische Spur hinten" },
+        { en: "Adjustable SCX24 shocks", de: "Einstellbare SCX24-Dämpfer" },
+        { en: "Adjustable wheelbase", de: "Verstellbarer Radstand" },
+        { en: "Ackermann adjustment", de: "Ackermann einstellbar" },
+        { en: "Caster adjustment", de: "Nachlauf einstellbar" },
+        { en: "Adjustable motor mount", de: "Verstellbare Motorhalterung" },
+        { en: "Helical gears", de: "Schrägverzahnte Zahnräder" },
+        { en: "Reversible transmission", de: "Umkehrbares Getriebe" },
+        { en: "Fully ball-bearing", de: "Komplett kugelgelagert" },
+        { en: "Mounting points for unsprung weight", de: "Befestigungspunkte für Gewichte an den ungefederten Massen" },
+        { en: "Optional Mini-Z axles and knuckles", de: "Optional Achsen und Achsschenkel vom Mini-Z" },
+        { en: "Different platforms for the electronics", de: "Verschiedene Plattformen für die Elektronik" },
       ],
       gallery: [
-        { src: "/images/prc3/three-quarter.jpg", caption: { en: "From the front at an angle", de: "Schräg von vorne" } },
         { src: "/images/prc3/side.jpg", caption: { en: "From the side", de: "Von der Seite" } },
         { src: "/images/prc3/pair.jpg", caption: { en: "Two versions side by side", de: "Zwei Versionen nebeneinander" } },
       ],
