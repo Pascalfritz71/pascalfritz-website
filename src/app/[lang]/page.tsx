@@ -152,11 +152,21 @@ export default async function Home() {
             <p className="max-w-[44ch] text-fg-soft">{dict.home.defenceIntro}</p>
           </div>
           <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: defence.count }, (_, i) => (
-              <li key={i}>
+            {defence.tiles.map((t) => (
+              <li key={t.image}>
                 <Link href={`/${locale}/contact`} className="lift group flex h-full flex-col overflow-hidden rounded-card bg-panel">
                   <span className="hatch relative flex aspect-[16/10] items-center justify-center text-fg-soft">
-                    <LockIcon />
+                    <Image
+                      src={t.image}
+                      alt=""
+                      width={t.width}
+                      height={t.height}
+                      sizes="(min-width: 1024px) 380px, 80vw"
+                      className={`pointer-events-none select-none opacity-45 blur-[0.6px] ${t.width > t.height * 2 ? "w-[86%]" : "h-[80%] w-auto"}`}
+                    />
+                    <span className="absolute top-4 left-4 flex items-center gap-2 text-fg-soft">
+                      <LockIcon />
+                    </span>
                   </span>
                   <span className="flex flex-1 items-end justify-between gap-4 p-5 sm:p-6">
                     <span>

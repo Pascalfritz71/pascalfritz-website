@@ -11,9 +11,12 @@ export const owner = {
   portrait: "/images/projects/portrait.webp",
 };
 
-/** Defence projects: shown only as placeholders, details on request */
+/** Defence projects: only a greyed-out cut-out, details on request */
 export const defence = {
-  count: 2,
+  tiles: [
+    { image: "/images/projects/defence-1.webp", width: 1189, height: 199 },
+    { image: "/images/projects/defence-2.webp", width: 426, height: 438 },
+  ],
 };
 
 export const home = {

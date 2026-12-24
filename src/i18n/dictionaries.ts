@@ -53,7 +53,7 @@ const en = {
     eyebrow: "Project 1 of 6, 2024 to 2026",
     leaders: [
       { value: "52 km/h", label: "Top speed, measured" },
-      { value: "68 hp", label: "High-voltage drive" },
+      { value: "50 kW", label: "Peak power, high voltage" },
       { value: "≈ 120 kg", label: "Steel space frame" },
       { value: "Suspended", label: "Double wishbones front" },
     ],
@@ -208,7 +208,7 @@ const de: Dictionary = {
     eyebrow: "Projekt 1 von 6, 2024 bis 2026",
     leaders: [
       { value: "52 km/h", label: "Höchstgeschwindigkeit, gemessen" },
-      { value: "68 PS", label: "Hochvolt-Antrieb" },
+      { value: "50 kW", label: "Spitzenleistung, Hochvolt" },
       { value: "≈ 120 kg", label: "Gitterrohrrahmen, Stahl" },
       { value: "Vollgefedert", label: "Doppelquerlenker vorn" },
     ],
