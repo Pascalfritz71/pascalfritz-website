@@ -50,7 +50,6 @@ const en = {
   kart: {
     title: "Designed myself. Built myself.",
     subtitle: "An electric go-kart with a high-voltage drive, its own tube frame and suspension on all four wheels.",
-    eyebrow: "Project 1 of 6, 2024 to 2026",
     leaders: [
       { value: "52 km/h", label: "Top speed, measured" },
       { value: "50 kW", label: "Peak power, high voltage" },
@@ -70,7 +69,6 @@ const en = {
       { title: "Programmed", text: "Own firmware for the safety controller" },
     ],
     overviewLabel: "Technical overview",
-    overviewTitle: "Eight assemblies. All my own.",
     viewerHint: "Drag to rotate, scroll to zoom, click a number.",
     suspensionButton: "Show suspension",
     viewerLoading: "Loading 3D model",
@@ -205,7 +203,6 @@ const de: Dictionary = {
   kart: {
     title: "Selbst entwickelt. Selbst gebaut.",
     subtitle: "Ein Elektro-Go-Kart mit Hochvolt-Antrieb, eigenem Gitterrohrrahmen und Federung an allen vier Rädern.",
-    eyebrow: "Projekt 1 von 6, 2024 bis 2026",
     leaders: [
       { value: "52 km/h", label: "Höchstgeschwindigkeit, gemessen" },
       { value: "50 kW", label: "Spitzenleistung, Hochvolt" },
@@ -225,7 +222,6 @@ const de: Dictionary = {
       { title: "Programmiert", text: "Eigene Firmware für die Sicherheitssteuerung" },
     ],
     overviewLabel: "Technische Übersicht",
-    overviewTitle: "Acht Baugruppen. Alles selbst.",
     viewerHint: "Ziehen zum Drehen, scrollen zum Zoomen, Nummer anklicken.",
     suspensionButton: "Federung zeigen",
     viewerLoading: "3D-Modell wird geladen",

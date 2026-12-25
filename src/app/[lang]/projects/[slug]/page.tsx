@@ -36,6 +36,24 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const next = projects[(i + 1) % projects.length];
   const category = p.category === "vehicle" ? dict.home.vehicles : dict.home.models;
 
+  const galleryBlock = page.gallery && page.gallery.length > 0 && (
+        <section className="py-24">
+          <Container>
+            <h2 className="type-h2">{dict.project.photos}</h2>
+            <div className="mt-9 grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+              {page.gallery.map((ph) => (
+                <figure key={ph.src}>
+                  <a href={ph.src} target="_blank" rel="noopener" className="group relative block aspect-[4/3] overflow-hidden rounded-card">
+                    <Image src={ph.src} alt={ph.caption[locale]} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
+                  </a>
+                  <figcaption className="mt-2 text-small text-fg-soft">{ph.caption[locale]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Container>
+        </section>
+        );
+
   return (
     <>
       {/* The project cut out on the stage */}
@@ -135,6 +153,9 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         </section>
       )}
 
+      {/* With a 3D model, the photos follow it directly */}
+      {page.viewer && galleryBlock}
+
       {/* Key data, response and video */}
       {(page.specs || page.features || page.stats || page.video) && (
         <section className="theme-dark py-24">
@@ -203,23 +224,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
       )}
 
       {/* More photos */}
-      {page.gallery && page.gallery.length > 0 && (
-        <section className="py-24">
-          <Container>
-            <h2 className="type-h2">{dict.project.photos}</h2>
-            <div className="mt-9 grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-              {page.gallery.map((ph) => (
-                <figure key={ph.src}>
-                  <a href={ph.src} target="_blank" rel="noopener" className="group relative block aspect-[4/3] overflow-hidden rounded-card">
-                    <Image src={ph.src} alt={ph.caption[locale]} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
-                  </a>
-                  <figcaption className="mt-2 text-small text-fg-soft">{ph.caption[locale]}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
+      {!page.viewer && galleryBlock}
 
       {/* Next project */}
       <section className="stage py-20">

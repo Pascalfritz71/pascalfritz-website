@@ -47,7 +47,6 @@ export default async function KartPage() {
       {/* Hero: the kart cut out on the stage, key figures on leader lines */}
       <section className="stage -mt-16 overflow-hidden pt-16">
         <div className="px-5 pt-8 text-center sm:pt-10">
-          <p className="type-label">{k.eyebrow}</p>
           <h1 className="type-display mx-auto mt-3 max-w-[16ch]">{k.title}</h1>
           <p className="mx-auto mt-4 max-w-[40rem] text-lead text-fg-soft">{k.subtitle}</p>
         </div>
@@ -97,7 +96,6 @@ export default async function KartPage() {
       <section id="technik" className="theme-dark scroll-mt-16 bg-[radial-gradient(ellipse_at_50%_24%,#34363c_0%,#1d1e22_46%)] pt-24 pb-24">
         <Container>
           <Eyebrow>{k.overviewLabel}</Eyebrow>
-          <h2 className="type-h2">{k.overviewTitle}</h2>
         </Container>
         <div className="relative mx-auto mt-6 h-[24rem] max-w-[80rem] [mask-image:linear-gradient(to_right,transparent,black_9%,black_91%,transparent)] sm:h-[34rem] lg:h-[38rem]">
           <KartViewer

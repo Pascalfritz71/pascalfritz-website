@@ -81,8 +81,8 @@ export const projects: Project[] = [
     category: "model",
     year: same("2025"),
     summary: {
-      en: "1:10 RC drift chassis whose rear wheels steer along without changing their camber.",
-      de: "RC-Drift-Chassis 1:10, dessen Hinterräder mitlenken, ohne den Sturz zu ändern.",
+      en: "1:10 RC drift car with four wheel steering.",
+      de: "RC-Drift-Auto 1:10 mit Allradlenkung.",
     },
     cutout: "/images/projects/compcorde.webp",
     cutoutAlt: { en: "The Compcorde chassis from the front, from above", de: "Das Compcorde-Chassis schräg von vorne oben" },
@@ -120,32 +120,6 @@ export const projects: Project[] = [
         },
         hint: { en: "Drag to rotate, scroll to zoom. Wheels only sketched.", de: "Ziehen zum Drehen, scrollen zum Zoomen. Räder nur angedeutet." },
       },
-      highlights: [
-        {
-          title: { en: "Rear axle without camber change", de: "Hinterachse ohne Sturzänderung" },
-          body: {
-            en: "Two equal-length links guide each rear wheel, so its camber stays the same over the full suspension travel and the tyre always has the same contact patch.",
-            de: "Zwei gleich lange Lenker führen jedes Hinterrad, so bleibt der Sturz über den ganzen Federweg gleich und der Reifen hat immer dieselbe Aufstandsfläche.",
-          },
-          image: "/images/compcorde/rear-axle.jpg",
-        },
-        {
-          title: { en: "Rear wheels that steer along", de: "Mitlenkende Hinterräder" },
-          body: {
-            en: "The rear wheels turn in the same direction as the front wheels. A different hole on the servo horn sets how much: from mild to aggressive.",
-            de: "Die Hinterräder lenken in dieselbe Richtung wie die Vorderräder. Über eine andere Bohrung am Servohebel lässt sich einstellen, wie stark: von mild bis aggressiv.",
-          },
-          image: "/images/compcorde/rear.jpg",
-        },
-        {
-          title: { en: "Direct steering at the front", de: "Direktlenkung vorn" },
-          body: {
-            en: "The servo steers the front wheels without a bellcrank. Ackermann and steering link angle are adjustable, caster and wheelbase via slotted holes in the lower arm.",
-            de: "Das Servo lenkt die Vorderräder ohne Umlenkhebel. Ackermann und Winkel der Spurstangen sind einstellbar, Nachlauf und Radstand über Langlöcher am unteren Querlenker.",
-          },
-          image: "/images/compcorde/front.jpg",
-        },
-      ],
       specs: [
         { label: { en: "Scale", de: "Maßstab" }, value: same("1:10") },
         { label: { en: "Drive", de: "Antrieb" }, value: { en: "Rear-wheel drive", de: "Heckantrieb" } },
@@ -155,6 +129,9 @@ export const projects: Project[] = [
         { label: { en: "Download", de: "Download" }, value: { en: "STL files, build guide, parts list", de: "STL-Dateien, Bauanleitung, Teileliste" } },
       ],
       gallery: [
+        { src: "/images/compcorde/rear-axle.jpg", caption: { en: "Rear axle", de: "Hinterachse" } },
+        { src: "/images/compcorde/rear.jpg", caption: { en: "Rear with steering rear wheels", de: "Heck mit mitlenkenden Hinterrädern" } },
+        { src: "/images/compcorde/front.jpg", caption: { en: "Direct steering at the front", de: "Direktlenkung vorn" } },
         { src: "/images/compcorde/top-full.jpg", caption: { en: "Chassis from above", de: "Chassis von oben" } },
         { src: "/images/compcorde/side.jpg", caption: { en: "From the side with wheels", de: "Von der Seite mit Rädern" } },
         { src: "/images/compcorde/gearbox.jpg", caption: { en: "Gearbox and rear axle", de: "Getriebe und Hinterachse" } },
