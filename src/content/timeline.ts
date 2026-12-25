@@ -11,33 +11,33 @@ const same = (text: string): L => ({ en: text, de: text });
 export const timeline: Stage[] = [
   {
     when: { en: "Sep 2024", de: "Sep. 2024" },
-    image: "/images/workshop/kart-cad.jpg",
+    image: "/images/frame/technical-drawing.png",
     title: { en: "Concept and CAD", de: "Konzept und CAD" },
     body: {
-      en: "Goals set: high-voltage drive, own space frame, full suspension, fits in an estate car. Then the complete kart designed in Fusion 360, about 600 parts, and the frame checked with FEM for stiffness and load paths.",
-      de: "Ziele festgelegt: Hochvolt-Antrieb, eigener Gitterrohrrahmen, vollgefedert, passt in einen Kombi. Danach das komplette Kart mit rund 600 Teilen in Fusion 360 konstruiert und den Rahmen per FEM auf Steifigkeit und Lastpfade geprüft.",
+      en: "Goals set: high-voltage drive, own space frame, full suspension, fits in an estate car. The complete kart designed in Fusion 360, about 600 parts, the frame checked with FEM. Double wishbones, motion ratios, Ackermann, caster, pro-squat and chain run worked out myself, mounting points and spring rates calculated together with AI.",
+      de: "Ziele festgelegt: Hochvolt-Antrieb, eigener Gitterrohrrahmen, vollgefedert, passt in einen Kombi. Das komplette Kart mit rund 600 Teilen in Fusion 360 konstruiert, den Rahmen per FEM geprüft. Doppelquerlenker, Übersetzungsverhältnisse, Ackermann, Nachlauf, Pro-Squat und Kettenlauf selbst ausgelegt, Anlenkpunkte und Federraten zusammen mit KI durchgerechnet.",
     },
-    tags: [same("Fusion 360"), same("FEM")],
+    tags: [same("Fusion 360"), same("FEM"), { en: "Kinematics", de: "Kinematik" }, { en: "AI-assisted", de: "KI-gestützt" }],
   },
   {
-    when: { en: "Design", de: "Auslegung" },
-    image: "/images/front-suspension/overview.jpg",
-    title: { en: "Suspension worked out", de: "Fahrwerk ausgelegt" },
+    when: { en: "Procurement", de: "Beschaffung" },
+    image: "/images/frame/parts-delivered.jpg",
+    title: { en: "Parts sourced", de: "Teile beschafft" },
     body: {
-      en: "Double wishbones, motion ratios, Ackermann, kingpin inclination, caster, scrub radius, pro-squat and bump steer worked out myself. Mounting points and wheel and spring rates calculated together with AI.",
-      de: "Doppelquerlenker, Übersetzungsverhältnisse, Ackermann, Spreizung, Nachlauf, Lenkrollradius, Pro-Squat und Bump Steer selbst ausgelegt. Anlenkpunkte sowie Rad- und Federraten zusammen mit KI durchgerechnet.",
+      en: "Frame tubes and sheet parts laser-cut and delivered ready to weld, side tubes bent by a specialist. Battery, motor and controller ordered.",
+      de: "Rahmenrohre und Blechteile gelasert und schweißfertig geliefert, Seitenrohre beim Spezialisten gebogen. Akku, Motor und Controller bestellt.",
     },
-    tags: [{ en: "Kinematics", de: "Kinematik" }, { en: "AI-assisted", de: "KI-gestützt" }],
+    tags: [{ en: "Laser parts", de: "Laserteile" }, { en: "Suppliers", de: "Lieferanten" }],
   },
   {
     when: { en: "2026", de: "2026" },
     image: "/images/workshop/pascal-welding.jpg",
     title: { en: "Frame and suspension built", de: "Rahmen und Fahrwerk gebaut" },
     body: {
-      en: "Laser-cut and bent tubes, battery, motor and controller ordered. Wishbones notched and welded in 3D-printed fixtures, frame welded, bearings printed in TPU.",
-      de: "Laserrohre, gebogene Seitenrohre, Akku, Motor und Controller bestellt. Querlenker in 3D-gedruckten Vorrichtungen bearbeitet und verschweißt, Rahmen geschweißt, Lager aus TPU gedruckt.",
+      en: "Wishbones notched and welded in 3D-printed fixtures, frame welded, bearings printed in TPU, then coated in zinc-aluminium.",
+      de: "Querlenker in 3D-gedruckten Vorrichtungen bearbeitet und verschweißt, Rahmen geschweißt, Lager aus TPU gedruckt, danach zink-alu-beschichtet.",
     },
-    tags: [{ en: "Welding", de: "Schweißen" }, { en: "3D printing", de: "3D-Druck" }, { en: "Laser and CNC parts", de: "Laser- und CNC-Teile" }],
+    tags: [{ en: "Welding", de: "Schweißen" }, { en: "3D printing", de: "3D-Druck" }, { en: "CNC parts", de: "CNC-Teile" }],
   },
   {
     when: { en: "Nov 2026", de: "Nov. 2026" },
@@ -64,8 +64,8 @@ export const timeline: Stage[] = [
     video: true,
     title: { en: "First test drive", de: "Erste Testfahrt" },
     body: {
-      en: "8 minutes on the first drive, up to 52 km/h the day after. Five test drives with logs from the BMS, motor controller and ESP32, to find causes instead of guessing.",
-      de: "8 Minuten bei der ersten Fahrt, am Tag danach bis 52 km/h. Fünf Testfahrten mit Logs von BMS, Motorcontroller und ESP32, um Ursachen zu finden statt zu raten.",
+      en: "8 minutes on the first drive, then five test drives with logs from the BMS, motor controller and ESP32, to find causes instead of guessing.",
+      de: "8 Minuten bei der ersten Fahrt, danach fünf Testfahrten mit Logs von BMS, Motorcontroller und ESP32, um Ursachen zu finden statt zu raten.",
     },
     tags: [{ en: "Data logs", de: "Datenlogs" }, { en: "Fault analysis", de: "Fehleranalyse" }],
   },

@@ -17,7 +17,7 @@ const formatDate = (iso: string, locale: Locale) =>
 function SectionHeading({ title, intro, tone }: { title: string; intro: string; tone: "cad" | "build" }) {
   return (
     <div>
-      <p className="type-label mb-3 !text-cad">{tone === "cad" ? "01" : "02"}</p>
+      <p className="type-label mb-3 !text-cad">{tone === "cad" ? "02" : "01"}</p>
       <h2 className="type-h2">{title}</h2>
       <p className="prose-width mt-2 text-fg-soft">{intro}</p>
     </div>
@@ -28,9 +28,21 @@ function Figures({ figures, locale, dict }: { figures: KartComponent["concept"][
   if (figures.length === 0) return null;
   return (
     <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {figures.map((f) => (
-        <Figure key={f.caption.en} src={f.src} caption={f.caption[locale]} pendingLabel={dict.component.photoPending} />
-      ))}
+      {figures.map((f) =>
+        f.wide ? (
+          <div key={f.caption.en} className="sm:col-span-2 lg:col-span-3">
+            <Figure
+              src={f.srcByLang?.[locale] ?? f.src}
+              caption={f.caption[locale]}
+              pendingLabel={dict.component.photoPending}
+              aspect="aspect-[45/28]"
+              sizes="(min-width: 1024px) 1200px, 100vw"
+            />
+          </div>
+        ) : (
+          <Figure key={f.caption.en} src={f.srcByLang?.[locale] ?? f.src} caption={f.caption[locale]} pendingLabel={dict.component.photoPending} />
+        ),
+      )}
     </div>
   );
 }

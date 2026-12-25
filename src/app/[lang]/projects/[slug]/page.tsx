@@ -36,6 +36,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const next = projects[(i + 1) % projects.length];
   const category = p.category === "vehicle" ? dict.home.vehicles : dict.home.models;
 
+  // with a 3D model the video sits next to the intro, so the model follows right after
+  const introVideo = !!(page.viewer && page.video);
   const galleryBlock = page.gallery && page.gallery.length > 0 && (
         <section className="py-24">
           <Container>
@@ -100,7 +102,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
       {/* Intro and what makes it special, each next to a photo */}
       <section className="py-24">
-        <Container>
+        <Container className={introVideo ? "grid items-start gap-10 lg:grid-cols-12 lg:gap-12" : ""}>
+          <div className={introVideo ? "lg:col-span-6" : ""}>
           <div className="max-w-[46rem] space-y-4 text-lead">
             {page.intro.map((line) => (
               <p key={line.en}>{line[locale]}</p>
@@ -119,6 +122,18 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                 </li>
               ))}
             </ul>
+          )}
+          </div>
+          {introVideo && page.video && (
+            <figure className="lg:col-span-6">
+              <VideoEmbed id={page.video.id} title={page.video.title} poster={page.video.poster} playLabel={dict.video.play} notice={dict.video.notice} />
+              <figcaption className="mt-3 text-small text-fg-soft">
+                {dict.video.by} <span className="font-[650] text-fg">{page.video.channel}</span>, {page.video.date[locale]}, {page.video.length} min.{" "}
+                <a href={`https://www.youtube.com/watch?v=${page.video.id}`} className="link">
+                  {dict.video.watchOn}
+                </a>
+              </figcaption>
+            </figure>
           )}
           {page.highlights?.map((h, n) => (
             <div key={h.title.en} className={`mt-16 flex flex-wrap items-center gap-x-14 gap-y-7 ${n % 2 ? "flex-row-reverse" : ""}`}>
@@ -157,7 +172,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
       {page.viewer && galleryBlock}
 
       {/* Key data, response and video */}
-      {(page.specs || page.features || page.stats || page.video) && (
+      {(page.specs || page.features || page.stats || (page.video && !introVideo)) && (
         <section className="theme-dark py-24">
           <Container>
             {page.specs && (
@@ -201,7 +216,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                 </dl>
               </div>
             )}
-            {page.video && (
+            {page.video && !introVideo && (
               <div className="mt-16 grid gap-8 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-8">
                   <VideoEmbed id={page.video.id} title={page.video.title} poster={page.video.poster} playLabel={dict.video.play} notice={dict.video.notice} />

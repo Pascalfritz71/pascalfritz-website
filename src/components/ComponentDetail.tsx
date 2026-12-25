@@ -44,10 +44,10 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
           </dl>
         </section>
         <div className="px-5 py-14 sm:px-10">
-          <DesignSection c={c} locale={locale} dict={dict} />
+          <BuildSection c={c} locale={locale} dict={dict} />
         </div>
         <div className="theme-dark rounded-b-stage px-5 py-14 sm:px-10">
-          <BuildSection c={c} locale={locale} dict={dict} />
+          <DesignSection c={c} locale={locale} dict={dict} />
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
             <Link href={`${kart}/${next.slug}`} replace scroll={false} className="flex items-center gap-3 font-[620]">
               <span className="arrow"><Chevron dir="right" /></span>
@@ -117,13 +117,13 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
 
       <div className="py-24">
         <Container>
-          <DesignSection c={c} locale={locale} dict={dict} />
+          <BuildSection c={c} locale={locale} dict={dict} />
         </Container>
       </div>
 
       <div className="theme-dark py-24">
         <Container>
-          <BuildSection c={c} locale={locale} dict={dict} />
+          <DesignSection c={c} locale={locale} dict={dict} />
         </Container>
       </div>
 

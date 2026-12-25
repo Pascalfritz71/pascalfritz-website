@@ -51,7 +51,7 @@ const en = {
     title: "Designed myself. Built myself.",
     subtitle: "An electric go-kart with a high-voltage drive, its own tube frame and suspension on all four wheels.",
     leaders: [
-      { value: "52 km/h", label: "Top speed, measured" },
+      { value: "80 km/h", label: "Top speed" },
       { value: "50 kW", label: "Peak power, high voltage" },
       { value: "≈ 120 kg", label: "Steel space frame" },
       { value: "Suspended", label: "Double wishbones front" },
@@ -204,7 +204,7 @@ const de: Dictionary = {
     title: "Selbst entwickelt. Selbst gebaut.",
     subtitle: "Ein Elektro-Go-Kart mit Hochvolt-Antrieb, eigenem Gitterrohrrahmen und Federung an allen vier Rädern.",
     leaders: [
-      { value: "52 km/h", label: "Höchstgeschwindigkeit, gemessen" },
+      { value: "80 km/h", label: "Höchstgeschwindigkeit" },
       { value: "50 kW", label: "Spitzenleistung, Hochvolt" },
       { value: "≈ 120 kg", label: "Gitterrohrrahmen, Stahl" },
       { value: "Vollgefedert", label: "Doppelquerlenker vorn" },

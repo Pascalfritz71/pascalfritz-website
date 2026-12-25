@@ -13,7 +13,8 @@ import type { L } from "@/i18n/config";
 
 export type Status = "done" | "in-progress" | "planned";
 
-export type Figure = { caption: L; src?: string };
+/** `srcByLang` for a diagram with text in it; `wide` spans the full row. */
+export type Figure = { caption: L; src?: string; srcByLang?: L; wide?: boolean };
 
 export type Decision = { title: L; body: L };
 
@@ -80,6 +81,10 @@ export const components: KartComponent[] = [
       {
         label: { en: "Suppliers", de: "Zulieferer" },
         value: same("247TailorSteel, Rohrbiegen-Bremen"),
+      },
+      {
+        label: { en: "Coating", de: "Beschichtung" },
+        value: { en: "Zinc-aluminium", de: "Zink-Alu" },
       },
     ],
     skills: [
@@ -159,7 +164,7 @@ export const components: KartComponent[] = [
         { caption: { en: "Battery bay test-fitted on the floor rails", de: "Batteriefach auf den Bodenrohren zur Probe montiert" }, src: "/images/frame/battery-bay.jpg" },
         { caption: { en: "Frame clamped on the welding table", de: "Rahmen auf dem Schweißtisch gespannt" }, src: "/images/frame/welding-table.jpg" },
         { caption: { en: "Frame after tacking", de: "Rahmen nach dem Heften" }, src: "/images/frame/frame-tacked.jpg" },
-        { caption: { en: "The finished frame in silver", de: "Der fertige Rahmen in Silber" }, src: "/images/frame/frame-finished.jpg" },
+        { caption: { en: "The finished frame, zinc-aluminium coated", de: "Der fertige Rahmen, zink-alu-beschichtet" }, src: "/images/frame/frame-finished.jpg" },
         { caption: { en: "With the finished frame in the workshop", de: "Mit dem fertigen Rahmen in der Werkstatt" }, src: "/images/workshop/pascal-frame.jpg" },
       ],
     },
@@ -232,6 +237,13 @@ export const components: KartComponent[] = [
         },
       ],
       figures: [
+        {
+          caption: {
+            en: "Motion ratio: the shock sits at distance a from the inner pivot, the wheel at distance b. The wheel rate grows with MR².",
+            de: "Übersetzungsverhältnis: Der Dämpfer sitzt im Abstand a vom inneren Drehpunkt, das Rad im Abstand b. Die Radrate wächst mit MR².",
+          },
+          src: "/images/diagrams/motion-ratio.png",
+        },
         {
           caption: { en: "3D-printed TPU bushing (Shore 95A)", de: "3D-gedrucktes TPU-Lager (Shore 95A)" },
           src: "/images/front-suspension/tpu-bushing.png",
@@ -361,6 +373,13 @@ export const components: KartComponent[] = [
         },
       ],
       figures: [
+        {
+          caption: {
+            en: "Caster: the steering axis meets the ground ahead of the tyre contact patch (trail n, caster angle τ). This creates the self-centring torque.",
+            de: "Nachlauf: Die Lenkachse trifft den Boden vor dem Reifenaufstand (Nachlaufstrecke n, Nachlaufwinkel τ). Das erzeugt das Rückstellmoment.",
+          },
+          src: "/images/diagrams/caster-trail.png",
+        },
         { caption: { en: "Upright with wheel, inside view", de: "Radträger mit Rad, Innenansicht" }, src: "/images/uprights/upright-inside.png" },
         {
           caption: { en: "Upright with brake disc and CNC hub adapter", de: "Radträger mit Bremsscheibe und CNC-Nabenadapter" },
@@ -448,7 +467,18 @@ export const components: KartComponent[] = [
       ],
       figures: [
         {
-          caption: { en: "Steering column and mounting points", de: "Lenksäule und Montagepunkte" },
+          caption: {
+            en: "Ackermann: both steering axes aim at one point on the extended rear axle, so the inner wheel turns further (δ₁ > δ₂).",
+            de: "Ackermann: Beide Lenkachsen zielen auf einen Punkt auf der verlängerten Hinterachse, das kurveninnere Rad schlägt stärker ein (δ₁ > δ₂).",
+          },
+          src: "/images/diagrams/ackermann.png",
+        },
+        {
+          caption: {
+            en: "Steering arm at the bottom of the column, where the tie rods attach. The rows of holes set Ackermann and steering ratio.",
+            de: "Lenkhebel unten an der Lenksäule, hier greifen die Spurstangen an. Die Lochreihen stellen Ackermann und Übersetzung ein.",
+          },
+          src: "/images/steering/pivot-closeup.jpg",
         },
       ],
     },
@@ -650,6 +680,20 @@ export const components: KartComponent[] = [
         },
       ],
       figures: [
+        {
+          caption: {
+            en: "Pivot on the sprocket axis: motor sprocket and both swingarm bearings on one axis (left top view, right side view). The chain length L stays the same over the whole travel.",
+            de: "Drehpunkt auf der Ritzelachse: Motorritzel und beide Schwingenlager liegen auf einer Achse (links Draufsicht, rechts Seitenansicht). Die Kettenlänge L bleibt über den ganzen Federweg gleich.",
+          },
+          src: "/images/diagrams/rear-pivot-axis.png",
+        },
+        {
+          caption: {
+            en: "Pro-squat: the line from the tyre contact patch through the swingarm pivot ends above the centre of gravity height at the front axle (100 % line). Under acceleration the rear tyre is pushed into the ground.",
+            de: "Pro-Squat: Die Linie vom Reifenaufstand durch den Schwingendrehpunkt endet an der Vorderachse über der Schwerpunkthöhe (100-%-Linie). Beim Beschleunigen wird der Hinterreifen in den Boden gedrückt.",
+          },
+          src: "/images/diagrams/pro-squat.png",
+        },
         { caption: { en: "Rear axle overview", de: "Hinterachse, Gesamtansicht" }, src: "/images/rear-suspension/rear-axle.png" },
         { caption: { en: "Pivot in printed TPU bushings", de: "Lagerung in gedruckten TPU-Lagern" }, src: "/images/rear-suspension/pivot-bushings.png" },
         {
@@ -774,7 +818,10 @@ export const components: KartComponent[] = [
       figures: [
         { caption: { en: "QS165 V3 motor", de: "QS165-V3-Motor" }, src: "/images/drivetrain/motor.png" },
         { caption: { en: "AMORGE 96 V custom battery", de: "AMORGE 96-V-Akku" }, src: "/images/drivetrain/battery.png" },
-        { caption: { en: "Fardriver ND961800, the planned controller", de: "Fardriver ND961800, der geplante Controller" } },
+        {
+          caption: { en: "VESC Maxim+ 120, the motor controller in the kart", de: "VESC Maxim+ 120, der Motorcontroller im Kart" },
+          src: "/images/drivetrain/vesc-maxim.jpg",
+        },
       ],
     },
     build: {
@@ -915,8 +962,15 @@ export const components: KartComponent[] = [
         },
       ],
       figures: [
+        {
+          caption: {
+            en: "How it fits together: the safety controller on the 12 V side closes the three contactors through its relays, the emergency stop cuts their power, the current sensor reports back, and the motor controller only accepts throttle while the CAN heartbeat arrives.",
+            de: "So hängt alles zusammen: Die Sicherheitssteuerung auf der 12-V-Seite schließt über ihre Relais die drei Schütze, der Not-Aus nimmt ihnen den Strom, der Stromsensor meldet zurück, und der Motorcontroller nimmt nur Gas an, solange der CAN-Herzschlag ankommt.",
+          },
+          srcByLang: { en: "/images/diagrams/safety-en.png", de: "/images/diagrams/safety-de.png" },
+          wide: true,
+        },
         { caption: { en: "Electronics box with contactors, main fuse and relay board", de: "Elektronikbox mit Schützen, Hauptsicherung und Relaisplatine" }, src: "/images/control-system/electronics-box.jpg" },
-        { caption: { en: "Wiring plan with low-voltage and high-voltage box", de: "Kabelplan mit LV- und HV-Box" } },
       ],
     },
     build: {

@@ -59,7 +59,7 @@ export const projects: Project[] = [
     cutout: "/images/projects/ekart-v2.webp",
     cutoutAlt: { en: "The finished electric go-kart with its light on", de: "Das fertige Elektro-Go-Kart mit eingeschaltetem Licht" },
     facts: [
-      { value: same("52 km/h"), label: { en: "measured", de: "gemessen" } },
+      { value: same("80 km/h"), label: { en: "top speed", de: "Höchstgeschwindigkeit" } },
       { value: same("50 kW"), label: { en: "peak", de: "Spitze" } },
       { value: same("≈ 600"), label: { en: "CAD parts", de: "CAD-Teile" } },
     ],
@@ -68,7 +68,7 @@ export const projects: Project[] = [
       alt: { en: "The finished electric go-kart in the workshop, headlight on", de: "Das fertige Elektro-Go-Kart in der Werkstatt, Scheinwerfer an" },
       video: "/projects/ekart#video",
       leaders: [
-        { value: same("52 km/h"), label: { en: "measured", de: "gemessen" }, x: 21, y: 32, tx: 28, ty: 54 },
+        { value: same("80 km/h"), label: { en: "top speed", de: "Höchstgeschwindigkeit" }, x: 21, y: 32, tx: 28, ty: 54 },
         { value: same("50 kW"), label: { en: "peak power", de: "Spitzenleistung" }, x: 79, y: 26, tx: 57, ty: 52 },
         { value: same("Full Suspension"), label: { en: "on all four wheels", de: "an allen vier Rädern" }, x: 23, y: 80, tx: 33, ty: 61 },
         { value: same("≈ 600"), label: { en: "CAD parts", de: "CAD-Teile" }, x: 80, y: 70, tx: 51, ty: 63 },
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     cutoutAlt: { en: "The Compcorde chassis from the front, from above", de: "Das Compcorde-Chassis schräg von vorne oben" },
     facts: [
       { value: { en: "9,800", de: "9.800" }, label: { en: "views on Cults3D", de: "Aufrufe auf Cults3D" } },
-      { value: same("31"), label: same("Downloads") },
+      { value: same("40 $"), label: { en: "files on Cults3D", de: "Dateien auf Cults3D" } },
       { value: { en: "13,500", de: "13.500" }, label: { en: "video views", de: "Video-Aufrufe" } },
     ],
     page: {
@@ -126,7 +126,7 @@ export const projects: Project[] = [
         { label: { en: "Steering", de: "Lenkung" }, value: { en: "All four wheels, rear amount adjustable", de: "Alle vier Räder, hinten einstellbar" } },
         { label: { en: "Rear suspension", de: "Hinterachse" }, value: { en: "Trailing arms, two equal-length links", de: "Längslenker, zwei gleich lange Lenker" } },
         { label: { en: "Construction", de: "Bauweise" }, value: { en: "Mostly 3D-printed", de: "Größtenteils 3D-gedruckt" } },
-        { label: { en: "Download", de: "Download" }, value: { en: "STL files, build guide, parts list", de: "STL-Dateien, Bauanleitung, Teileliste" } },
+        { label: { en: "Download", de: "Download" }, value: { en: "STL files, build guide, parts list, 40 $", de: "STL-Dateien, Bauanleitung, Teileliste, 40 $" } },
       ],
       gallery: [
         { src: "/images/compcorde/rear-axle.jpg", caption: { en: "Rear axle", de: "Hinterachse" } },
@@ -144,16 +144,6 @@ export const projects: Project[] = [
         date: { en: "18 Dec 2025", de: "18.12.2025" },
         length: "11:46",
         poster: "/images/compcorde/top.jpg",
-      },
-      stats: {
-        asOf: { en: "as of December 2026", de: "Stand Dezember 2026" },
-        items: [
-          { label: { en: "Views on Cults3D", de: "Aufrufe auf Cults3D" }, value: { en: "9,800", de: "9.800" } },
-          { label: same("Likes"), value: same("53") },
-          { label: same("Downloads"), value: same("31") },
-          { label: { en: "Rating", de: "Bewertung" }, value: same("5 / 5") },
-          { label: { en: "Video views", de: "Video-Aufrufe" }, value: { en: "13,500", de: "13.500" } },
-        ],
       },
       links: [
         {
@@ -285,7 +275,7 @@ export const projects: Project[] = [
       specs: [
         { label: { en: "Vehicle", de: "Fahrzeug" }, value: same("Mazda MX-5") },
         { label: { en: "Caliper", de: "Bremssattel" }, value: same("Wilwood") },
-        { label: { en: "Bracket", de: "Halter" }, value: { en: "Own design, Fusion 360", de: "Eigene Konstruktion, Fusion 360" } },
+        { label: { en: "Bracket", de: "Halter" }, value: { en: "Own design, plasma-cut steel", de: "Eigene Konstruktion, plasmageschnittener Stahl" } },
       ],
       gallery: [
         { src: "/images/mx5-handbrake/finished.jpg", caption: { en: "Finished: original and handbrake caliper side by side behind the wheel", de: "Fertig: Serien- und Handbremssattel nebeneinander hinter der Felge" } },

@@ -36,7 +36,7 @@ export const site = {
  * "design" values come from the concept, "measured" ones from test-drive logs.
  */
 export const keyFigures: { label: L; value: L; note?: L }[] = [
-  { label: { en: "Top speed", de: "Höchstgeschwindigkeit" }, value: { en: "52 km/h", de: "52 km/h" }, note: { en: "measured", de: "gemessen" } },
+  { label: { en: "Top speed", de: "Höchstgeschwindigkeit" }, value: { en: "80 km/h", de: "80 km/h" }, note: { en: "top speed", de: "Höchstgeschwindigkeit" } },
   { label: { en: "Power", de: "Leistung" }, value: { en: "68 hp", de: "68 PS" }, note: { en: "design, 50 kW", de: "Auslegung, 50 kW" } },
   { label: { en: "Weight", de: "Gewicht" }, value: { en: "≈ 120 kg", de: "≈ 120 kg" }, note: { en: "estimate, + 80 kg driver", de: "geschätzt, + 80 kg Fahrer" } },
   { label: { en: "Build time", de: "Bauzeit" }, value: { en: "27 months", de: "27 Monate" } },
