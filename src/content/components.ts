@@ -16,7 +16,9 @@ export type Status = "done" | "in-progress" | "planned";
 /** `srcByLang` for a diagram with text in it; `wide` spans the full row. */
 export type Figure = { caption: L; src?: string; srcByLang?: L; wide?: boolean };
 
-export type Decision = { title: L; body: L };
+/** Picture next to a design decision; `srcByLang` for the geometry drawings with text in them */
+export type DecisionFigure = { caption: L; src?: string; srcByLang?: L; aspect?: string };
+export type Decision = { title: L; body: L; figures?: DecisionFigure[] };
 
 export type Step = { title: L; body: L; date?: string };
 
@@ -189,6 +191,7 @@ export const components: KartComponent[] = [
             en: "Two wishbones keep the wheel upright as it moves up and down. M10 spherical joints have no play, so the steering stays precise.",
             de: "Zwei Querlenker halten das Rad aufrecht, während es ein- und ausfedert. M10-Uniball-Gelenke haben kein Spiel, die Lenkung bleibt präzise.",
           },
+          figures: [{ caption: { en: "Camber gain", de: "Sturzgewinn" }, srcByLang: { en: "/images/geometry/camber-en.webp", de: "/images/geometry/camber-de.webp" }, aspect: "aspect-[31/25]" }, { caption: { en: "Roll centre", de: "Rollzentrum" }, srcByLang: { en: "/images/geometry/rc-en.webp", de: "/images/geometry/rc-de.webp" }, aspect: "aspect-[31/25]" }],
         },
         {
           title: { en: "The motion ratio sets the feel", de: "Das Übersetzungsverhältnis bestimmt das Fahrgefühl" },
@@ -196,6 +199,7 @@ export const components: KartComponent[] = [
             en: "Where the shock sits on the wishbone sets how stiff the wheel feels. I calculated the mounts via the motion ratio, with AI support: the right wheel rate for the planned travel and enough ground clearance off-road.",
             de: "Wo der Dämpfer am Querlenker sitzt, bestimmt, wie hart das Rad federt. Die Anlenkpunkte habe ich über die Motion Ratio mit KI-Unterstützung berechnet: passende Radrate für den Federweg und genug Bodenfreiheit fürs Gelände.",
           },
+          figures: [{ caption: { en: "Motion ratio", de: "Motion Ratio" }, srcByLang: { en: "/images/geometry/mr-en.webp", de: "/images/geometry/mr-de.webp" }, aspect: "aspect-[31/25]" }],
         },
         {
           title: { en: "Printed bushings protect the shocks", de: "Gedruckte Lager schützen die Dämpfer" },
@@ -203,20 +207,10 @@ export const components: KartComponent[] = [
             en: "Mountain-bike shocks only take loads along their axis. Every shock mount has a bushing I designed and printed from TPU (Shore 95A). It damps vibration, evens out tolerances and keeps side loads off the piston rod.",
             de: "Mountainbike-Dämpfer vertragen nur Kräfte in Längsrichtung. Jede Dämpferaufnahme hat ein selbst konstruiertes Lager aus TPU (Shore 95A). Es dämpft Vibrationen, gleicht Toleranzen aus und hält Querkräfte von der Kolbenstange fern.",
           },
+          figures: [{ caption: { en: "3D-printed TPU bushing (Shore 95A)", de: "3D-gedrucktes TPU-Lager (Shore 95A)" }, src: "/images/front-suspension/tpu-bushing.png" }],
         },
       ],
       figures: [
-        {
-          caption: {
-            en: "Motion ratio: the shock sits at distance a from the inner pivot, the wheel at distance b. The wheel rate grows with MR².",
-            de: "Übersetzungsverhältnis: Der Dämpfer sitzt im Abstand a vom inneren Drehpunkt, das Rad im Abstand b. Die Radrate wächst mit MR².",
-          },
-          src: "/images/diagrams/motion-ratio.png",
-        },
-        {
-          caption: { en: "3D-printed TPU bushing (Shore 95A)", de: "3D-gedrucktes TPU-Lager (Shore 95A)" },
-          src: "/images/front-suspension/tpu-bushing.png",
-        },
         {
           caption: {
             en: "Lower wishbone with TPU bushing and M8 shock mount",
@@ -318,6 +312,7 @@ export const components: KartComponent[] = [
             en: "The geometry follows high-angle kits from professional drifting. High-misalignment spacers keep the spherical joints off their stops at full lock and full travel.",
             de: "Die Geometrie folgt High-Angle-Kits aus dem Profi-Driftsport. High-Misalignment-Spacer verhindern, dass die Uniball-Gelenke bei vollem Einschlag und Federweg anschlagen.",
           },
+          figures: [{ caption: { en: "Upright with wheel, inside view", de: "Radträger mit Rad, Innenansicht" }, src: "/images/uprights/upright-inside.png" }],
         },
         {
           title: { en: "A disc brake where none fits", de: "Eine Scheibenbremse, wo keine hinpasst" },
@@ -325,6 +320,7 @@ export const components: KartComponent[] = [
             en: "The brake doesn't fit inside a kart rim. The pivot points leave room for it and keep the scrub radius small, so braking doesn't tug at the wheel.",
             de: "Die Bremse passt nicht in eine Kartfelge. Die Anlenkpunkte lassen ihr Platz und halten den Lenkrollradius klein, so zerrt das Bremsen nicht am Lenkrad.",
           },
+          figures: [{ caption: { en: "Scrub radius", de: "Lenkrollradius" }, srcByLang: { en: "/images/geometry/scrub-en.webp", de: "/images/geometry/scrub-de.webp" }, aspect: "aspect-[5/6]" }],
         },
         {
           title: { en: "Steering that returns to centre", de: "Lenkung, die sich selbst zurückstellt" },
@@ -332,6 +328,7 @@ export const components: KartComponent[] = [
             en: "Calculated kingpin inclination and mechanical trail give strong self-centring without much camber change. The tie-rod pickup is matched to the frame, so bumps barely steer the wheel.",
             de: "Berechnete Spreizung und Nachlaufstrecke geben ein kräftiges Rückstellmoment ohne starke Sturzänderung. Die Spurstangen-Anbindung ist auf den Rahmen abgestimmt, Bodenwellen lenken kaum mit.",
           },
+          figures: [{ caption: { en: "Kingpin inclination", de: "Spreizung" }, srcByLang: { en: "/images/geometry/kpi-en.webp", de: "/images/geometry/kpi-de.webp" }, aspect: "aspect-[5/6]" }, { caption: { en: "Mechanical trail", de: "Nachlaufstrecke" }, srcByLang: { en: "/images/geometry/trail-en.webp", de: "/images/geometry/trail-de.webp" }, aspect: "aspect-[5/6]" }],
         },
         {
           title: { en: "A machined hub adapter", de: "Ein gefräster Nabenadapter" },
@@ -339,21 +336,10 @@ export const components: KartComponent[] = [
             en: "An aluminium adapter connects kart rim and brake disc to the upright. It is milled on a multi-axis CNC machine, the bearing seats have H7 fits.",
             de: "Ein Aluminium-Adapter verbindet Kartfelge und Bremsscheibe mit dem Radträger. Er wird mehrachsig CNC-gefräst, die Radlagersitze haben H7-Passungen.",
           },
+          figures: [{ caption: { en: "Upright with brake disc and CNC hub adapter", de: "Radträger mit Bremsscheibe und CNC-Nabenadapter" }, src: "/images/uprights/upright-hub.png" }],
         },
       ],
       figures: [
-        {
-          caption: {
-            en: "Caster: the steering axis meets the ground ahead of the tyre contact patch (trail n, caster angle τ). This creates the self-centring torque.",
-            de: "Nachlauf: Die Lenkachse trifft den Boden vor dem Reifenaufstand (Nachlaufstrecke n, Nachlaufwinkel τ). Das erzeugt das Rückstellmoment.",
-          },
-          src: "/images/diagrams/caster-trail.png",
-        },
-        { caption: { en: "Upright with wheel, inside view", de: "Radträger mit Rad, Innenansicht" }, src: "/images/uprights/upright-inside.png" },
-        {
-          caption: { en: "Upright with brake disc and CNC hub adapter", de: "Radträger mit Bremsscheibe und CNC-Nabenadapter" },
-          src: "/images/uprights/upright-hub.png",
-        },
       ],
     },
     build: {
@@ -632,6 +618,7 @@ export const components: KartComponent[] = [
             en: "The swingarm pivots around the motor sprocket axis. The chain length stays constant over the whole travel.",
             de: "Die Schwinge dreht sich um die Achse des Motorritzels. Die Kettenlänge bleibt über den ganzen Federweg gleich.",
           },
+          figures: [{ caption: { en: "Chain length over the travel", de: "Kettenlänge über den Federweg" }, srcByLang: { en: "/images/geometry/chain-en.webp", de: "/images/geometry/chain-de.webp" }, aspect: "aspect-[31/25]" }],
         },
         {
           title: { en: "Pro-squat for traction", de: "Pro-Squat für Traktion" },
@@ -639,6 +626,7 @@ export const components: KartComponent[] = [
             en: "The pivot points are placed so that load transfer and chain pull push the rear into the ground when accelerating.",
             de: "Die Anlenkpunkte sind so gelegt, dass Radlastverschiebung und Kettenzug das Heck beim Beschleunigen in den Boden drücken.",
           },
+          figures: [{ caption: { en: "Pro-squat", de: "Pro-Squat" }, srcByLang: { en: "/images/geometry/squat-en.webp", de: "/images/geometry/squat-de.webp" }, aspect: "aspect-[31/25]" }],
         },
         {
           title: { en: "A low-friction chain tensioner", de: "Ein reibungsarmer Kettenspanner" },
@@ -646,29 +634,12 @@ export const components: KartComponent[] = [
             en: "Milled from UHMW polyethylene, with a shape optimised for low friction.",
             de: "Aus UHMW-Polyethylen gefräst, mit reibungsoptimierter Form.",
           },
+          figures: [{ caption: { en: "Chain tensioner, CNC-milled UHMW-PE", de: "Kettenspanner, CNC-gefrästes UHMW-PE" }, src: "/images/rear-suspension/chain-tensioner.png" }],
         },
       ],
       figures: [
-        {
-          caption: {
-            en: "Pivot on the sprocket axis: motor sprocket and both swingarm bearings on one axis (left top view, right side view). The chain length L stays the same over the whole travel.",
-            de: "Drehpunkt auf der Ritzelachse: Motorritzel und beide Schwingenlager liegen auf einer Achse (links Draufsicht, rechts Seitenansicht). Die Kettenlänge L bleibt über den ganzen Federweg gleich.",
-          },
-          src: "/images/diagrams/rear-pivot-axis.png",
-        },
-        {
-          caption: {
-            en: "Pro-squat: the line from the tyre contact patch through the swingarm pivot ends above the centre of gravity height at the front axle (100 % line). Under acceleration the rear tyre is pushed into the ground.",
-            de: "Pro-Squat: Die Linie vom Reifenaufstand durch den Schwingendrehpunkt endet an der Vorderachse über der Schwerpunkthöhe (100-%-Linie). Beim Beschleunigen wird der Hinterreifen in den Boden gedrückt.",
-          },
-          src: "/images/diagrams/pro-squat.png",
-        },
         { caption: { en: "Rear axle overview", de: "Hinterachse, Gesamtansicht" }, src: "/images/rear-suspension/rear-axle.png" },
         { caption: { en: "Pivot in printed TPU bushings", de: "Lagerung in gedruckten TPU-Lagern" }, src: "/images/rear-suspension/pivot-bushings.png" },
-        {
-          caption: { en: "Chain tensioner, CNC-milled UHMW-PE", de: "Kettenspanner, CNC-gefrästes UHMW-PE" },
-          src: "/images/rear-suspension/chain-tensioner.png",
-        },
       ],
     },
     build: {

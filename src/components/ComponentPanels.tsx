@@ -76,30 +76,43 @@ function PartAside({ c, locale, dict }: { c: KartComponent; locale: Locale; dict
 /** Design: where the part sits, the decisions behind it, drawings, specs */
 export function DesignSection({ c, locale, dict }: { c: KartComponent; locale: Locale; dict: Dictionary }) {
   const main = c.designImage;
-  const mainSrc = main ? (main.srcByLang?.[locale] ?? main.src) : `/images/${c.slug}/overview.jpg`;
-  const mainCaption = main ? main.caption[locale] : dict.component.overviewCaption.replace("{name}", c.name[locale]);
   return (
     <section aria-labelledby="design">
       <div id="design" className="scroll-mt-6">
-        <SectionHeading title={dict.components.design} intro={dict.components.designIntro} tone="cad" />
+        <SectionHeading title={dict.components.design} tone="cad" />
       </div>
-      {main?.wide && (
-        <div className="mt-8">
-          <Figure src={mainSrc} caption={mainCaption} pendingLabel={dict.component.photoPending} aspect="aspect-[45/28]" sizes="(min-width: 1024px) 1200px, 100vw" />
-        </div>
-      )}
       <div className="mt-8 grid gap-10 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12">
         <div>
-          {!main?.wide && (
-            <div className="max-w-3xl">
-              <Figure src={mainSrc} caption={mainCaption} pendingLabel={dict.component.photoPending} aspect="aspect-[16/9]" sizes="(min-width: 1024px) 768px, 100vw" />
+          {main && (
+            <div className="mb-8 max-w-3xl">
+              <Figure src={main.srcByLang?.[locale] ?? main.src} caption={main.caption[locale]} pendingLabel={dict.component.photoPending} aspect="aspect-[16/9]" sizes="(min-width: 1024px) 768px, 100vw" />
             </div>
           )}
-          <div className={`${main?.wide ? "" : "mt-8 "}space-y-7`}>
+          <div className="space-y-10">
             {c.concept.decisions.map((d) => (
-              <section key={d.title.en} className="prose-width border-t border-line-strong pt-4">
-                <h3 className="type-h3">{d.title[locale]}</h3>
-                <p className="mt-1.5 text-fg-soft"><GlossaryText text={d.body[locale]} locale={locale} /></p>
+              <section
+                key={d.title.en}
+                className={`border-t border-line-strong pt-5 ${d.figures ? "grid items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10" : "prose-width"}`}
+              >
+                <div>
+                  <h3 className="type-h3">{d.title[locale]}</h3>
+                  <p className="mt-1.5 text-fg-soft"><GlossaryText text={d.body[locale]} locale={locale} /></p>
+                </div>
+                {d.figures && (
+                  <div className={`grid gap-4 ${d.figures.length > 1 ? "sm:grid-cols-2" : d.figures[0].aspect === "aspect-[5/6]" ? "max-w-sm" : ""}`}>
+                    {d.figures.map((f) => (
+                      <Figure
+                        key={f.caption.en}
+                        src={f.srcByLang?.[locale] ?? f.src}
+                        caption={f.caption[locale]}
+                        pendingLabel={dict.component.photoPending}
+                        aspect={f.aspect ?? "aspect-[4/3]"}
+                        hideCaption={!!f.srcByLang}
+                        sizes="(min-width: 1024px) 560px, 100vw"
+                      />
+                    ))}
+                  </div>
+                )}
               </section>
             ))}
           </div>

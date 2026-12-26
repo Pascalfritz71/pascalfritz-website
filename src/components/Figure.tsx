@@ -12,12 +12,15 @@ export function Figure({
   pendingLabel,
   sizes = "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw",
   aspect = "aspect-[4/3]",
+  hideCaption = false,
 }: {
   src?: string;
   caption: string;
   pendingLabel: string;
   sizes?: string;
   aspect?: string;
+  /** The picture says it already (geometry drawings with a title): caption only for screen readers */
+  hideCaption?: boolean;
 }) {
   const isPhoto = !!src && /\.jpe?g$/i.test(src);
 
@@ -32,7 +35,9 @@ export function Figure({
           className={
             isPhoto
               ? "object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
-              : "object-contain p-3"
+              : hideCaption
+                ? "object-contain"
+                : "object-contain p-3"
           }
         />
       ) : (
@@ -57,7 +62,7 @@ export function Figure({
       ) : (
         frame
       )}
-      <figcaption className="mt-2 text-small text-fg-soft">{caption}</figcaption>
+      <figcaption className={hideCaption ? "sr-only" : "mt-2 text-small text-fg-soft"}>{caption}</figcaption>
     </figure>
   );
 }
