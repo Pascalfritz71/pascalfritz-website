@@ -26,8 +26,8 @@ export const schematic: {
   lv: {
     title: { en: "12 V control", de: "12-V-Steuerung" },
     caption: {
-      en: "The master switch interrupts SAFE_12V and with it every contactor coil, in hardware. The ESP32 closes the relays in a fixed order and opens them on any fault.",
-      de: "Der Master-Schalter unterbricht SAFE_12V und damit alle Schützspulen, in Hardware. Der ESP32 schließt die Relais in fester Reihenfolge und öffnet sie bei jedem Fehler.",
+      en: "The emergency stop interrupts SAFE_12V and with it every contactor coil, in hardware. The ESP32 closes the relays in a fixed order and opens them on any fault.",
+      de: "Der Not-Aus unterbricht SAFE_12V und damit alle Schützspulen, in Hardware. Der ESP32 schließt die Relais in fester Reihenfolge und öffnet sie bei jedem Fehler.",
     },
   },
   isolation: {

@@ -92,9 +92,11 @@ export function DesignSection({ c, locale, dict }: { c: KartComponent; locale: L
             {c.concept.decisions.map((d) => (
               <section
                 key={d.title.en}
-                className={`border-t border-line-strong pt-5 ${d.figures ? "grid items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10" : "prose-width"}`}
+                className={`border-t border-line-strong pt-5 ${
+                  !d.figures ? "prose-width" : d.figures.length > 1 ? "grid gap-6" : "grid items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10"
+                }`}
               >
-                <div>
+                <div className={d.figures && d.figures.length > 1 ? "prose-width" : ""}>
                   <h3 className="type-h3">{d.title[locale]}</h3>
                   <p className="mt-1.5 text-fg-soft"><GlossaryText text={d.body[locale]} locale={locale} /></p>
                 </div>
@@ -108,7 +110,7 @@ export function DesignSection({ c, locale, dict }: { c: KartComponent; locale: L
                         pendingLabel={dict.component.photoPending}
                         aspect={f.aspect ?? "aspect-[4/3]"}
                         hideCaption={!!f.srcByLang}
-                        sizes="(min-width: 1024px) 560px, 100vw"
+                        sizes={(d.figures?.length ?? 0) > 1 ? "(min-width: 1024px) 480px, 50vw" : "(min-width: 1024px) 560px, 100vw"}
                       />
                     ))}
                   </div>

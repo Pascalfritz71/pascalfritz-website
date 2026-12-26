@@ -317,8 +317,8 @@ export const components: KartComponent[] = [
         {
           title: { en: "A disc brake where none fits", de: "Eine Scheibenbremse, wo keine hinpasst" },
           body: {
-            en: "The brake doesn't fit inside a kart rim. The pivot points leave room for it and keep the scrub radius small, so braking doesn't tug at the wheel.",
-            de: "Die Bremse passt nicht in eine Kartfelge. Die Anlenkpunkte lassen ihr Platz und halten den Lenkrollradius klein, so zerrt das Bremsen nicht am Lenkrad.",
+            en: "The brake doesn't fit inside a kart rim, which pushes the wheel outwards. I kept the scrub radius as small as possible anyway, and had a hub machined on a CNC mill just for that, so braking doesn't tug at the wheel.",
+            de: "Die Bremse passt nicht in eine Kartfelge und drückt das Rad nach außen. Den Lenkrollradius habe ich trotzdem so klein wie möglich gehalten und dafür extra eine Radnabe CNC-fräsen lassen. So zerrt das Bremsen nicht am Lenkrad.",
           },
           figures: [{ caption: { en: "Scrub radius", de: "Lenkrollradius" }, srcByLang: { en: "/images/geometry/scrub-en.webp", de: "/images/geometry/scrub-de.webp" }, aspect: "aspect-[5/6]" }],
         },
@@ -418,6 +418,7 @@ export const components: KartComponent[] = [
             en: "Simulated how much more the inner wheel turns than the outer one. Holes in the steering arm make it adjustable.",
             de: "Simuliert, wie viel stärker das kurveninnere Rad einschlägt als das äußere. Löcher am Lenkhebel machen das einstellbar.",
           },
+          figures: [{ caption: { en: "Ackermann at 40° lock", de: "Ackermann bei 40° Einschlag" }, srcByLang: { en: "/images/geometry/ackermann-en.webp", de: "/images/geometry/ackermann-de.webp" }, aspect: "aspect-[50/62]" }],
         },
       ],
       figures: [
@@ -471,8 +472,8 @@ export const components: KartComponent[] = [
     pos: 5,
     name: { en: "Steering wheel and controls", de: "Lenkrad und Bedienung" },
     summary: {
-      en: "Throttle, both brakes, master switch and reverse are on the wheel. The hands never let go.",
-      de: "Gas, beide Bremsen, Master-Schalter und Rückwärtsgang sitzen am Lenkrad. Die Hände bleiben dran.",
+      en: "Throttle, both brakes, emergency stop and reverse are on the wheel. The hands never let go.",
+      de: "Gas, beide Bremsen, Not-Aus und Rückwärtsgang sitzen am Lenkrad. Die Hände bleiben dran.",
     },
     keyDetail: {
       en: "No pedals, brake balance set by piston size",
@@ -524,19 +525,13 @@ export const components: KartComponent[] = [
         {
           title: { en: "Only two buttons on the wheel", de: "Nur zwei Taster am Lenkrad" },
           body: {
-            en: "On the wheel: the red master switch, which shuts the system off, and reverse, active only while held. Drive mode, light and main switch are on the electronics box at the front and set before driving.",
-            de: "Am Lenkrad: der rote Master-Schalter, der das System abschaltet, und der Rückwärtsgang, der nur gedrückt wirkt. Fahrmodus, Licht und Hauptschalter sitzen auf der Elektronikbox vorne und werden vor der Fahrt eingestellt.",
+            en: "On the wheel: the red emergency stop, which shuts the system off, and reverse, active only while held. Drive mode, light and main switch are on the electronics box at the front and set before driving.",
+            de: "Am Lenkrad: der rote Not-Aus, der das System abschaltet, und der Rückwärtsgang, der nur gedrückt wirkt. Fahrmodus, Licht und Hauptschalter sitzen auf der Elektronikbox vorne und werden vor der Fahrt eingestellt.",
           },
+          figures: [{ caption: { en: "Steering wheel: brakes, buttons and thumb throttle", de: "Lenkrad: Bremsen, Taster und Daumengas" }, srcByLang: { en: "/images/steering-wheel/schematic-en.webp", de: "/images/steering-wheel/schematic-de.webp" }, aspect: "aspect-[60/41]" }],
         },
       ],
-      figures: [
-        {
-          caption: {
-            en: "Steering wheel with printed grips and controls",
-            de: "Lenkrad mit gedruckten Griffen und Bedienelementen",
-          },
-        },
-      ],
+      figures: [],
     },
     build: {
       status: "done",
@@ -558,16 +553,16 @@ export const components: KartComponent[] = [
         {
           title: { en: "Keep the two electrical sides apart", de: "Die zwei Stromkreise trennen" },
           body: {
-            en: "The reverse button belongs to the high-voltage side, the master switch to the 12 V side. Each gets its own sealed connector so they never meet.",
-            de: "Der Rückwärtstaster gehört zur Hochvolt-Seite, der Master-Schalter zur 12-V-Seite. Jeder bekommt einen eigenen dichten Stecker, damit sie sich nie berühren.",
+            en: "The reverse button belongs to the high-voltage side, the emergency stop to the 12 V side. Each gets its own sealed connector so they never meet.",
+            de: "Der Rückwärtstaster gehört zur Hochvolt-Seite, der Not-Aus zur 12-V-Seite. Jeder bekommt einen eigenen dichten Stecker, damit sie sich nie berühren.",
           },
         },
       ],
       figures: [
         { caption: { en: "3D-printed prototypes", de: "3D-gedruckte Prototypen" }, src: "/images/steering-wheel/printed-prototypes.jpg" },
-        { caption: { en: "Printed steering wheel, fully assembled", de: "Gedrucktes Lenkrad, komplett montiert" }, src: "/images/steering-wheel/printed-wheel.jpg" },
-        { caption: { en: "Laser-cut steel plate, wired on the bench", de: "Lasergeschnittene Stahlplatte, auf der Werkbank verdrahtet" }, src: "/images/steering-wheel/metal-plate-wired.jpg" },
-        { caption: { en: "Finished steering wheel with its harness", de: "Fertiges Lenkrad mit Kabelbaum" }, src: "/images/steering-wheel/finished-wheel.jpg" },
+        { caption: { en: "Prototype: printed steering wheel, fully assembled", de: "Prototyp: gedrucktes Lenkrad, komplett montiert" }, src: "/images/steering-wheel/printed-wheel.jpg" },
+        { caption: { en: "Prototype: laser-cut steel plate, wired on the bench", de: "Prototyp: lasergeschnittene Stahlplatte, auf der Werkbank verdrahtet" }, src: "/images/steering-wheel/metal-plate-wired.jpg" },
+        { caption: { en: "Prototype with its harness", de: "Prototyp mit Kabelbaum" }, src: "/images/steering-wheel/finished-wheel.jpg" },
         { caption: { en: "The final steering wheel with buttons and paddle", de: "Das finale Lenkrad mit Tastern und Schaltwippe" }, src: "/images/steering-wheel/final-wheel.jpg" },
       ],
     },
