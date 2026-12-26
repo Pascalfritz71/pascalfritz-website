@@ -92,12 +92,12 @@ export function LeadSection({ c, locale, dict }: { c: KartComponent; locale: Loc
 }
 
 /** Design: where the part sits, the decisions behind it, drawings, specs */
-export function DesignSection({ c, locale, dict, children }: { c: KartComponent; locale: Locale; dict: Dictionary; children?: React.ReactNode }) {
+export function DesignSection({ c, locale, dict, numbered = true, children }: { c: KartComponent; locale: Locale; dict: Dictionary; numbered?: boolean; children?: React.ReactNode }) {
   const main = c.designImage;
   return (
     <section aria-labelledby="design">
       <div id="design" className="scroll-mt-6">
-        <SectionHeading title={dict.components.design} tone="cad" />
+        <SectionHeading title={dict.components.design} tone="cad" numbered={numbered} />
       </div>
       <div className="mt-8 grid gap-10 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12">
         <div>

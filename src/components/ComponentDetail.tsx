@@ -5,7 +5,8 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { components, type KartComponent } from "@/content/components";
 import { BuildSection, DesignSection, LeadSection } from "./ComponentPanels";
 import { DriveSchematic } from "./DriveSchematic";
-import { HubWiring, HubDesign } from "./ControlHub";
+import { HubDesign, HubParts } from "./ControlHub";
+import { ControlSchematic } from "./ControlSchematic";
 import { TabStrip } from "./TabStrip";
 import { Chevron, Container } from "./ui";
 
@@ -31,6 +32,9 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
   const drawn = c.slug === "drivetrain";
   // With a lead picture and no design decisions the page is: lead, then build on dark
   const leadOnly = !!c.lead && c.concept.decisions.length === 0;
+  // Pages without build steps go from the stage straight to the design
+  const hasBuild = c.build.steps.length > 0;
+  const hasLight = hub || !!c.lead || hasBuild;
   const stage = "absolute inset-x-0 top-[4%] mx-auto";
   // On phones the drawing uses the full width, so the arrows move below it
   const arrowPos = drawn ? "max-sm:bottom-3 sm:top-[36%] sm:-translate-y-1/2" : "top-1/2 -translate-y-1/2";
@@ -41,6 +45,19 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
       <>
         <section className="stage rounded-t-stage px-5 pt-14 pb-8 sm:px-10">
           <h2 id={`title-${c.slug}`} className="type-display text-center" style={titleSize(c.name[locale], "clamp(2.25rem, 5vw, 4rem)", 84)}>{c.name[locale]}</h2>
+          {hub ? (
+          <div className="mx-auto mt-8 grid w-full grid-cols-2 items-center gap-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-6">
+            <Link href={`${kart}/${previous.slug}`} replace scroll={false} aria-label={`${dict.components.previous}: ${previous.name[locale]}`} className="arrow order-2 sm:order-1">
+              <Chevron dir="left" />
+            </Link>
+            <div className="order-1 col-span-2 overflow-x-auto rounded-card sm:order-2 sm:col-span-1">
+              <ControlSchematic locale={locale} />
+            </div>
+            <Link href={`${kart}/${next.slug}`} replace scroll={false} aria-label={`${dict.components.next}: ${next.name[locale]}`} className="arrow order-3 justify-self-end">
+              <Chevron dir="right" />
+            </Link>
+          </div>
+          ) : (
           <div className={`relative mx-auto mt-2 aspect-[1100/480] w-full ${drawn ? "max-sm:aspect-[1100/720]" : ""}`}>
             <Link href={`${kart}/${previous.slug}`} replace scroll={false} aria-label={`${dict.components.previous}: ${previous.name[locale]}`} className={`arrow absolute left-0 z-10 ${arrowPos}`}>
               <Chevron dir="left" />
@@ -51,6 +68,7 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
             {!drawn && <span aria-hidden className="floor-shadow absolute inset-x-[24%] bottom-[5%] h-[9%]" />}
             {drawn ? <DriveSchematic locale={locale} className={`${stage} w-full sm:w-[78%]`} /> : <Image src={stageImage(c)} alt={c.name[locale]} fill sizes="(min-width: 1024px) 600px, 80vw" className="cutout object-contain px-[18%] py-[3%]" />}
           </div>
+          )}
           {c.highlights.length > 0 && (
           <dl className="mx-auto grid max-w-[40rem] grid-cols-2 gap-6 border-t border-line-strong pt-5">
             {c.highlights.map((h) => (
@@ -62,16 +80,16 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
           </dl>
           )}
         </section>
-        <div className="px-5 py-14 sm:px-10">
-          {hub && <HubWiring locale={locale} />}
+        {hasLight && <div className="px-5 py-14 sm:px-10">
+          {hub && <HubParts locale={locale} />}
           <LeadSection c={c} locale={locale} dict={dict} />
-          {!leadOnly && <BuildSection c={c} locale={locale} dict={dict} />}
-        </div>
+          {!leadOnly && hasBuild && <BuildSection c={c} locale={locale} dict={dict} />}
+        </div>}
         <div className="theme-dark rounded-b-stage px-5 py-14 sm:px-10">
           {leadOnly ? (
             <BuildSection c={c} locale={locale} dict={dict} numbered={false} />
           ) : (
-            <DesignSection c={c} locale={locale} dict={dict}>{hub && <HubDesign locale={locale} />}</DesignSection>
+            <DesignSection c={c} locale={locale} dict={dict} numbered={hasBuild}>{hub && <HubDesign locale={locale} />}</DesignSection>
           )}
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
             <Link href={`${kart}/${next.slug}`} replace scroll={false} className="flex items-center gap-3 font-[620]">
@@ -108,6 +126,19 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
           <h1 className="type-display mx-auto max-w-page" style={titleSize(c.name[locale], "var(--text-display)", 90)}>{c.name[locale]}</h1>
         </div>
 
+        {hub ? (
+          <div className="mx-auto mt-8 grid w-[min(1240px,94%)] grid-cols-2 items-center gap-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-6">
+            <Link href={`${kart}/${previous.slug}`} aria-label={`${dict.components.previous}: ${previous.name[locale]}`} className="arrow order-2 sm:order-1">
+              <Chevron dir="left" />
+            </Link>
+            <div className="order-1 col-span-2 overflow-x-auto rounded-card sm:order-2 sm:col-span-1">
+              <ControlSchematic locale={locale} />
+            </div>
+            <Link href={`${kart}/${next.slug}`} aria-label={`${dict.components.next}: ${next.name[locale]}`} className="arrow order-3 justify-self-end">
+              <Chevron dir="right" />
+            </Link>
+          </div>
+          ) : (
         <div className={`relative mx-auto aspect-[1100/520] w-[min(1100px,94%)] ${drawn ? "mt-8 max-sm:aspect-[1100/720]" : ""}`}>
           <Link href={`${kart}/${previous.slug}`} aria-label={`${dict.components.previous}: ${previous.name[locale]}`} className={`arrow absolute left-0 z-10 ${arrowPos}`}>
             <Chevron dir="left" />
@@ -127,6 +158,7 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
           />
           )}
         </div>
+        )}
 
         <Container className="pb-14">
           {c.highlights.length > 0 && (
@@ -142,20 +174,20 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
         </Container>
       </section>
 
-      <div className="py-24">
+      {hasLight && <div className="py-24">
         <Container>
-          {hub && <HubWiring locale={locale} />}
+          {hub && <HubParts locale={locale} />}
           <LeadSection c={c} locale={locale} dict={dict} />
-          {!leadOnly && <BuildSection c={c} locale={locale} dict={dict} />}
+          {!leadOnly && hasBuild && <BuildSection c={c} locale={locale} dict={dict} />}
         </Container>
-      </div>
+      </div>}
 
       <div className="theme-dark py-24">
         <Container>
           {leadOnly ? (
             <BuildSection c={c} locale={locale} dict={dict} numbered={false} />
           ) : (
-            <DesignSection c={c} locale={locale} dict={dict}>{hub && <HubDesign locale={locale} />}</DesignSection>
+            <DesignSection c={c} locale={locale} dict={dict} numbered={hasBuild}>{hub && <HubDesign locale={locale} />}</DesignSection>
           )}
         </Container>
       </div>
@@ -166,7 +198,7 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
           <Link href={`${kart}/${next.slug}`} className="group flex flex-wrap items-center md:flex-nowrap justify-between gap-8 rounded-stage bg-white/35 p-7 sm:p-10">
             <div>
               <p className="type-label">{dict.components.nextLabel}</p>
-              <p className="type-display mt-2" style={titleSize(next.name[locale], "clamp(2rem, 4vw, 3.5rem)", 70)}>
+              <p className="type-display mt-2" style={titleSize(next.name[locale], "clamp(2rem, 3.4vw, 3rem)", 70)}>
                 <span className="text-accent">{next.pos}</span>&ensp;{next.name[locale]}
               </p>
               <p className="mt-3 text-fg-soft">{next.plain[locale]}</p>

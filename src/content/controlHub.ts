@@ -1,24 +1,23 @@
 // Texts for the page of the 12 V control hub (assembly 8): wiring diagram, precharge, protection.
 import type { L } from "@/i18n/config";
 
+const same = (v: string): L => ({ en: v, de: v });
+
 export type HubPart = { n: number; name: L; role: L; model: string };
 
 export const hub = {
   modesTitle: { en: "Three drive modes, one for kids", de: "Drei Fahrmodi, einer für Kinder" } as L,
-  modesBody: {
-    en: "A switch on the electronics box selects Kids, Normal or Sport. A broken wire falls back to Kids.",
-    de: "Ein Schalter an der Elektronikbox wählt Kinder, Normal oder Sport. Ein Kabelbruch schaltet auf Kinder.",
-  } as L,
   modes: [
-    { name: { en: "Kids", de: "Kinder" }, speed: "25 km/h", current: "125 A" },
-    { name: { en: "Normal", de: "Normal" }, speed: "45 km/h", current: "200 A" },
-    { name: { en: "Reverse", de: "Rückwärts" }, speed: "6 km/h", current: "100 A" },
-  ] as { name: L; speed: string; current: string }[],
+    { name: { en: "Kids", de: "Kinder" }, speed: same("25 km/h"), current: same("125 A") },
+    { name: { en: "Normal", de: "Normal" }, speed: same("45 km/h"), current: same("200 A") },
+    { name: { en: "Sport", de: "Sport" }, speed: { en: "Maximum", de: "Maximal" }, current: { en: "Full power", de: "Volle Leistung" } },
+    { name: { en: "Reverse", de: "Rückwärts" }, speed: same("6 km/h"), current: same("100 A") },
+  ] as { name: L; speed: L; current: L }[],
 
   schematicTitle: { en: "How it is wired", de: "So ist sie verschaltet" } as L,
   schematicIntro: {
-    en: "Two circuits that only meet at insulated points. On the left the 12 V side with the control hub, on the right the 96 V side that drives the kart. The control hub never touches high voltage itself: it only switches the coils of the contactors.",
-    de: "Zwei Stromkreise, die sich nur an isolierten Stellen treffen. Links die 12-V-Seite mit der Schaltzentrale, rechts die 96-V-Seite, die das Kart antreibt. Die Schaltzentrale berührt selbst keine Hochvolt-Leitung: Sie schaltet nur die Spulen der Schütze.",
+    en: "Two circuits that only meet at insulated points. On the left of the diagram the 12 V side with the control hub, on the right the 96 V side that drives the kart. The control hub never touches high voltage itself: it only switches the coils of the contactors.",
+    de: "Zwei Stromkreise, die sich nur an isolierten Stellen treffen. Links im Schaltplan die 12-V-Seite mit der Schaltzentrale, rechts die 96-V-Seite, die das Kart antreibt. Die Schaltzentrale berührt selbst keine Hochvolt-Leitung: Sie schaltet nur die Spulen der Schütze.",
   } as L,
   labels: {
     lv: { en: "12 V", de: "12 V" } as L,
@@ -52,41 +51,9 @@ export const hub = {
     en: "The motor controller has large capacitors inside. Connect 96 V straight to them and for a moment a huge current flows, enough to weld the contacts of the contactor shut. So the capacitors are first charged slowly through a resistor, and only then does the main contactor close.",
     de: "Im Motorcontroller sitzen große Kondensatoren. Schaltet man 96 V direkt drauf, fließt für einen Moment ein riesiger Strom, genug um die Kontakte des Schützes zu verschweißen. Deshalb werden die Kondensatoren erst langsam über einen Widerstand geladen, und erst dann schließt das Hauptschütz.",
   } as L,
-  steps: [
-    {
-      title: { en: "Check", de: "Prüfen" },
-      body: {
-        en: "Emergency stop released, current sensor at zero. HV− closes alone. If the controller still sees voltage, a contactor is welded: start aborted.",
-        de: "Not-Aus entriegelt, Stromsensor auf null. HV− schließt allein. Sieht der Controller trotzdem Spannung, klebt ein Schütz: Start abgebrochen.",
-      },
-      closed: ["HV−"],
-    },
-    {
-      title: { en: "Precharge", de: "Vorladen" },
-      body: {
-        en: "The precharge relay closes. Current flows through the resistor and charges the controller's capacitors slowly.",
-        de: "Das Vorladerelais schließt. Der Strom fließt durch den Widerstand und lädt die Kondensatoren im Controller langsam.",
-      },
-      closed: ["HV−", "PRE"],
-    },
-    {
-      title: { en: "Connect", de: "Zuschalten" },
-      body: {
-        en: "Above 60 V and with almost no current left (below 0.2 A), HV+ closes. 100 ms later the precharge relay opens.",
-        de: "Über 60 V und fast ohne Strom (unter 0,2 A) schließt HV+. 100 ms später öffnet das Vorladerelais.",
-      },
-      closed: ["HV−", "HV+"],
-    },
-    {
-      title: { en: "Ready", de: "Bereit" },
-      body: {
-        en: "The heartbeat over CAN starts, the throttle is released. Green light, two beeps.",
-        de: "Der Herzschlag über CAN startet, das Gas ist frei. Grünes Licht, zwei Pieptöne.",
-      },
-      closed: ["HV−", "HV+"],
-    },
-  ] as { title: L; body: L; closed: string[] }[],
   chart: {
+    precharge: { en: "Precharge", de: "Vorladung" } as L,
+    closed: { en: "HV+ closes", de: "HV+ schließt" } as L,
     voltage: { en: "Voltage at the controller", de: "Spannung am Controller" } as L,
     current: { en: "Charging current", de: "Ladestrom" } as L,
     time: { en: "time", de: "Zeit" } as L,
@@ -94,10 +61,6 @@ export const hub = {
   },
 
   protectionTitle: { en: "Protection", de: "Schutzfunktionen" } as L,
-  protectionIntro: {
-    en: "Several layers, from software to a plain piece of metal that melts. Each fault opens the contactors and shows a code on the light, the buzzer and the USB log.",
-    de: "Mehrere Ebenen, von der Software bis zum einfachen Stück Metall, das durchschmilzt. Jeder Fehler öffnet die Schütze und zeigt einen Code über Licht, Summer und USB-Log.",
-  } as L,
   protections: [
     {
       icon: "stop",
@@ -135,8 +98,8 @@ export const hub = {
       icon: "battery",
       title: { en: "Undervoltage", de: "Unterspannung" },
       body: {
-        en: "Below 60 V the control hub switches off. The BMS inside the battery also protects every cell.",
-        de: "Unter 60 V schaltet die Zentrale ab. Das BMS im Akku schützt zusätzlich jede Zelle.",
+        en: "Below 60 V the control hub switches off. The BMS also monitors every cell.",
+        de: "Unter 60 V schaltet die Zentrale ab. Das BMS überwacht zusätzlich jede Zelle.",
       },
     },
     {

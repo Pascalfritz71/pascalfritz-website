@@ -334,14 +334,6 @@ export const components: KartComponent[] = [
           },
           figures: [{ caption: { en: "Kingpin inclination", de: "Spreizung" }, srcByLang: { en: "/images/geometry/kpi-en.webp", de: "/images/geometry/kpi-de.webp" }, aspect: "aspect-[5/6]" }, { caption: { en: "Mechanical trail", de: "Nachlaufstrecke" }, srcByLang: { en: "/images/geometry/trail-en.webp", de: "/images/geometry/trail-de.webp" }, aspect: "aspect-[5/6]" }],
         },
-        {
-          title: { en: "A machined hub adapter", de: "Ein gefräster Nabenadapter" },
-          body: {
-            en: "An aluminium adapter connects kart rim and brake disc to the upright. It is milled on a multi-axis CNC machine, the bearing seats have H7 fits.",
-            de: "Ein Aluminium-Adapter verbindet Kartfelge und Bremsscheibe mit dem Radträger. Er wird mehrachsig CNC-gefräst, die Radlagersitze haben H7-Passungen.",
-          },
-          figures: [{ caption: { en: "Upright with brake disc and CNC hub adapter", de: "Radträger mit Bremsscheibe und CNC-Nabenadapter" }, src: "/images/uprights/upright-hub.png" }],
-        },
       ],
       figures: [
       ],
@@ -442,30 +434,7 @@ export const components: KartComponent[] = [
         },
       ],
     },
-    build: {
-      status: "done",
-      steps: [
-        {
-          title: { en: "From printed to rigid column mounts", de: "Von gedruckten zu festen Lenksäulenaufnahmen" },
-          body: {
-            en: "The first column mounts were printed from PLA+ with a breaking point. They didn't hold the steering forces, so the column mounts are now welded rigidly to the frame.",
-            de: "Die ersten Lenksäulenaufnahmen waren aus PLA+ gedruckt, mit Sollbruchstelle. Sie hielten den Lenkkräften nicht stand, jetzt sind die Aufnahmen starr mit dem Rahmen verschweißt.",
-          },
-          figure: { caption: { en: "Column and mounts in CAD", de: "Lenksäule und Aufnahmen im CAD" }, src: "/images/steering/column-mounts-cad.jpg" },
-        },
-        {
-          title: { en: "Try the tie rods on track", de: "Spurstangen auf der Strecke testen" },
-          date: "2026-11-27",
-          body: {
-            en: "375 mm tie rods tested on a 4-minute drive with up to 42 km/h.",
-            de: "Spurstangen mit 375 mm auf einer 4-Minuten-Fahrt mit bis zu 42 km/h getestet.",
-          },
-          figure: { caption: { en: "Rigid steering column and tie rods in the frame", de: "Feste Lenksäule und Spurstangen im Rahmen" }, src: "/images/steering/column-and-tie-rods.jpg" },
-        },
-      ],
-      figures: [
-      ],
-    },
+    build: { status: "done", steps: [], figures: [] },
     hotspot: [0.4, 0.42, 0],
     modelNodes: ["Tie rod sim(Mirror)"],
   },
@@ -550,6 +519,7 @@ export const components: KartComponent[] = [
   {
     slug: "rear-suspension",
     plain: { en: "A sprung swingarm.", de: "Gefederte Schwinge." },
+    hero: "/images/rear-suspension/hero.webp",
     tilePhoto: "/images/rear-suspension/swingarm-finished.jpg",
     pos: 6,
     name: { en: "Rear suspension", de: "Hinterachse" },
@@ -610,7 +580,6 @@ export const components: KartComponent[] = [
         },
       ],
       figures: [
-        { caption: { en: "Rear axle overview", de: "Hinterachse, Gesamtansicht" }, src: "/images/rear-suspension/rear-axle.png" },
         { caption: { en: "Pivot in printed TPU bushings", de: "Lagerung in gedruckten TPU-Lagern" }, src: "/images/rear-suspension/pivot-bushings.png" },
       ],
     },
@@ -738,57 +707,26 @@ export const components: KartComponent[] = [
           },
           figures: [{ caption: { en: "VESC Maxim+ 120, the motor controller in the kart", de: "VESC Maxim+ 120, der Motorcontroller im Kart" }, src: "/images/drivetrain/product-vesc.jpg" }],
         },
-      ],
-      figures: [],
-    },
-    build: {
-      status: "done",
-      steps: [
         {
-          title: { en: "Fit the motor", de: "Motor einpassen" },
+          title: { en: "When the BMS burnt out", de: "Als das BMS durchbrannte" },
           body: {
-            en: "Test-fitted on the floor rails first, then in the tacked frame, before the frame was fully welded.",
-            de: "Erst auf den Bodenrohren zur Probe montiert, dann im gehefteten Rahmen, bevor der Rahmen fertig verschweißt wurde.",
+            en: "A fault with the Fardriver burnt out the electronic switches (MOSFETs) in the battery management system. After that no current could flow back into the battery: letting go of the throttle pushed the voltage up to 116 V, close to the controller's 120 V limit.",
+            de: "Ein Fehler mit dem Fardriver hat die elektronischen Schalter (MOSFETs) im Batteriemanagementsystem durchgebrannt. Danach konnte kein Strom mehr zurück in den Akku: Beim Gaswegnehmen stieg die Spannung bis auf 116 V, kurz vor die 120-V-Grenze des Controllers.",
           },
-          figure: { caption: { en: "Motor test-fitted on the floor rails", de: "Motor zur Probe auf den Bodenrohren" }, src: "/images/drivetrain/motor-test-fit.jpg" },
+          figures: [{ caption: { en: "Working on the open battery with insulating gloves", de: "Arbeit am offenen Akku mit Isolierhandschuhen" }, src: "/images/drivetrain/battery-work.jpg" }],
         },
         {
-          title: { en: "Wire the high voltage", de: "Hochvolt verkabeln" },
+          title: { en: "The bypass", de: "Der Bypass" },
           body: {
-            en: "Work on the battery only with insulating gloves. I hold the high-voltage qualification 3S.",
-            de: "Arbeit am Akku nur mit Isolierhandschuhen. Die Hochvolt-Qualifikation 3S habe ich.",
+            en: "The drive current now runs past the BMS and flows freely in both directions. The BMS only monitors the cells. The two contactors do the switching off.",
+            de: "Der Fahrstrom läuft jetzt am BMS vorbei und fließt frei in beide Richtungen. Das BMS überwacht nur noch die Zellen. Das Abschalten übernehmen die zwei Schütze.",
           },
-          figure: { caption: { en: "Working on the battery with insulating gloves", de: "Arbeit am Akku mit Isolierhandschuhen" }, src: "/images/drivetrain/battery-work.jpg" },
-        },
-        {
-          title: { en: "Switch to a VESC controller", de: "Wechsel auf einen VESC-Controller" },
-          body: {
-            en: "The Fardriver drew overcurrent several times without a clear cause, which damaged the battery management system. I replaced it with a VESC Maxim+ 120 V. It talks CAN and runs scripts, the basis for the safety controller and the drive modes.",
-            de: "Der Fardriver zog mehrmals ohne erkennbaren Grund Überstrom, dabei wurde das Batteriemanagement beschädigt. Ersetzt durch einen VESC Maxim+ 120 V: Er spricht CAN und führt Skripte aus, die Basis für Sicherheitssteuerung und Fahrmodi.",
-          },
-          figure: { caption: { en: "Motor and controller in the finished frame", de: "Motor und Controller im fertigen Rahmen" }, src: "/images/drivetrain/motor-finished.jpg" },
-        },
-        {
-          title: { en: "Measure the motor", de: "Motor einmessen" },
-          date: "2026-11-21",
-          body: {
-            en: "Motor parameters measured with the VESC Tool: 1.9 mΩ, 18.4 µH, Hall sensors detected. Throttle calibrated.",
-            de: "Motorparameter mit dem VESC Tool gemessen: 1,9 mΩ, 18,4 µH, Hall-Sensoren erkannt. Gas kalibriert.",
-          },
-          figure: { caption: { en: "Frame with motor and high-voltage cables", de: "Rahmen mit Motor und Hochvoltkabeln" }, src: "/images/drivetrain/motor-frame-workshop.jpg" },
-        },
-        {
-          title: { en: "Raise the power in steps", de: "Leistung in Stufen erhöhen" },
-          date: "2026-11-27",
-          body: {
-            en: "Measured on test drives: up to 19.3 kW, 411 A motor current and 52 km/h on GPS, with the controller at 46 °C at most.",
-            de: "Gemessen bei Testfahrten: bis 19,3 kW, 411 A Motorstrom und 52 km/h laut GPS, der Controller blieb unter 46 °C.",
-          },
-          figure: { caption: { en: "Still from the test-drive video", de: "Standbild aus dem Testfahrt-Video" }, src: "/images/drivetrain/test-drive.jpg" },
+          figures: [{ caption: { en: "BMS bypass: the drive current runs past the faulty switches", de: "BMS-Bypass: Der Fahrstrom läuft an den defekten Schaltern vorbei" }, srcByLang: { en: "/images/geometry/bms-bypass-en.webp", de: "/images/geometry/bms-bypass-de.webp" }, aspect: "aspect-[31/20]" }],
         },
       ],
       figures: [],
     },
+    build: { status: "done", steps: [], figures: [] },
     hotspot: [0.15, 0.23, -0.12],
     modelNodes: ["QS165 V3 60H"],
   },
@@ -808,10 +746,7 @@ export const components: KartComponent[] = [
       en: "ESP32 safety controller, precharge, CAN, drive modes",
       de: "ESP32-Sicherheitssteuerung, Vorladung, CAN, Fahrmodi",
     },
-    highlights: [
-      { value: same("10 ms"), label: { en: "Safety check cycle", de: "Takt der Sicherheitsprüfung" } },
-      { value: same("53"), label: { en: "Fault scenarios simulated", de: "Fehlerszenarien simuliert" } },
-    ],
+    highlights: [],
     specs: [
       {
         label: { en: "Safety controller", de: "Sicherheitssteuerung" },
@@ -895,67 +830,7 @@ export const components: KartComponent[] = [
         { caption: { en: "Electronics box with contactors, main fuse and relay board", de: "Elektronikbox mit Schützen, Hauptsicherung und Relaisplatine" }, src: "/images/control-system/electronics-box.jpg" },
       ],
     },
-    build: {
-      status: "done",
-      steps: [
-        {
-          title: { en: "First bench test", de: "Erster Tischtest" },
-          date: "2026-11-09",
-          body: {
-            en: "Controller board, relays, emergency stop and current sensor on the bench, without high voltage.",
-            de: "Steuerplatine, Relais, Not-Aus und Stromsensor auf dem Tisch, noch ohne Hochvolt.",
-          },
-          figure: { caption: { en: "Crimping the Superseal connectors", de: "Crimpen der Superseal-Stecker" }, src: "/images/control-system/crimping.jpg" },
-        },
-        {
-          title: { en: "Fix a sensor offset", de: "Sensorversatz beheben" },
-          date: "2026-11-13",
-          body: {
-            en: "With the relays on, the sensor read −0.9 A at zero current because its 5 V supply sagged. The firmware now measures the supply and corrects the zero point.",
-            de: "Mit eingeschalteten Relais zeigte der Sensor −0,9 A ohne Strom, weil seine 5-V-Versorgung einbrach. Die Firmware misst jetzt die Versorgung und korrigiert den Nullpunkt.",
-          },
-          figure: { caption: { en: "Current sensor LEM DHAB S/137", de: "Stromsensor LEM DHAB S/137" }, src: "/images/control-system/product-sensor.jpg" },
-        },
-        {
-          title: { en: "Contactors on the bench", de: "Schütze auf dem Tisch" },
-          date: "2026-11-15",
-          body: {
-            en: "The real contactors switched by the firmware, the full precharge sequence run end to end.",
-            de: "Die echten Schütze von der Firmware geschaltet, der komplette Vorladeablauf durchgespielt.",
-          },
-          figure: { caption: { en: "The two main contactors, now in the electronics box", de: "Die zwei Hauptschütze, inzwischen in der Elektronikbox" }, src: "/images/control-system/contactors.jpg" },
-        },
-        {
-          title: { en: "Motor controller on a lab supply", de: "Motorcontroller am Labornetzteil" },
-          date: "2026-11-18",
-          body: {
-            en: "Measured that the controller needs 7.5 s to boot, not 1.5 s as assumed, and adapted the start sequence to it.",
-            de: "Gemessen, dass der Controller 7,5 s zum Hochfahren braucht statt der angenommenen 1,5 s, und den Startablauf angepasst.",
-          },
-          figure: { caption: { en: "Motor controller VESC Maxim+ 120", de: "Motorcontroller VESC Maxim+ 120" }, src: "/images/drivetrain/product-vesc.jpg" },
-        },
-        {
-          title: { en: "First start on the battery", de: "Erster Start am Akku" },
-          date: "2026-11-21",
-          body: {
-            en: "Precharge in 7.8 s, then the main contactor closed with a jump of only 1.6 V.",
-            de: "Vorladung in 7,8 s, danach schloss das Hauptschütz mit einem Sprung von nur 1,6 V.",
-          },
-          figure: { caption: { en: "Electronics plate and high-voltage wiring in the kart", de: "Elektronikplatte und Hochvolt-Verkabelung im Kart" }, src: "/images/control-system/electronics-plate.jpg" },
-        },
-        {
-          title: { en: "First test drives", de: "Erste Testfahrten" },
-          date: "2026-11-23",
-          body: {
-            en: "The logs showed short cut-outs from the controller's overcurrent protection. Cause found in the settings, limits retuned. Drive modes and reverse tested on 24 and 27 November.",
-            de: "Die Logs zeigten kurze Aussetzer durch den Überstromschutz des Controllers. Ursache in den Einstellungen gefunden, Grenzen angepasst. Fahrmodi und Rückwärtsgang am 24. und 27. November getestet.",
-          },
-          figure: { caption: { en: "Still from the test-drive video", de: "Standbild aus dem Testfahrt-Video" }, src: "/images/drivetrain/test-drive.jpg" },
-        },
-      ],
-      figures: [
-      ],
-    },
+    build: { status: "done", steps: [], figures: [] },
     hotspot: [-0.46, 0.33, 0.16],
     modelNodes: ["Electronics mount"],
   },
