@@ -19,7 +19,7 @@ export const site = {
   modelRotation: [-Math.PI / 2, 0, Math.PI] as [number, number, number],
 
   /** Short driving clip on the home page (public/video). null hides the section. */
-  video: { src: "/video/drift.mp4", poster: "/video/drift-poster-v2.jpg" } as { src: string; poster: string } | null,
+  video: { src: "/video/drift.mp4", poster: "/video/drift-poster-v3.jpg" } as { src: string; poster: string } | null,
 
   project: {
     name: { en: "E-Kart", de: "E-Kart" } as L,

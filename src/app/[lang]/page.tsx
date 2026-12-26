@@ -23,7 +23,7 @@ function ProjectCard({ p, locale }: { p: Project; locale: Locale }) {
           <span className="flex gap-7">
             {p.facts.slice(0, 2).map((f) => (
               <span key={f.label.en}>
-                <span className="block text-[1.125rem] leading-tight font-[800] uppercase [font-stretch:110%]">{f.value[locale]}</span>
+                <span className="block text-[1.125rem] leading-tight font-[800] [font-stretch:110%]">{f.value[locale]}</span>
                 <span className="block text-label text-fg-soft">{f.label[locale]}</span>
               </span>
             ))}
@@ -117,7 +117,7 @@ export default async function Home() {
             {leaders.map((l) => (
               <div key={l.label} className="flex flex-col-reverse">
                 <dt className="text-small text-fg-soft">{l.label}</dt>
-                <dd className="text-[1.375rem] leading-tight font-[800] uppercase [font-stretch:110%]">{l.value}</dd>
+                <dd className="text-[1.375rem] leading-tight font-[800] [font-stretch:110%]">{l.value}</dd>
               </div>
             ))}
           </dl>

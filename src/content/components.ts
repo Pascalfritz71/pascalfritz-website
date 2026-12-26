@@ -20,7 +20,8 @@ export type Figure = { caption: L; src?: string; srcByLang?: L; wide?: boolean }
 export type DecisionFigure = { caption: L; src?: string; srcByLang?: L; aspect?: string };
 export type Decision = { title: L; body: L; figures?: DecisionFigure[] };
 
-export type Step = { title: L; body: L; date?: string };
+/** `figure`: the photo next to the step */
+export type Step = { title: L; body: L; date?: string; figure?: DecisionFigure };
 
 export type KartComponent = {
   slug: string;
@@ -32,6 +33,8 @@ export type KartComponent = {
   plain: L;
   /** Real photo next to the CAD render on the overview tile */
   tilePhoto: string;
+  /** Real cut-out for the stage instead of the CAD render (cad-dark.webp) */
+  hero?: string;
   /** Main picture of the design section, instead of the part highlighted in the CAD model */
   designImage?: { caption: L; src?: string; srcByLang?: L; wide?: boolean };
   /** Two headline figures (technical details) */
@@ -42,8 +45,6 @@ export type KartComponent = {
   build: { status: Status; steps: Step[]; figures: Figure[] };
   hotspot: [number, number, number];
   modelNodes?: string[];
-  /** Show the wiring diagram (HV and 12 V circuit) at the end of the concept panel */
-  circuits?: boolean;
 };
 
 const same = (text: string): L => ({ en: text, de: text });
@@ -112,6 +113,7 @@ export const components: KartComponent[] = [
             en: "Tubes and sheet parts from 247TailorSteel arrive cut to length, with notches and holes already in place.",
             de: "Rohre und Blechteile von 247TailorSteel kommen auf Länge geschnitten, mit fertigen Ausklinkungen und Bohrungen.",
           },
+          figure: { caption: { en: "Laser-cut tubes and sheet parts as delivered", de: "Lasergeschnittene Rohre und Blechteile bei der Lieferung" }, src: "/images/frame/parts-delivered.jpg" },
         },
         {
           title: { en: "Have the side tubes bent", de: "Seitenrohre biegen lassen" },
@@ -119,6 +121,7 @@ export const components: KartComponent[] = [
             en: "The two mirrored side tubes were bent by Rohrbiegen-Bremen GmbH.",
             de: "Die zwei gespiegelten Seitenrohre hat die Rohrbiegen-Bremen GmbH gebogen.",
           },
+          figure: { caption: { en: "Side tubes, bent and mirrored", de: "Seitenrohre, gespiegelt gebogen" }, src: "/images/frame/side-tubes.jpg" },
         },
         {
           title: { en: "Tack and weld", de: "Heften und verschweißen" },
@@ -126,16 +129,15 @@ export const components: KartComponent[] = [
             en: "Tubes clamped in fixtures, tacked, checked against the CAD, then fully welded.",
             de: "Rohre in Vorrichtungen gespannt, geheftet, gegen das CAD geprüft, dann verschweißt.",
           },
+          figure: { caption: { en: "Frame clamped on the welding table", de: "Rahmen auf dem Schweißtisch gespannt" }, src: "/images/frame/welding-table.jpg" },
         },
       ],
       figures: [
-        { caption: { en: "Laser-cut tubes and sheet parts as delivered", de: "Lasergeschnittene Rohre und Blechteile bei der Lieferung" }, src: "/images/frame/parts-delivered.jpg" },
-        { caption: { en: "Side tubes, bent and mirrored", de: "Seitenrohre, gespiegelt gebogen" }, src: "/images/frame/side-tubes.jpg" },
         { caption: { en: "Marking a joint with a printed template", de: "Anzeichnen einer Verbindung mit gedruckter Schablone" }, src: "/images/frame/marking-notch.jpg" },
         { caption: { en: "Battery bay test-fitted on the floor rails", de: "Batteriefach auf den Bodenrohren zur Probe montiert" }, src: "/images/frame/battery-bay.jpg" },
-        { caption: { en: "Frame clamped on the welding table", de: "Rahmen auf dem Schweißtisch gespannt" }, src: "/images/frame/welding-table.jpg" },
         { caption: { en: "Frame after tacking", de: "Rahmen nach dem Heften" }, src: "/images/frame/frame-tacked.jpg" },
         { caption: { en: "The finished frame, zinc-aluminium coated", de: "Der fertige Rahmen, zink-alu-beschichtet" }, src: "/images/frame/frame-finished.jpg" },
+        { caption: { en: "Final assembly on the workbench", de: "Endmontage auf dem Werktisch" }, src: "/images/control-system/assembly-table.jpg" },
         { caption: { en: "With the finished frame in the workshop", de: "Mit dem fertigen Rahmen in der Werkstatt" }, src: "/images/workshop/pascal-frame.jpg" },
       ],
     },
@@ -230,6 +232,7 @@ export const components: KartComponent[] = [
             en: "A 3D-printed template transfers the contour onto the tube.",
             de: "Eine 3D-gedruckte Schablone überträgt die Kontur aufs Rohr.",
           },
+          figure: { caption: { en: "Marking out with a printed template", de: "Anzeichnen mit gedruckter Schablone" }, src: "/images/front-suspension/marking-template.jpg" },
         },
         {
           title: { en: "Notch the tubes by hand", de: "Rohre von Hand bearbeiten" },
@@ -237,6 +240,7 @@ export const components: KartComponent[] = [
             en: "Fish-mouth notches are milled by hand so the wishbone tubes sit tight against each other before welding.",
             de: "Wolfsmaul-Ausklinkungen werden von Hand gefräst, damit die Lenkerrohre vor dem Schweißen satt anliegen.",
           },
+          figure: { caption: { en: "Fish-mouth notches on the wishbone tubes", de: "Wolfsmaul-Form an den Lenkerrohren" }, src: "/images/front-suspension/notched-tubes.jpg" },
         },
         {
           title: { en: "Design and print a welding fixture", de: "Schweißvorrichtung konstruieren und drucken" },
@@ -244,6 +248,7 @@ export const components: KartComponent[] = [
             en: "A fixture designed in CAD and 3D-printed holds every tube in place for tacking.",
             de: "Eine im CAD konstruierte, 3D-gedruckte Vorrichtung hält jedes Rohr zum Heften in Position.",
           },
+          figure: { caption: { en: "Printed welding fixtures and the tacked wishbones", de: "Gedruckte Schweißvorrichtungen und geheftete Querlenker" }, src: "/images/front-suspension/welding-fixture.jpg" },
         },
         {
           title: { en: "Cut the threads for the joints", de: "Gewinde für die Gelenke schneiden" },
@@ -251,14 +256,11 @@ export const components: KartComponent[] = [
             en: "The M10 threads for the spherical joints are cut by hand.",
             de: "Die M10-Gewinde für die Gelenklager werden von Hand geschnitten.",
           },
+          figure: { caption: { en: "Spherical joint in the hand-cut M10 thread", de: "Gelenklager im handgeschnittenen M10-Gewinde" }, src: "/images/front-suspension/spherical-joint.jpg" },
         },
       ],
       figures: [
-        { caption: { en: "Marking out with a printed template", de: "Anzeichnen mit gedruckter Schablone" }, src: "/images/front-suspension/marking-template.jpg" },
-        { caption: { en: "Fish-mouth notches on the wishbone tubes", de: "Wolfsmaul-Form an den Lenkerrohren" }, src: "/images/front-suspension/notched-tubes.jpg" },
         { caption: { en: "Milling the tubes by hand", de: "Händisches Fräsen der Rohre" }, src: "/images/front-suspension/milling.jpg" },
-        { caption: { en: "Printed welding fixtures and the tacked wishbones", de: "Gedruckte Schweißvorrichtungen und geheftete Querlenker" }, src: "/images/front-suspension/welding-fixture.jpg" },
-        { caption: { en: "Spherical joint in the hand-cut M10 thread", de: "Gelenklager im handgeschnittenen M10-Gewinde" }, src: "/images/front-suspension/spherical-joint.jpg" },
         { caption: { en: "Wishbones, uprights and tie rods, finished and laid out", de: "Querlenker, Radträger und Spurstangen, fertig und ausgelegt" }, src: "/images/front-suspension/parts-finished.jpg" },
       ],
     },
@@ -351,6 +353,7 @@ export const components: KartComponent[] = [
             en: "Each upright is made of laser-cut plates that key into each other, welded together with the turned stub axle.",
             de: "Jeder Radträger besteht aus lasergeschnittenen Blechen, die ineinandergreifen und mit dem gedrehten Achszapfen verschweißt werden.",
           },
+          figure: { caption: { en: "Welded uprights with stub axles", de: "Geschweißte Radträger mit Achszapfen" }, src: "/images/uprights/uprights-welded.jpg" },
         },
         {
           title: { en: "Machine the hub adapter", de: "Nabenadapter fräsen" },
@@ -358,12 +361,11 @@ export const components: KartComponent[] = [
             en: "Milled from high-strength aluminium on a multi-axis CNC machine, with H7 bearing seats.",
             de: "Aus hochfestem Aluminium mehrachsig CNC-gefräst, mit H7-Lagersitzen.",
           },
+          figure: { caption: { en: "CNC-milled hub adapters with brake discs", de: "CNC-gefräste Nabenadapter mit Bremsscheiben" }, src: "/images/uprights/hub-adapters.jpg" },
         },
       ],
       figures: [
         { caption: { en: "Upright plates before welding, with the spherical joint test-fitted", de: "Radträger-Bleche vor dem Schweißen, Gelenklager zur Probe eingesetzt" }, src: "/images/uprights/upright-plates.jpg" },
-        { caption: { en: "Welded uprights with stub axles", de: "Geschweißte Radträger mit Achszapfen" }, src: "/images/uprights/uprights-welded.jpg" },
-        { caption: { en: "CNC-milled hub adapters with brake discs", de: "CNC-gefräste Nabenadapter mit Bremsscheiben" }, src: "/images/uprights/hub-adapters.jpg" },
         { caption: { en: "Upright with hub, brake disc and caliper", de: "Radträger mit Nabe, Bremsscheibe und Bremssattel" }, src: "/images/uprights/upright-assembled.jpg" },
         { caption: { en: "Fit check with tyre and brake caliper", de: "Passprobe mit Reifen und Bremssattel" }, src: "/images/uprights/fit-check.jpg" },
       ],
@@ -447,6 +449,7 @@ export const components: KartComponent[] = [
             en: "The first column mounts were printed from PLA+ with a breaking point. They didn't hold the steering forces, so the column mounts are now welded rigidly to the frame.",
             de: "Die ersten Lenksäulenaufnahmen waren aus PLA+ gedruckt, mit Sollbruchstelle. Sie hielten den Lenkkräften nicht stand, jetzt sind die Aufnahmen starr mit dem Rahmen verschweißt.",
           },
+          figure: { caption: { en: "Column and mounts in CAD", de: "Lenksäule und Aufnahmen im CAD" }, src: "/images/steering/column-mounts-cad.jpg" },
         },
         {
           title: { en: "Try the tie rods on track", de: "Spurstangen auf der Strecke testen" },
@@ -455,10 +458,10 @@ export const components: KartComponent[] = [
             en: "375 mm tie rods tested on a 4-minute drive with up to 42 km/h.",
             de: "Spurstangen mit 375 mm auf einer 4-Minuten-Fahrt mit bis zu 42 km/h getestet.",
           },
+          figure: { caption: { en: "Rigid steering column and tie rods in the frame", de: "Feste Lenksäule und Spurstangen im Rahmen" }, src: "/images/steering/column-and-tie-rods.jpg" },
         },
       ],
       figures: [
-        { caption: { en: "Rigid steering column and tie rods in the frame", de: "Feste Lenksäule und Spurstangen im Rahmen" }, src: "/images/steering/column-and-tie-rods.jpg" },
       ],
     },
     hotspot: [0.4, 0.42, 0],
@@ -468,7 +471,8 @@ export const components: KartComponent[] = [
   {
     slug: "steering-wheel",
     plain: { en: "Throttle and both brakes on the wheel.", de: "Gas und beide Bremsen am Lenkrad." },
-    tilePhoto: "/images/steering-wheel/final-wheel.jpg",
+    hero: "/images/steering-wheel/hero.webp",
+    tilePhoto: "/images/steering-wheel/tile.jpg",
     pos: 5,
     name: { en: "Steering wheel and controls", de: "Lenkrad und Bedienung" },
     summary: {
@@ -542,6 +546,7 @@ export const components: KartComponent[] = [
             en: "Grips and switch housings printed and refined over several prototypes.",
             de: "Griffe und Schaltergehäuse gedruckt und über mehrere Prototypen verbessert.",
           },
+          figure: { caption: { en: "3D-printed prototypes", de: "3D-gedruckte Prototypen" }, src: "/images/steering-wheel/printed-prototypes.jpg" },
         },
         {
           title: { en: "Order the base plate", de: "Basisplatte bestellen" },
@@ -549,6 +554,7 @@ export const components: KartComponent[] = [
             en: "A 3 mm steel base plate (HRS46F40), laser-cut by 247TailorSteel.",
             de: "Eine 3-mm-Basisplatte aus Stahl (HRS46F40), lasergeschnitten von 247TailorSteel.",
           },
+          figure: { caption: { en: "Prototype: laser-cut steel plate, wired on the bench", de: "Prototyp: lasergeschnittene Stahlplatte, auf der Werkbank verdrahtet" }, src: "/images/steering-wheel/metal-plate-wired.jpg" },
         },
         {
           title: { en: "Keep the two electrical sides apart", de: "Die zwei Stromkreise trennen" },
@@ -556,13 +562,11 @@ export const components: KartComponent[] = [
             en: "The reverse button belongs to the high-voltage side, the emergency stop to the 12 V side. Each gets its own sealed connector so they never meet.",
             de: "Der Rückwärtstaster gehört zur Hochvolt-Seite, der Not-Aus zur 12-V-Seite. Jeder bekommt einen eigenen dichten Stecker, damit sie sich nie berühren.",
           },
+          figure: { caption: { en: "Prototype with its harness", de: "Prototyp mit Kabelbaum" }, src: "/images/steering-wheel/finished-wheel.jpg" },
         },
       ],
       figures: [
-        { caption: { en: "3D-printed prototypes", de: "3D-gedruckte Prototypen" }, src: "/images/steering-wheel/printed-prototypes.jpg" },
         { caption: { en: "Prototype: printed steering wheel, fully assembled", de: "Prototyp: gedrucktes Lenkrad, komplett montiert" }, src: "/images/steering-wheel/printed-wheel.jpg" },
-        { caption: { en: "Prototype: laser-cut steel plate, wired on the bench", de: "Prototyp: lasergeschnittene Stahlplatte, auf der Werkbank verdrahtet" }, src: "/images/steering-wheel/metal-plate-wired.jpg" },
-        { caption: { en: "Prototype with its harness", de: "Prototyp mit Kabelbaum" }, src: "/images/steering-wheel/finished-wheel.jpg" },
         { caption: { en: "The final steering wheel with buttons and thumb throttle", de: "Das finale Lenkrad mit Tastern und Daumengas" }, src: "/images/steering-wheel/final-wheel.jpg" },
       ],
     },
@@ -646,6 +650,7 @@ export const components: KartComponent[] = [
             en: "Laser-cut tubes clamped on the welding table, the pivot held by printed blocks, then tacked, checked and welded.",
             de: "Lasergeschnittene Rohre auf dem Schweißtisch gespannt, der Drehpunkt von gedruckten Blöcken gehalten, dann geheftet, geprüft und verschweißt.",
           },
+          figure: { caption: { en: "Tacking the swingarm on the welding table", de: "Heften der Schwinge auf dem Schweißtisch" }, src: "/images/rear-suspension/swingarm-tacking.jpg" },
         },
         {
           title: { en: "Mount the swingarm in TPU bushings", de: "Schwinge in TPU-Lagern montieren" },
@@ -653,13 +658,12 @@ export const components: KartComponent[] = [
             en: "The swingarm pivots in 3D-printed TPU bushings like the front shocks.",
             de: "Die Schwinge lagert wie die vorderen Dämpfer in 3D-gedruckten TPU-Lagern.",
           },
+          figure: { caption: { en: "Welded swingarm with printed bushings", de: "Geschweißte Schwinge mit gedruckten Lagern" }, src: "/images/rear-suspension/swingarm-welded.jpg" },
         },
       ],
       figures: [
         { caption: { en: "Swingarm tubes and brackets laid out", de: "Rohre und Laschen der Schwinge ausgelegt" }, src: "/images/rear-suspension/swingarm-parts.jpg" },
-        { caption: { en: "Tacking the swingarm on the welding table", de: "Heften der Schwinge auf dem Schweißtisch" }, src: "/images/rear-suspension/swingarm-tacking.jpg" },
         { caption: { en: "Printed blocks hold the pivot in place", de: "Gedruckte Blöcke halten den Drehpunkt in Position" }, src: "/images/rear-suspension/swingarm-jig.jpg" },
-        { caption: { en: "Welded swingarm with printed bushings", de: "Geschweißte Schwinge mit gedruckten Lagern" }, src: "/images/rear-suspension/swingarm-welded.jpg" },
         { caption: { en: "Rear axle, hubs and sprocket test-fitted", de: "Hinterachse, Naben und Kettenrad zur Probe montiert" }, src: "/images/rear-suspension/swingarm-axle.jpg" },
         { caption: { en: "Swingarm with shock and chain drive in the kart", de: "Schwinge mit Dämpfer und Kettenantrieb im Kart" }, src: "/images/rear-suspension/swingarm-installed.jpg" },
         { caption: { en: "Finished swingarm with axle, brake disc and sprocket", de: "Fertige Schwinge mit Achse, Bremsscheibe und Kettenrad" }, src: "/images/rear-suspension/swingarm-finished.jpg" },
@@ -674,16 +678,16 @@ export const components: KartComponent[] = [
   {
     slug: "drivetrain",
     plain: { en: "96-volt battery, motor controller and electric motor.", de: "96-Volt-Akku, Motorcontroller und Elektromotor." },
-    tilePhoto: "/images/drivetrain/motor-tile.jpg",
+    tilePhoto: "/images/drivetrain/motor-tile-v2.jpg",
     pos: 7,
     name: { en: "Drivetrain electronics", de: "Antriebselektronik" },
     summary: {
-      en: "Battery, VESC motor controller and motor: 96 volts from a custom battery to an electric motor that drives the rear axle by chain. With the wiring diagram for the high-voltage and 12 V circuits.",
-      de: "Akku, VESC-Motorcontroller und Motor: 96 Volt aus einem maßgefertigten Akku für einen Elektromotor, der die Hinterachse per Kette antreibt. Dazu der Schaltplan für Hochvolt- und 12-V-Kreis.",
+      en: "Battery, VESC motor controller and motor: 96 volts from a custom battery to an electric motor that drives the rear axle by chain.",
+      de: "Akku, VESC-Motorcontroller und Motor: 96 Volt aus einem maßgefertigten Akku für einen Elektromotor, der die Hinterachse per Kette antreibt.",
     },
     keyDetail: {
-      en: "VESC controller, QS165 motor, 8.64 kWh battery, HV and 12 V circuit",
-      de: "VESC-Controller, QS165-Motor, 8,64-kWh-Akku, HV- und 12-V-Kreis",
+      en: "VESC controller, QS165 motor, 8.64 kWh battery",
+      de: "VESC-Controller, QS165-Motor, 8,64-kWh-Akku",
     },
     highlights: [
       { value: same("50 kW"), label: { en: "Peak power (design)", de: "Spitzenleistung (Auslegung)" } },
@@ -727,6 +731,7 @@ export const components: KartComponent[] = [
             en: "Custom pack from AMORGE with EVE 50PL cells: 96 V, 90 Ah, 8.64 kWh, 420 A continuous, 900 A peak. An ANT battery management system watches every cell. At 650 × 375 × 120 mm it lies flat and keeps the centre of gravity low.",
             de: "Maßgefertigter Akku von AMORGE mit EVE-50PL-Zellen: 96 V, 90 Ah, 8,64 kWh, 420 A dauerhaft, 900 A Spitze. Ein ANT-Batteriemanagementsystem überwacht jede Zelle. Mit 650 × 375 × 120 mm liegt er flach und hält den Schwerpunkt tief.",
           },
+          figures: [{ caption: { en: "AMORGE 96 V custom battery", de: "AMORGE 96-V-Akku" }, src: "/images/drivetrain/product-battery.jpg" }],
         },
         {
           title: { en: "A motor with its own gearbox", de: "Ein Motor mit eingebautem Getriebe" },
@@ -734,6 +739,7 @@ export const components: KartComponent[] = [
             en: "The QS165 V3 is an air-cooled permanent-magnet synchronous motor with a 2.37:1 reduction built in. A chain with 14 and 29 teeth drives the rear axle.",
             de: "Der QS165 V3 ist ein luftgekühlter Permanentmagnet-Synchronmotor mit eingebautem Reduktionsgetriebe 2,37:1. Eine Kette mit 14 und 29 Zähnen treibt die Hinterachse an.",
           },
+          figures: [{ caption: { en: "QS165 V3 motor", de: "QS165-V3-Motor" }, src: "/images/drivetrain/product-motor.jpg" }],
         },
         {
           title: { en: "Designed for 50 kW, raised step by step", de: "Ausgelegt auf 50 kW, Schritt für Schritt erhöht" },
@@ -741,6 +747,7 @@ export const components: KartComponent[] = [
             en: "Battery, cables and fuses are sized for 50 kW peak. The maker rates the motor at 20 kW peak at 72 V, so the limits rise in steps, with a temperature check in the logs after each.",
             de: "Akku, Leitungen und Sicherungen sind auf 50 kW Spitze ausgelegt. Der Hersteller gibt den Motor mit 20 kW Spitze bei 72 V an, deshalb steigen die Grenzen in Stufen, jeweils mit Blick auf die Temperaturen im Log.",
           },
+          figures: [{ caption: { en: "Power path from the battery to the rear axle", de: "Kraftfluss vom Akku zur Hinterachse" }, srcByLang: { en: "/images/geometry/power-en.webp", de: "/images/geometry/power-de.webp" }, aspect: "aspect-[31/20]" }],
         },
         {
           title: { en: "First choice of controller", de: "Erste Wahl beim Controller" },
@@ -748,26 +755,45 @@ export const components: KartComponent[] = [
             en: "The concept used a Fardriver ND961800 with field-oriented control, up to 800 A battery current and 1800 A phase current.",
             de: "Im Konzept war ein Fardriver ND961800 mit feldorientierter Regelung vorgesehen, bis 800 A Akkustrom und 1800 A Phasenstrom.",
           },
+          figures: [{ caption: { en: "Fardriver ND961800, the first choice", de: "Fardriver ND961800, die erste Wahl" }, src: "/images/drivetrain/product-fardriver.jpg" }],
         },
-      ],
-      figures: [
-        { caption: { en: "QS165 V3 motor", de: "QS165-V3-Motor" }, src: "/images/drivetrain/motor.png" },
-        { caption: { en: "AMORGE 96 V custom battery", de: "AMORGE 96-V-Akku" }, src: "/images/drivetrain/battery.png" },
         {
-          caption: { en: "VESC Maxim+ 120, the motor controller in the kart", de: "VESC Maxim+ 120, der Motorcontroller im Kart" },
-          src: "/images/drivetrain/vesc-maxim.jpg",
+          title: { en: "The VESC drives the kart", de: "Der VESC treibt das Kart an" },
+          body: {
+            en: "The VESC Maxim+ 120 V talks CAN and runs my own scripts. That makes the control hub and the drive modes possible.",
+            de: "Der VESC Maxim+ 120 V spricht CAN und führt eigene Skripte aus. Erst damit sind Schaltzentrale und Fahrmodi möglich.",
+          },
+          figures: [{ caption: { en: "VESC Maxim+ 120, the motor controller in the kart", de: "VESC Maxim+ 120, der Motorcontroller im Kart" }, src: "/images/drivetrain/product-vesc.jpg" }],
         },
       ],
+      figures: [],
     },
     build: {
       status: "done",
       steps: [
+        {
+          title: { en: "Fit the motor", de: "Motor einpassen" },
+          body: {
+            en: "Test-fitted on the floor rails first, then in the tacked frame, before the frame was fully welded.",
+            de: "Erst auf den Bodenrohren zur Probe montiert, dann im gehefteten Rahmen, bevor der Rahmen fertig verschweißt wurde.",
+          },
+          figure: { caption: { en: "Motor test-fitted on the floor rails", de: "Motor zur Probe auf den Bodenrohren" }, src: "/images/drivetrain/motor-test-fit.jpg" },
+        },
+        {
+          title: { en: "Wire the high voltage", de: "Hochvolt verkabeln" },
+          body: {
+            en: "Work on the battery only with insulating gloves. I hold the high-voltage qualification 3S.",
+            de: "Arbeit am Akku nur mit Isolierhandschuhen. Die Hochvolt-Qualifikation 3S habe ich.",
+          },
+          figure: { caption: { en: "Working on the battery with insulating gloves", de: "Arbeit am Akku mit Isolierhandschuhen" }, src: "/images/drivetrain/battery-work.jpg" },
+        },
         {
           title: { en: "Switch to a VESC controller", de: "Wechsel auf einen VESC-Controller" },
           body: {
             en: "The Fardriver drew overcurrent several times without a clear cause, which damaged the battery management system. I replaced it with a VESC Maxim+ 120 V. It talks CAN and runs scripts, the basis for the safety controller and the drive modes.",
             de: "Der Fardriver zog mehrmals ohne erkennbaren Grund Überstrom, dabei wurde das Batteriemanagement beschädigt. Ersetzt durch einen VESC Maxim+ 120 V: Er spricht CAN und führt Skripte aus, die Basis für Sicherheitssteuerung und Fahrmodi.",
           },
+          figure: { caption: { en: "Motor and controller in the finished frame", de: "Motor und Controller im fertigen Rahmen" }, src: "/images/drivetrain/motor-finished.jpg" },
         },
         {
           title: { en: "Measure the motor", de: "Motor einmessen" },
@@ -776,6 +802,7 @@ export const components: KartComponent[] = [
             en: "Motor parameters measured with the VESC Tool: 1.9 mΩ, 18.4 µH, Hall sensors detected. Throttle calibrated.",
             de: "Motorparameter mit dem VESC Tool gemessen: 1,9 mΩ, 18,4 µH, Hall-Sensoren erkannt. Gas kalibriert.",
           },
+          figure: { caption: { en: "Frame with motor and high-voltage cables", de: "Rahmen mit Motor und Hochvoltkabeln" }, src: "/images/drivetrain/motor-frame-workshop.jpg" },
         },
         {
           title: { en: "Raise the power in steps", de: "Leistung in Stufen erhöhen" },
@@ -784,33 +811,20 @@ export const components: KartComponent[] = [
             en: "Measured on test drives: up to 19.3 kW, 411 A motor current and 52 km/h on GPS, with the controller at 46 °C at most.",
             de: "Gemessen bei Testfahrten: bis 19,3 kW, 411 A Motorstrom und 52 km/h laut GPS, der Controller blieb unter 46 °C.",
           },
+          figure: { caption: { en: "Still from the test-drive video", de: "Standbild aus dem Testfahrt-Video" }, src: "/images/drivetrain/test-drive.jpg" },
         },
       ],
-      figures: [
-        { caption: { en: "Motor test-fitted on the floor rails", de: "Motor zur Probe auf den Bodenrohren" }, src: "/images/drivetrain/motor-test-fit.jpg" },
-        { caption: { en: "Motor in the tacked frame", de: "Motor im gehefteten Rahmen" }, src: "/images/drivetrain/motor-in-frame.jpg" },
-        { caption: { en: "Motor and controller in the finished frame", de: "Motor und Controller im fertigen Rahmen" }, src: "/images/drivetrain/motor-finished.jpg" },
-        { caption: { en: "Frame with motor and high-voltage cables", de: "Rahmen mit Motor und Hochvoltkabeln" }, src: "/images/drivetrain/motor-frame-workshop.jpg" },
-        { caption: { en: "Working on the battery with insulating gloves", de: "Arbeit am Akku mit Isolierhandschuhen" }, src: "/images/drivetrain/battery-work.jpg" },
-      ],
+      figures: [],
     },
     hotspot: [0.15, 0.23, -0.12],
     modelNodes: ["QS165 V3 60H"],
-    circuits: true,
   },
 
   {
     slug: "control-system",
     plain: { en: "My own electronics that switch the battery on safely.", de: "Eigene Elektronik, die den Akku sicher zuschaltet." },
+    hero: "/images/control-system/hero.webp",
     tilePhoto: "/images/control-system/electronics-box.jpg",
-    designImage: {
-      caption: {
-        en: "How it fits together: the safety controller on the 12 V side closes the three contactors through its relays, the emergency stop cuts their power, the current sensor reports back, and the motor controller only accepts throttle while the CAN heartbeat arrives.",
-        de: "So hängt alles zusammen: Die Sicherheitssteuerung auf der 12-V-Seite schließt über ihre Relais die drei Schütze, der Not-Aus nimmt ihnen den Strom, der Stromsensor meldet zurück, und der Motorcontroller nimmt nur Gas an, solange der CAN-Herzschlag ankommt.",
-      },
-      srcByLang: { en: "/images/diagrams/safety-en.png", de: "/images/diagrams/safety-de.png" },
-      wide: true,
-    },
     pos: 8,
     name: { en: "12 V control hub", de: "12-V-Schaltzentrale" },
     summary: {
@@ -918,6 +932,7 @@ export const components: KartComponent[] = [
             en: "Controller board, relays, emergency stop and current sensor on the bench, without high voltage.",
             de: "Steuerplatine, Relais, Not-Aus und Stromsensor auf dem Tisch, noch ohne Hochvolt.",
           },
+          figure: { caption: { en: "Crimping the Superseal connectors", de: "Crimpen der Superseal-Stecker" }, src: "/images/control-system/crimping.jpg" },
         },
         {
           title: { en: "Fix a sensor offset", de: "Sensorversatz beheben" },
@@ -926,6 +941,7 @@ export const components: KartComponent[] = [
             en: "With the relays on, the sensor read −0.9 A at zero current because its 5 V supply sagged. The firmware now measures the supply and corrects the zero point.",
             de: "Mit eingeschalteten Relais zeigte der Sensor −0,9 A ohne Strom, weil seine 5-V-Versorgung einbrach. Die Firmware misst jetzt die Versorgung und korrigiert den Nullpunkt.",
           },
+          figure: { caption: { en: "Current sensor LEM DHAB S/137", de: "Stromsensor LEM DHAB S/137" }, src: "/images/control-system/product-sensor.jpg" },
         },
         {
           title: { en: "Contactors on the bench", de: "Schütze auf dem Tisch" },
@@ -934,6 +950,7 @@ export const components: KartComponent[] = [
             en: "The real contactors switched by the firmware, the full precharge sequence run end to end.",
             de: "Die echten Schütze von der Firmware geschaltet, der komplette Vorladeablauf durchgespielt.",
           },
+          figure: { caption: { en: "The two main contactors, now in the electronics box", de: "Die zwei Hauptschütze, inzwischen in der Elektronikbox" }, src: "/images/control-system/contactors.jpg" },
         },
         {
           title: { en: "Motor controller on a lab supply", de: "Motorcontroller am Labornetzteil" },
@@ -942,6 +959,7 @@ export const components: KartComponent[] = [
             en: "Measured that the controller needs 7.5 s to boot, not 1.5 s as assumed, and adapted the start sequence to it.",
             de: "Gemessen, dass der Controller 7,5 s zum Hochfahren braucht statt der angenommenen 1,5 s, und den Startablauf angepasst.",
           },
+          figure: { caption: { en: "Motor controller VESC Maxim+ 120", de: "Motorcontroller VESC Maxim+ 120" }, src: "/images/drivetrain/product-vesc.jpg" },
         },
         {
           title: { en: "First start on the battery", de: "Erster Start am Akku" },
@@ -950,6 +968,7 @@ export const components: KartComponent[] = [
             en: "Precharge in 7.8 s, then the main contactor closed with a jump of only 1.6 V.",
             de: "Vorladung in 7,8 s, danach schloss das Hauptschütz mit einem Sprung von nur 1,6 V.",
           },
+          figure: { caption: { en: "Electronics plate and high-voltage wiring in the kart", de: "Elektronikplatte und Hochvolt-Verkabelung im Kart" }, src: "/images/control-system/electronics-plate.jpg" },
         },
         {
           title: { en: "First test drives", de: "Erste Testfahrten" },
@@ -958,12 +977,10 @@ export const components: KartComponent[] = [
             en: "The logs showed short cut-outs from the controller's overcurrent protection. Cause found in the settings, limits retuned. Drive modes and reverse tested on 24 and 27 November.",
             de: "Die Logs zeigten kurze Aussetzer durch den Überstromschutz des Controllers. Ursache in den Einstellungen gefunden, Grenzen angepasst. Fahrmodi und Rückwärtsgang am 24. und 27. November getestet.",
           },
+          figure: { caption: { en: "Still from the test-drive video", de: "Standbild aus dem Testfahrt-Video" }, src: "/images/drivetrain/test-drive.jpg" },
         },
       ],
       figures: [
-        { caption: { en: "Crimping the Superseal connectors", de: "Crimpen der Superseal-Stecker" }, src: "/images/control-system/crimping.jpg" },
-        { caption: { en: "Electronics plate and high-voltage wiring in the kart", de: "Elektronikplatte und Hochvolt-Verkabelung im Kart" }, src: "/images/control-system/electronics-plate.jpg" },
-        { caption: { en: "Final assembly on the workbench", de: "Endmontage auf dem Werktisch" }, src: "/images/control-system/assembly-table.jpg" },
       ],
     },
     hotspot: [-0.46, 0.33, 0.16],

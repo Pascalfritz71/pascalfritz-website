@@ -1,5 +1,5 @@
 // Page body of the 12 V control hub: wiring diagram, precharge step by step, protection.
-import type { Locale } from "@/i18n/config";
+import type { L, Locale } from "@/i18n/config";
 import { hub } from "@/content/controlHub";
 import { ControlSchematic } from "./ControlSchematic";
 
@@ -44,8 +44,8 @@ function PrechargeChart({ locale }: { locale: Locale }) {
       <line x1={x0} y1={y0} x2={x1} y2={y0} stroke="#26272b" strokeWidth={2} />
       <path d={`M${pts(curr)}`} fill="none" stroke="#26272b" strokeWidth={3} />
       <path d={`M${pts(volt)}`} fill="none" stroke={HV} strokeWidth={4} />
-      <text x={X(0.4)} y={Y(0.56)} fontSize={15} fontWeight={700} fill={HV}>{hub.chart.voltage[locale]}</text>
-      <text x={X(0.2)} y={Y(0.62)} fontSize={15} fontWeight={700} fill="#26272b">{hub.chart.current[locale]}</text>
+      <text x={X(0.36)} y={Y(0.66)} fontSize={15} fontWeight={700} fill={HV}>{hub.chart.voltage[locale]}</text>
+      <text x={X(0.36)} y={Y(0.2)} fontSize={15} fontWeight={700} fill="#26272b">{hub.chart.current[locale]}</text>
       <text x={x1} y={y0 + 24} textAnchor="end" fontSize={13} fill="#6b6e75">{hub.chart.time[locale]} →</text>
       <text x={x0} y={y0 + 24} fontSize={13} fill="#6b6e75">{hub.chart.note[locale]}</text>
     </svg>
@@ -68,82 +68,103 @@ function ProtectionIcon({ name }: { name: (typeof hub.protections)[number]["icon
 
 const CONTACTORS = ["HV−", "PRE", "HV+"];
 
-export function ControlHub({ locale }: { locale: Locale }) {
-  const t = (l: { en: string; de: string }) => l[locale];
+const num = "flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-[0.8125rem] font-[800] text-white";
+
+/** The wiring diagram with its numbered parts: the main picture of the page */
+export function HubWiring({ locale }: { locale: Locale }) {
+  const t = (l: L) => l[locale];
   return (
-    <>
-      {/* Wiring diagram */}
-      <section aria-labelledby="schematic">
-        <h2 id="schematic" className="type-h2">{t(hub.schematicTitle)}</h2>
-        <p className="prose-width mt-3 text-fg-soft">{t(hub.schematicIntro)}</p>
-        <div className="mt-8 overflow-x-auto rounded-card">
-          <ControlSchematic locale={locale} />
+    <section aria-labelledby="schematic" className="mb-24">
+      <h2 id="schematic" className="type-h2">{t(hub.schematicTitle)}</h2>
+      <p className="prose-width mt-3 text-fg-soft">{t(hub.schematicIntro)}</p>
+      <div className="mt-8 overflow-x-auto rounded-card">
+        <ControlSchematic locale={locale} />
+      </div>
+      <ol className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+        {hub.parts.map((p) => (
+          <li key={p.n} className="flex gap-3">
+            <span aria-hidden className={num}>{p.n}</span>
+            <span>
+              <span className="block font-[680]">{t(p.name)}</span>
+              <span className="block text-small text-fg-soft">{t(p.role)}</span>
+              <span className="block text-label text-fg-soft">{p.model}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** Design body: precharge, protection and drive modes, each with its text next to the picture */
+export function HubDesign({ locale }: { locale: Locale }) {
+  const t = (l: L) => l[locale];
+  const row = "grid items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10";
+  return (
+    <div className="space-y-14">
+      <section aria-labelledby="precharge" className="border-t border-line-strong pt-5">
+        <div className={row}>
+          <div>
+            <h3 id="precharge" className="type-h3">{t(hub.prechargeTitle)}</h3>
+            <p className="mt-1.5 text-fg-soft">{t(hub.prechargeWhy)}</p>
+          </div>
+          <PrechargeChart locale={locale} />
         </div>
-        <ol className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-          {hub.parts.map((p) => (
-            <li key={p.n} className="grid grid-cols-[1.75rem_1fr] gap-3">
-              <span aria-hidden className="flex size-7 items-center justify-center rounded-full bg-accent text-[0.8125rem] font-[800] text-white">{p.n}</span>
-              <span>
-                <span className="block font-[680]">{t(p.name)}</span>
-                <span className="block text-small text-fg-soft">{t(p.role)}</span>
-                <span className="block text-label text-fg-soft">{p.model}</span>
-              </span>
+        <ol className="mt-6 grid gap-4 sm:grid-cols-2">
+          {hub.steps.map((s, i) => (
+            <li key={s.title.en} className="rounded-card bg-panel p-5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span aria-hidden className={num}>{i + 1}</span>
+                <h4 className="type-h3 mr-auto">{t(s.title)}</h4>
+                <ul className="flex gap-1.5" aria-label={locale === "de" ? "Schütze" : "Contactors"}>
+                  {CONTACTORS.map((k) => {
+                    const on = s.closed.includes(k);
+                    return (
+                      <li key={k} className={`rounded-full border px-2.5 py-0.5 text-label font-[700] ${on ? "border-accent bg-accent text-white" : "border-line-strong text-fg-soft"}`}>
+                        {k}
+                        <span className="sr-only">{on ? (locale === "de" ? " geschlossen" : " closed") : locale === "de" ? " offen" : " open"}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              <p className="mt-3 text-small text-fg-soft">{t(s.body)}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* Precharge */}
-      <section aria-labelledby="precharge" className="mt-24">
-        <h2 id="precharge" className="type-h2">{t(hub.prechargeTitle)}</h2>
-        <p className="prose-width mt-3 text-fg-soft">{t(hub.prechargeWhy)}</p>
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-          <ol className="grid gap-4 sm:grid-cols-2">
-            {hub.steps.map((s, i) => (
-              <li key={s.title.en} className="rounded-card bg-panel p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex items-center gap-2.5">
-                    <span aria-hidden className="flex size-7 items-center justify-center rounded-full bg-accent text-[0.8125rem] font-[800] text-white">{i + 1}</span>
-                    <span className="type-h3">{t(s.title)}</span>
-                  </span>
-                </div>
-                <ul className="mt-3 flex gap-1.5" aria-label="Schütze">
-                  {CONTACTORS.map((k) => {
-                    const on = s.closed.includes(k);
-                    return (
-                      <li key={k} className={`rounded-full px-2.5 py-0.5 text-label font-[700] ${on ? "bg-accent text-white" : "border border-line-strong text-fg-soft"}`}>
-                        {k}
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className="mt-3 text-small text-fg-soft">{t(s.body)}</p>
-              </li>
-            ))}
-          </ol>
-          <div>
-            <PrechargeChart locale={locale} />
-            <p className="mt-3 text-small text-fg-soft">
-              {locale === "de" ? "Orange gefüllt: Schütz geschlossen." : "Filled orange: contactor closed."}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Protection */}
-      <section aria-labelledby="protection" className="mt-24">
-        <h2 id="protection" className="type-h2">{t(hub.protectionTitle)}</h2>
-        <p className="prose-width mt-3 text-fg-soft">{t(hub.protectionIntro)}</p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby="protection" className="border-t border-line-strong pt-5">
+        <h3 id="protection" className="type-h3">{t(hub.protectionTitle)}</h3>
+        <p className="prose-width mt-1.5 text-fg-soft">{t(hub.protectionIntro)}</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {hub.protections.map((p) => (
-            <li key={p.title.en} className="rounded-card bg-panel p-5">
-              <ProtectionIcon name={p.icon} />
-              <h3 className="type-h3 mt-3">{t(p.title)}</h3>
-              <p className="mt-1.5 text-small text-fg-soft">{t(p.body)}</p>
+            <li key={p.title.en} className="flex gap-4 rounded-card bg-panel p-5">
+              <span className="shrink-0"><ProtectionIcon name={p.icon} /></span>
+              <div>
+                <h4 className="type-h3">{t(p.title)}</h4>
+                <p className="mt-1 text-small text-fg-soft">{t(p.body)}</p>
+              </div>
             </li>
           ))}
         </ul>
       </section>
-    </>
+
+      <section aria-labelledby="modes" className={`border-t border-line-strong pt-5 ${row}`}>
+        <div>
+          <h3 id="modes" className="type-h3">{t(hub.modesTitle)}</h3>
+          <p className="mt-1.5 text-fg-soft">{t(hub.modesBody)}</p>
+        </div>
+        <dl className="grid grid-cols-3 gap-4">
+          {hub.modes.map((m) => (
+            <div key={m.name.en} className="rounded-card bg-panel p-4">
+              <dt className="type-label">{t(m.name)}</dt>
+              <dd className="mt-1 text-[1.25rem] leading-tight font-[800] whitespace-nowrap">{m.speed}</dd>
+              <dd className="text-small text-fg-soft">{m.current}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
   );
 }

@@ -59,9 +59,9 @@ export function ControlSchematic({ locale }: { locale: Locale }) {
 
       {/* ---------- wires: 12 V ---------- */}
       <g fill="none" stroke={INK} strokeWidth={3.5} strokeLinejoin="round">
-        <path d="M170 100 H226" />
+        <path d="M170 100 H258" />
         <path d="M280 124 V200" />
-        <path d="M200 392 V470" />
+        <path d="M200 392 V480" />
         {/* coils: HV+ from above, PRE from above with a hop, HV- from below */}
         <path d="M370 222 H432 V62 H750 V117" />
         <path d="M370 262 H456 V82 H690 V126 a14 14 0 0 0 0 28 V228 H700" />
@@ -77,20 +77,20 @@ export function ControlSchematic({ locale }: { locale: Locale }) {
       </g>
       <text x={760} y={700} fontSize={17} fontWeight={650} fill={SOFT}>{t(L.can)}</text>
       <text x={540} y={684} fontSize={17} fontWeight={650} fill={SOFT}>{t(L.current)}</text>
-      <text x={1122} y={300} fontSize={16} fontWeight={650} fill={SOFT}>{t(L.phases)}</text>
+      <text x={1054} y={300} textAnchor="end" fontSize={14} fontWeight={650} fill={SOFT}>{t(L.phases)}</text>
 
       {/* ---------- parts, 12 V side ---------- */}
       {/* 1 LiPo */}
       <rect x={50} y={76} width={120} height={50} rx={8} fill="#3a3d44" stroke={INK} strokeWidth={2.5} />
       <rect x={58} y={84} width={34} height={34} rx={4} fill="#ff5a1f" opacity={0.85} />
       <text x={130} y={108} textAnchor="middle" fontSize={17} fontWeight={800} fill="#fff">12 V</text>
-      <text x={50} y={152} fontSize={18} fontWeight={750} fill={INK}>{name(1)}</text>
+      <text x={50} y={152} fontSize={16} fontWeight={750} fill={INK}>{name(1)}</text>
       <Num x={175} y={70} n={1} />
       {/* 2 main switch */}
       <circle cx={280} cy={100} r={24} fill={PAPER} stroke={INK} strokeWidth={2.5} />
       <path d="M280 100 L300 74" stroke={INK} strokeWidth={6} strokeLinecap="round" />
       <circle cx={280} cy={100} r={6} fill={INK} />
-      <text x={244} y={152} fontSize={18} fontWeight={750} fill={INK}>{name(2)}</text>
+      <text x={274} y={152} textAnchor="end" fontSize={16} fontWeight={750} fill={INK}>{name(2)}</text>
       <Num x={318} y={70} n={2} />
       {/* 3 control hub board */}
       <rect x={50} y={200} width={320} height={192} rx={12} fill="#2f3238" stroke={INK} strokeWidth={2.5} />
@@ -165,7 +165,7 @@ export function ControlSchematic({ locale }: { locale: Locale }) {
       {/* 12 current sensor: ring around the cable */}
       <circle cx={690} cy={590} r={26} fill="none" stroke="#2b2d33" strokeWidth={13} />
       <rect x={682} y={612} width={16} height={12} rx={2} fill="#2b2d33" />
-      <text x={586} y={538} fontSize={17} fontWeight={750} fill={INK}>{name(12)}</text>
+      <text x={602} y={545} fontSize={17} fontWeight={750} fill={INK}>{name(12)}</text>
       <Num x={724} y={560} n={12} />
     </svg>
   );

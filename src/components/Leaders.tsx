@@ -24,7 +24,7 @@ export function Leaders({ items }: { items: { value: string; label: string; x: n
             className={`absolute -translate-y-1/2 ${right ? "text-left" : "-translate-x-full text-right"}`}
             style={{ left: `${l.x}%`, top: `${l.y}%` }}
           >
-            <div className="text-[1.625rem] leading-tight font-[800] whitespace-nowrap uppercase [font-stretch:110%]">{l.value}</div>
+            <div className="text-[1.625rem] leading-tight font-[800] whitespace-nowrap [font-stretch:110%]">{l.value}</div>
             <div className="text-small whitespace-nowrap text-fg-soft">{l.label}</div>
           </div>
         );

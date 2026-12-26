@@ -4,6 +4,17 @@ import type { L } from "@/i18n/config";
 export type HubPart = { n: number; name: L; role: L; model: string };
 
 export const hub = {
+  modesTitle: { en: "Three drive modes, one for kids", de: "Drei Fahrmodi, einer für Kinder" } as L,
+  modesBody: {
+    en: "A switch on the electronics box selects Kids, Normal or Sport. A broken wire falls back to Kids.",
+    de: "Ein Schalter an der Elektronikbox wählt Kinder, Normal oder Sport. Ein Kabelbruch schaltet auf Kinder.",
+  } as L,
+  modes: [
+    { name: { en: "Kids", de: "Kinder" }, speed: "25 km/h", current: "125 A" },
+    { name: { en: "Normal", de: "Normal" }, speed: "45 km/h", current: "200 A" },
+    { name: { en: "Reverse", de: "Rückwärts" }, speed: "6 km/h", current: "100 A" },
+  ] as { name: L; speed: string; current: string }[],
+
   schematicTitle: { en: "How it is wired", de: "So ist sie verschaltet" } as L,
   schematicIntro: {
     en: "Two circuits that only meet at insulated points. On the left the 12 V side with the control hub, on the right the 96 V side that drives the kart. The control hub never touches high voltage itself: it only switches the coils of the contactors.",
@@ -22,13 +33,13 @@ export const hub = {
     legendSig: { en: "Signal", de: "Signal" } as L,
   },
   parts: [
-    { n: 1, name: { en: "12 V battery", de: "12-V-Akku" }, role: { en: "Supplies the control electronics", de: "Versorgt die Steuerung" }, model: "LiPo" },
+    { n: 1, name: { en: "12 V battery", de: "12-V-Akku" }, role: { en: "Supplies the control electronics", de: "Versorgt die Steuerung" }, model: "LiPo 3S, F11 20 A" },
     { n: 2, name: { en: "Main switch", de: "Hauptschalter" }, role: { en: "Turns the kart on", de: "Schaltet das Kart ein" }, model: "S1" },
     { n: 3, name: { en: "Control hub", de: "Schaltzentrale" }, role: { en: "ESP32 with relays, runs the start sequence and watches for faults", de: "ESP32 mit Relais, steuert den Start und überwacht" }, model: "Waveshare ESP32-S3" },
     { n: 4, name: { en: "Emergency stop", de: "Not-Aus" }, role: { en: "Cuts the power to all contactor coils", de: "Trennt den Strom aller Schützspulen" }, model: "S2" },
     { n: 5, name: { en: "Battery", de: "Fahrakku" }, role: { en: "96 V, 90 Ah, with its own BMS", de: "96 V, 90 Ah, mit eigenem BMS" }, model: "AMORGE, EVE 50PL" },
     { n: 6, name: { en: "Main contactor HV+", de: "Hauptschütz HV+" }, role: { en: "Connects the positive side", de: "Schaltet die Plus-Seite" }, model: "TE EV200" },
-    { n: 7, name: { en: "Precharge", de: "Vorladung" }, role: { en: "Small relay and resistor, bypass around HV+", de: "Kleines Relais mit Widerstand, Umweg um HV+" }, model: "PRE, R1" },
+    { n: 7, name: { en: "Precharge", de: "Vorladung" }, role: { en: "Small relay and resistor, bypass around HV+", de: "Kleines Relais mit Widerstand, Umweg um HV+" }, model: "PRE, R1 47 Ω, F2 5 A" },
     { n: 8, name: { en: "Main fuse", de: "Hauptsicherung" }, role: { en: "Last line of defence against a short circuit", de: "Letzte Absicherung bei Kurzschluss" }, model: "Eaton AMH 500 A" },
     { n: 9, name: { en: "Motor controller", de: "Motorcontroller" }, role: { en: "Turns battery power into motor current", de: "Macht aus Akkustrom Motorstrom" }, model: "VESC Maxim+ 120" },
     { n: 10, name: { en: "Motor", de: "Motor" }, role: { en: "Up to 50 kW", de: "Bis 50 kW" }, model: "QS165 V3" },

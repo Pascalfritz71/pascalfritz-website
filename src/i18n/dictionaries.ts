@@ -53,7 +53,7 @@ const en = {
     leaders: [
       { value: "80 km/h", label: "Top speed" },
       { value: "50 kW", label: "Peak power, high voltage" },
-      { value: "≈ 120 kg", label: "Steel space frame" },
+      { value: "≈ 120 kg", label: "Total weight" },
       { value: "Suspended", label: "Double wishbones front" },
     ],
     techButton: "View the tech",
@@ -206,7 +206,7 @@ const de: Dictionary = {
     leaders: [
       { value: "80 km/h", label: "Höchstgeschwindigkeit" },
       { value: "50 kW", label: "Spitzenleistung, Hochvolt" },
-      { value: "≈ 120 kg", label: "Gitterrohrrahmen, Stahl" },
+      { value: "≈ 120 kg", label: "Gesamtgewicht" },
       { value: "Vollgefedert", label: "Doppelquerlenker vorn" },
     ],
     techButton: "Technik ansehen",

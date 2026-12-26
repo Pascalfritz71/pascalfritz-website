@@ -1,9 +1,9 @@
 // The two halves of a component page: how it was designed and how it was built.
+import type React from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { KartComponent } from "@/content/components";
 import { Figure } from "./Figure";
-import { Circuits } from "./Schematic";
 import { GlossaryText } from "./GlossaryText";
 
 const formatDate = (iso: string, locale: Locale) =>
@@ -14,12 +14,11 @@ const formatDate = (iso: string, locale: Locale) =>
     timeZone: "UTC",
   }).format(new Date(`${iso}T00:00:00Z`));
 
-function SectionHeading({ title, intro, tone, plain = false }: { title: string; intro?: string; tone: "cad" | "build"; plain?: boolean }) {
+function SectionHeading({ title, tone }: { title: string; tone: "cad" | "build" }) {
   return (
     <div>
-      {!plain && <p className="type-label mb-3 !text-cad">{tone === "cad" ? "02" : "01"}</p>}
+      <p className="type-label mb-3 !text-cad">{tone === "cad" ? "02" : "01"}</p>
       <h2 className="type-h2">{title}</h2>
-      {intro && <p className="prose-width mt-2 text-fg-soft">{intro}</p>}
     </div>
   );
 }
@@ -74,7 +73,7 @@ function PartAside({ c, locale, dict }: { c: KartComponent; locale: Locale; dict
 }
 
 /** Design: where the part sits, the decisions behind it, drawings, specs */
-export function DesignSection({ c, locale, dict }: { c: KartComponent; locale: Locale; dict: Dictionary }) {
+export function DesignSection({ c, locale, dict, children }: { c: KartComponent; locale: Locale; dict: Dictionary; children?: React.ReactNode }) {
   const main = c.designImage;
   return (
     <section aria-labelledby="design">
@@ -83,13 +82,14 @@ export function DesignSection({ c, locale, dict }: { c: KartComponent; locale: L
       </div>
       <div className="mt-8 grid gap-10 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12">
         <div>
+          {children}
           {main && (
             <div className="mb-8 max-w-3xl">
               <Figure src={main.srcByLang?.[locale] ?? main.src} caption={main.caption[locale]} pendingLabel={dict.component.photoPending} aspect="aspect-[16/9]" sizes="(min-width: 1024px) 768px, 100vw" />
             </div>
           )}
           <div className="space-y-10">
-            {c.concept.decisions.map((d) => (
+            {!children && c.concept.decisions.map((d) => (
               <section
                 key={d.title.en}
                 className={`border-t border-line-strong pt-5 ${
@@ -121,22 +121,21 @@ export function DesignSection({ c, locale, dict }: { c: KartComponent; locale: L
         </div>
         <PartAside c={c} locale={locale} dict={dict} />
       </div>
-      <Figures figures={c.concept.figures} locale={locale} dict={dict} />
-      {c.circuits && <Circuits locale={locale} />}
+      <Figures figures={children ? [] : c.concept.figures} locale={locale} dict={dict} />
     </section>
   );
 }
 
 /** Build: the fabrication steps in order, with photos */
-export function BuildSection({ c, locale, dict, plain = false }: { c: KartComponent; locale: Locale; dict: Dictionary; plain?: boolean }) {
+export function BuildSection({ c, locale, dict }: { c: KartComponent; locale: Locale; dict: Dictionary }) {
   return (
     <section aria-labelledby="build">
       <div id="build" className="scroll-mt-6">
-        <SectionHeading title={dict.components.build} tone="build" plain={plain} />
+        <SectionHeading title={dict.components.build} tone="build" />
       </div>
-      <ol className="relative mt-8 max-w-3xl">
+      <ol className="relative mt-8">
         {c.build.steps.map((s, i) => (
-          <li key={s.title.en} className="relative grid grid-cols-[2.25rem_1fr] gap-4 pb-7 last:pb-0">
+          <li key={s.title.en} className="relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 gap-y-5 pb-10 last:pb-0 md:grid-cols-[2.25rem_minmax(0,1fr)_minmax(0,24rem)] md:gap-x-8">
             {i < c.build.steps.length - 1 && (
               <span aria-hidden className="absolute top-9 bottom-0 left-[1.0625rem] w-[1.5px] bg-line" />
             )}
@@ -155,6 +154,11 @@ export function BuildSection({ c, locale, dict, plain = false }: { c: KartCompon
               <h3 className="type-h3">{s.title[locale]}</h3>
               <p className="mt-1.5 text-fg-soft"><GlossaryText text={s.body[locale]} locale={locale} /></p>
             </div>
+            {s.figure && (
+              <div className="col-start-2 md:col-start-3">
+                <Figure src={s.figure.src} caption={s.figure.caption[locale]} pendingLabel={dict.component.photoPending} aspect="aspect-[3/2]" sizes="(min-width: 768px) 384px, 90vw" />
+              </div>
+            )}
           </li>
         ))}
       </ol>

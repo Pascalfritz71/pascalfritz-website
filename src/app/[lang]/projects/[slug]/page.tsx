@@ -95,7 +95,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             {p.facts.map((f) => (
               <div key={f.label.en} className="flex flex-col-reverse text-center">
                 <dt className="mt-1 text-small text-fg-soft">{f.label[locale]}</dt>
-                <dd className="text-[1.75rem] leading-tight font-[800] uppercase [font-stretch:110%]">{f.value[locale]}</dd>
+                <dd className="text-[1.75rem] leading-tight font-[800] [font-stretch:110%]">{f.value[locale]}</dd>
               </div>
             ))}
           </dl>
@@ -220,7 +220,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                   {page.stats.items.map((f) => (
                     <div key={f.label.en} className="flex flex-col-reverse justify-end border-t border-line-strong pt-4">
                       <dt className="mt-1 text-small text-fg-soft">{f.label[locale]}</dt>
-                      <dd className="text-[1.75rem] leading-tight font-[800] uppercase [font-stretch:110%]">{f.value[locale]}</dd>
+                      <dd className="text-[1.75rem] leading-tight font-[800] [font-stretch:110%]">{f.value[locale]}</dd>
                     </div>
                   ))}
                 </dl>

@@ -37,7 +37,9 @@ export function Figure({
               ? "object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
               : hideCaption
                 ? "object-contain"
-                : "object-contain p-3"
+                : src.startsWith("/images/diagrams/")
+                  ? "object-contain p-3"
+                  : "object-contain p-3 mix-blend-multiply"
           }
         />
       ) : (
