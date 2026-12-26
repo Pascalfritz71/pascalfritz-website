@@ -37,7 +37,9 @@ export type KartComponent = {
   hero?: string;
   /** Main picture of the design section, instead of the part highlighted in the CAD model */
   designImage?: { caption: L; src?: string; srcByLang?: L; wide?: boolean };
-  /** Two headline figures (technical details) */
+  /** Shown first, large, right after the stage */
+  lead?: Decision;
+  /** Two headline figures (technical details); empty hides the row */
   highlights: { value: L; label: L }[];
   specs: { label: L; value: L }[];
   skills: L[];
@@ -473,6 +475,14 @@ export const components: KartComponent[] = [
     plain: { en: "Throttle and both brakes on the wheel.", de: "Gas und beide Bremsen am Lenkrad." },
     hero: "/images/steering-wheel/hero.webp",
     tilePhoto: "/images/steering-wheel/tile.jpg",
+    lead: {
+      title: { en: "Only two buttons on the wheel", de: "Nur zwei Taster am Lenkrad" },
+      body: {
+        en: "On the wheel: the red emergency stop, which shuts the system off, and the yellow button for reverse, active only while held. Drive mode, light and main switch are on the electronics box at the front and set before driving.",
+        de: "Am Lenkrad: der rote Not-Aus, der das System abschaltet, und der gelbe Taster für den Rückwärtsgang, der nur gedrückt wirkt. Fahrmodus, Licht und Hauptschalter sitzen auf der Elektronikbox vorne und werden vor der Fahrt eingestellt.",
+      },
+      figures: [{ caption: { en: "Steering wheel: brakes, buttons and thumb throttle", de: "Lenkrad: Bremsen, Taster und Daumengas" }, srcByLang: { en: "/images/steering-wheel/schematic-v2-en.webp", de: "/images/steering-wheel/schematic-v2-de.webp" }, aspect: "aspect-[60/41]" }],
+    },
     pos: 5,
     name: { en: "Steering wheel and controls", de: "Lenkrad und Bedienung" },
     summary: {
@@ -483,10 +493,7 @@ export const components: KartComponent[] = [
       en: "No pedals, brake balance set by piston size",
       de: "Keine Pedale, Bremsbalance über Kolbengröße",
     },
-    highlights: [
-      { value: same("0"), label: { en: "Pedals, all on the wheel", de: "Pedale, alles am Lenkrad" } },
-      { value: same("2"), label: { en: "Buttons on the wheel", de: "Taster am Lenkrad" } },
-    ],
+    highlights: [],
     specs: [
       {
         label: { en: "Brakes", de: "Bremsen" },
@@ -511,30 +518,7 @@ export const components: KartComponent[] = [
     ],
     concept: {
       status: "done",
-      decisions: [
-        {
-          title: { en: "No pedals", de: "Keine Pedale" },
-          body: {
-            en: "The footwell is tight, and off-road both hands should stay in control. So throttle and brakes are on the wheel.",
-            de: "Der Fußraum ist eng, und im Gelände sollen beide Hände die Kontrolle behalten. Deshalb sitzen Gas und Bremsen am Lenkrad.",
-          },
-        },
-        {
-          title: { en: "Brake balance without an adjuster", de: "Bremsbalance ohne Verstellung" },
-          body: {
-            en: "Two motorcycle brake levers on the 22 mm tubes: left front, right rear. Different piston sizes in the master cylinders set the brake balance.",
-            de: "Zwei Motorrad-Bremshebel an den 22-mm-Rohren: links vorn, rechts hinten. Unterschiedliche Kolbengrößen der Bremszylinder legen die Bremsbalance fest.",
-          },
-        },
-        {
-          title: { en: "Only two buttons on the wheel", de: "Nur zwei Taster am Lenkrad" },
-          body: {
-            en: "On the wheel: the red emergency stop, which shuts the system off, and the yellow button for reverse, active only while held. Drive mode, light and main switch are on the electronics box at the front and set before driving.",
-            de: "Am Lenkrad: der rote Not-Aus, der das System abschaltet, und der gelbe Taster für den Rückwärtsgang, der nur gedrückt wirkt. Fahrmodus, Licht und Hauptschalter sitzen auf der Elektronikbox vorne und werden vor der Fahrt eingestellt.",
-          },
-          figures: [{ caption: { en: "Steering wheel: brakes, buttons and thumb throttle", de: "Lenkrad: Bremsen, Taster und Daumengas" }, srcByLang: { en: "/images/steering-wheel/schematic-v2-en.webp", de: "/images/steering-wheel/schematic-v2-de.webp" }, aspect: "aspect-[60/41]" }],
-        },
-      ],
+      decisions: [],
       figures: [],
     },
     build: {
@@ -554,21 +538,10 @@ export const components: KartComponent[] = [
             en: "A 3 mm steel base plate (HRS46F40), laser-cut by 247TailorSteel.",
             de: "Eine 3-mm-Basisplatte aus Stahl (HRS46F40), lasergeschnitten von 247TailorSteel.",
           },
-          figure: { caption: { en: "Prototype: laser-cut steel plate, wired on the bench", de: "Prototyp: lasergeschnittene Stahlplatte, auf der Werkbank verdrahtet" }, src: "/images/steering-wheel/metal-plate-wired.jpg" },
-        },
-        {
-          title: { en: "Keep the two electrical sides apart", de: "Die zwei Stromkreise trennen" },
-          body: {
-            en: "The reverse button belongs to the high-voltage side, the emergency stop to the 12 V side. Each gets its own sealed connector so they never meet.",
-            de: "Der Rückwärtstaster gehört zur Hochvolt-Seite, der Not-Aus zur 12-V-Seite. Jeder bekommt einen eigenen dichten Stecker, damit sie sich nie berühren.",
-          },
           figure: { caption: { en: "Prototype with its harness", de: "Prototyp mit Kabelbaum" }, src: "/images/steering-wheel/finished-wheel.jpg" },
         },
       ],
-      figures: [
-        { caption: { en: "Prototype: printed steering wheel, fully assembled", de: "Prototyp: gedrucktes Lenkrad, komplett montiert" }, src: "/images/steering-wheel/printed-wheel.jpg" },
-        { caption: { en: "The final steering wheel with buttons and thumb throttle", de: "Das finale Lenkrad mit Tastern und Daumengas" }, src: "/images/steering-wheel/final-wheel.jpg" },
-      ],
+      figures: [],
     },
     hotspot: [0.22, 0.6, 0],
     modelNodes: ["Steering Column V4 Mounts"],
@@ -747,7 +720,7 @@ export const components: KartComponent[] = [
             en: "Battery, cables and fuses are sized for 50 kW peak. The maker rates the motor at 20 kW peak at 72 V, so the limits rise in steps, with a temperature check in the logs after each.",
             de: "Akku, Leitungen und Sicherungen sind auf 50 kW Spitze ausgelegt. Der Hersteller gibt den Motor mit 20 kW Spitze bei 72 V an, deshalb steigen die Grenzen in Stufen, jeweils mit Blick auf die Temperaturen im Log.",
           },
-          figures: [{ caption: { en: "Power path from the battery to the rear axle", de: "Kraftfluss vom Akku zur Hinterachse" }, srcByLang: { en: "/images/geometry/power-en.webp", de: "/images/geometry/power-de.webp" }, aspect: "aspect-[31/20]" }],
+          figures: [{ caption: { en: "Power: design, motor maker, measured so far", de: "Leistung: Auslegung, Motorhersteller, bisher gemessen" }, srcByLang: { en: "/images/geometry/power-steps-en.webp", de: "/images/geometry/power-steps-de.webp" }, aspect: "aspect-[31/20]" }],
         },
         {
           title: { en: "First choice of controller", de: "Erste Wahl beim Controller" },

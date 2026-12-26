@@ -27,11 +27,8 @@ export async function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const { dict, locale } = await getDictionary();
   return {
-    title: { default: dict.meta.title, template: `%s | ${dict.meta.title}` },
+    title: { default: dict.meta.title, template: `%s | ${owner.name}` },
     description: dict.meta.description,
-    alternates: {
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
-    },
     metadataBase: new URL(site.url),
     openGraph: {
       type: "website",
@@ -40,6 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: dict.meta.title,
       description: dict.meta.description,
     },
+    verification: site.googleVerification ? { google: site.googleVerification } : undefined,
     twitter: { card: "summary_large_image", title: dict.meta.title, description: dict.meta.description },
   };
 }

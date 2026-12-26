@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
+import { alternates } from "@/lib/seo";
+import { site } from "@/content/site";
 import { defence, home, owner } from "@/content/portfolio";
 import { projects, projectHref, type Project } from "@/content/projects";
 import type { Locale } from "@/i18n/config";
@@ -47,6 +50,11 @@ function LockIcon() {
   );
 }
 
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await getDictionary();
+  return { alternates: alternates(locale, "") };
+}
+
 export default async function Home() {
   const { locale, dict } = await getDictionary();
   const featured = projects.find((p) => p.banner) ?? projects[0];
@@ -66,8 +74,24 @@ export default async function Home() {
     ty: l.ty,
   }));
 
+  // Tells search engines who the page is about
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: owner.name,
+      jobTitle: "Industrial Engineer",
+      description: dict.meta.description,
+      url: `${site.url}/${locale}`,
+      image: `${site.url}${owner.portrait}`,
+      ...(owner.linkedin && { sameAs: [owner.linkedin] }),
+    },
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       {/* About me, kept short: who, what, portrait */}
       <section className="stage -mt-16 overflow-hidden pt-16">
         <Container className="flex flex-wrap items-center gap-x-14 gap-y-8 pt-8 pb-12 sm:pt-10 sm:pb-14">

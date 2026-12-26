@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,7 +18,7 @@ import { Chevron, Container, Eyebrow, Stripes } from "@/components/ui";
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getDictionary();
   const p = getProject("ekart")!;
-  return { title: p.name[locale], description: dict.kart.subtitle };
+  return { title: p.name[locale], description: dict.kart.subtitle, alternates: alternates(locale, "/projects/ekart") };
 }
 
 /** One photo per solved problem, in the order of `problems` */

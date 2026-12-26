@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { components, type KartComponent } from "@/content/components";
-import { DesignSection, BuildSection } from "./ComponentPanels";
+import { BuildSection, DesignSection, LeadSection } from "./ComponentPanels";
+import { DriveSchematic } from "./DriveSchematic";
 import { HubWiring, HubDesign } from "./ControlHub";
 import { TabStrip } from "./TabStrip";
 import { Chevron, Container } from "./ui";
@@ -26,6 +27,13 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
   const kart = `/${locale}/projects/ekart`;
   // The control hub has the wiring diagram first and its own design body: precharge, protection, drive modes
   const hub = c.slug === "control-system";
+  // The drivetrain is drawn instead of rendered
+  const drawn = c.slug === "drivetrain";
+  // With a lead picture and no design decisions the page is: lead, then build on dark
+  const leadOnly = !!c.lead && c.concept.decisions.length === 0;
+  const stage = "absolute inset-x-0 top-[4%] mx-auto";
+  // On phones the drawing uses the full width, so the arrows move below it
+  const arrowPos = drawn ? "max-sm:bottom-3 sm:top-[36%] sm:-translate-y-1/2" : "top-1/2 -translate-y-1/2";
 
   if (inModal) {
     // Compact version inside the popup: previous/next swap the assembly without leaving the popup
@@ -33,16 +41,17 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
       <>
         <section className="stage rounded-t-stage px-5 pt-14 pb-8 sm:px-10">
           <h2 id={`title-${c.slug}`} className="type-display text-center" style={titleSize(c.name[locale], "clamp(2.25rem, 5vw, 4rem)", 84)}>{c.name[locale]}</h2>
-          <div className="relative mx-auto mt-2 aspect-[1100/480] w-full">
-            <Link href={`${kart}/${previous.slug}`} replace scroll={false} aria-label={`${dict.components.previous}: ${previous.name[locale]}`} className="arrow absolute top-1/2 left-0 z-10 -translate-y-1/2">
+          <div className={`relative mx-auto mt-2 aspect-[1100/480] w-full ${drawn ? "max-sm:aspect-[1100/720]" : ""}`}>
+            <Link href={`${kart}/${previous.slug}`} replace scroll={false} aria-label={`${dict.components.previous}: ${previous.name[locale]}`} className={`arrow absolute left-0 z-10 ${arrowPos}`}>
               <Chevron dir="left" />
             </Link>
-            <Link href={`${kart}/${next.slug}`} replace scroll={false} aria-label={`${dict.components.next}: ${next.name[locale]}`} className="arrow absolute top-1/2 right-0 z-10 -translate-y-1/2">
+            <Link href={`${kart}/${next.slug}`} replace scroll={false} aria-label={`${dict.components.next}: ${next.name[locale]}`} className={`arrow absolute right-0 z-10 ${arrowPos}`}>
               <Chevron dir="right" />
             </Link>
-            <span aria-hidden className="floor-shadow absolute inset-x-[24%] bottom-[5%] h-[9%]" />
-            <Image src={stageImage(c)} alt={c.name[locale]} fill sizes="(min-width: 1024px) 600px, 80vw" className="cutout object-contain px-[18%] py-[3%]" />
+            {!drawn && <span aria-hidden className="floor-shadow absolute inset-x-[24%] bottom-[5%] h-[9%]" />}
+            {drawn ? <DriveSchematic locale={locale} className={`${stage} w-full sm:w-[78%]`} /> : <Image src={stageImage(c)} alt={c.name[locale]} fill sizes="(min-width: 1024px) 600px, 80vw" className="cutout object-contain px-[18%] py-[3%]" />}
           </div>
+          {c.highlights.length > 0 && (
           <dl className="mx-auto grid max-w-[40rem] grid-cols-2 gap-6 border-t border-line-strong pt-5">
             {c.highlights.map((h) => (
               <div key={h.label.en} className="flex flex-col-reverse justify-end">
@@ -51,13 +60,19 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
               </div>
             ))}
           </dl>
+          )}
         </section>
         <div className="px-5 py-14 sm:px-10">
           {hub && <HubWiring locale={locale} />}
-          <BuildSection c={c} locale={locale} dict={dict} />
+          <LeadSection c={c} locale={locale} dict={dict} />
+          {!leadOnly && <BuildSection c={c} locale={locale} dict={dict} />}
         </div>
         <div className="theme-dark rounded-b-stage px-5 py-14 sm:px-10">
-          <DesignSection c={c} locale={locale} dict={dict}>{hub && <HubDesign locale={locale} />}</DesignSection>
+          {leadOnly ? (
+            <BuildSection c={c} locale={locale} dict={dict} numbered={false} />
+          ) : (
+            <DesignSection c={c} locale={locale} dict={dict}>{hub && <HubDesign locale={locale} />}</DesignSection>
+          )}
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
             <Link href={`${kart}/${next.slug}`} replace scroll={false} className="flex items-center gap-3 font-[620]">
               <span className="arrow"><Chevron dir="right" /></span>
@@ -93,14 +108,15 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
           <h1 className="type-display mx-auto max-w-page" style={titleSize(c.name[locale], "var(--text-display)", 90)}>{c.name[locale]}</h1>
         </div>
 
-        <div className="relative mx-auto aspect-[1100/520] w-[min(1100px,94%)]">
-          <Link href={`${kart}/${previous.slug}`} aria-label={`${dict.components.previous}: ${previous.name[locale]}`} className="arrow absolute top-1/2 left-0 z-10 -translate-y-1/2">
+        <div className={`relative mx-auto aspect-[1100/520] w-[min(1100px,94%)] ${drawn ? "mt-8 max-sm:aspect-[1100/720]" : ""}`}>
+          <Link href={`${kart}/${previous.slug}`} aria-label={`${dict.components.previous}: ${previous.name[locale]}`} className={`arrow absolute left-0 z-10 ${arrowPos}`}>
             <Chevron dir="left" />
           </Link>
-          <Link href={`${kart}/${next.slug}`} aria-label={`${dict.components.next}: ${next.name[locale]}`} className="arrow absolute top-1/2 right-0 z-10 -translate-y-1/2">
+          <Link href={`${kart}/${next.slug}`} aria-label={`${dict.components.next}: ${next.name[locale]}`} className={`arrow absolute right-0 z-10 ${arrowPos}`}>
             <Chevron dir="right" />
           </Link>
-          <span aria-hidden className="floor-shadow absolute inset-x-[24%] bottom-[7%] h-[9%]" />
+          {!drawn && <span aria-hidden className="floor-shadow absolute inset-x-[24%] bottom-[7%] h-[9%]" />}
+          {drawn ? <DriveSchematic locale={locale} className={`${stage} w-full sm:w-[80%]`} /> : (
           <Image
             src={stageImage(c)}
             alt={c.name[locale]}
@@ -109,9 +125,11 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
             sizes="(min-width: 1024px) 620px, 70vw"
             className="cutout object-contain px-[22%] py-[4%]"
           />
+          )}
         </div>
 
         <Container className="pb-14">
+          {c.highlights.length > 0 && (
           <dl className="mx-auto grid max-w-[44rem] grid-cols-2 gap-6 border-t border-line-strong pt-5">
             {c.highlights.map((h) => (
               <div key={h.label.en} className="flex flex-col-reverse justify-end">
@@ -120,19 +138,25 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
               </div>
             ))}
           </dl>
+          )}
         </Container>
       </section>
 
       <div className="py-24">
         <Container>
           {hub && <HubWiring locale={locale} />}
-          <BuildSection c={c} locale={locale} dict={dict} />
+          <LeadSection c={c} locale={locale} dict={dict} />
+          {!leadOnly && <BuildSection c={c} locale={locale} dict={dict} />}
         </Container>
       </div>
 
       <div className="theme-dark py-24">
         <Container>
-          <DesignSection c={c} locale={locale} dict={dict}>{hub && <HubDesign locale={locale} />}</DesignSection>
+          {leadOnly ? (
+            <BuildSection c={c} locale={locale} dict={dict} numbered={false} />
+          ) : (
+            <DesignSection c={c} locale={locale} dict={dict}>{hub && <HubDesign locale={locale} />}</DesignSection>
+          )}
         </Container>
       </div>
 
@@ -151,7 +175,7 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
                 {dict.components.continue}
               </span>
             </div>
-            <Image src={stageImage(next)} alt="" width={640} height={640} sizes="340px" className="cutout h-52 w-full max-w-xs object-contain md:h-60 md:w-[21rem] md:max-w-none md:shrink-0" />
+            {next.slug === "drivetrain" ? <DriveSchematic locale={locale} labels={false} className="w-full max-w-xs md:w-[21rem] md:max-w-none md:shrink-0" /> : <Image src={stageImage(next)} alt="" width={640} height={640} sizes="340px" className="cutout h-52 w-full max-w-xs object-contain md:h-60 md:w-[21rem] md:max-w-none md:shrink-0" />}
           </Link>
           <p className="mt-8">
             <Link href={`${kart}#baugruppen`} className="link text-fg-soft">{dict.components.backToKart}</Link>

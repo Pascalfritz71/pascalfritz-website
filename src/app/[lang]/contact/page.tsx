@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
 import { ContactForm } from "@/components/ContactForm";
@@ -5,8 +6,8 @@ import { owner } from "@/content/portfolio";
 import { Stripes } from "@/components/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { dict } = await getDictionary();
-  return { title: dict.contact.title, description: dict.contact.intro };
+  const { locale, dict } = await getDictionary();
+  return { title: dict.contact.title, description: dict.contact.intro, alternates: alternates(locale, "/contact") };
 }
 
 export default async function ContactPage() {

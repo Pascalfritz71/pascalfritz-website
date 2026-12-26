@@ -14,10 +14,10 @@ const formatDate = (iso: string, locale: Locale) =>
     timeZone: "UTC",
   }).format(new Date(`${iso}T00:00:00Z`));
 
-function SectionHeading({ title, tone }: { title: string; tone: "cad" | "build" }) {
+function SectionHeading({ title, tone, numbered = true }: { title: string; tone: "cad" | "build"; numbered?: boolean }) {
   return (
     <div>
-      <p className="type-label mb-3 !text-cad">{tone === "cad" ? "02" : "01"}</p>
+      {numbered && <p className="type-label mb-3 !text-cad">{tone === "cad" ? "02" : "01"}</p>}
       <h2 className="type-h2">{title}</h2>
     </div>
   );
@@ -69,6 +69,25 @@ function PartAside({ c, locale, dict }: { c: KartComponent; locale: Locale; dict
         </ul>
       </div>
     </aside>
+  );
+}
+
+/** The one picture that explains the part, large, with the specs beside it */
+export function LeadSection({ c, locale, dict }: { c: KartComponent; locale: Locale; dict: Dictionary }) {
+  if (!c.lead) return null;
+  return (
+    <section aria-labelledby="lead">
+      <h2 id="lead" className="type-h2">{c.lead.title[locale]}</h2>
+      <p className="prose-width mt-3 text-fg-soft"><GlossaryText text={c.lead.body[locale]} locale={locale} /></p>
+      <div className="mt-8 grid gap-10 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12">
+        <div>
+          {c.lead.figures?.map((f) => (
+            <Figure key={f.caption.en} src={f.srcByLang?.[locale] ?? f.src} caption={f.caption[locale]} pendingLabel={dict.component.photoPending} aspect={f.aspect} hideCaption sizes="(min-width: 1024px) 860px, 100vw" />
+          ))}
+        </div>
+        <PartAside c={c} locale={locale} dict={dict} />
+      </div>
+    </section>
   );
 }
 
@@ -127,11 +146,11 @@ export function DesignSection({ c, locale, dict, children }: { c: KartComponent;
 }
 
 /** Build: the fabrication steps in order, with photos */
-export function BuildSection({ c, locale, dict }: { c: KartComponent; locale: Locale; dict: Dictionary }) {
+export function BuildSection({ c, locale, dict, numbered = true }: { c: KartComponent; locale: Locale; dict: Dictionary; numbered?: boolean }) {
   return (
     <section aria-labelledby="build">
       <div id="build" className="scroll-mt-6">
-        <SectionHeading title={dict.components.build} tone="build" />
+        <SectionHeading title={dict.components.build} tone="build" numbered={numbered} />
       </div>
       <ol className="relative mt-8">
         {c.build.steps.map((s, i) => (

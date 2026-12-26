@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[
   const p = getProject(slug);
   if (!p?.page) return {};
   const { locale } = await getDictionary();
-  return { title: p.name[locale], description: p.summary[locale] };
+  return { title: p.name[locale], description: p.summary[locale], alternates: alternates(locale, `/projects/${slug}`) };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/[lang]/projects/[slug]">) {
