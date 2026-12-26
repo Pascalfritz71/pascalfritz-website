@@ -14,10 +14,10 @@ const formatDate = (iso: string, locale: Locale) =>
     timeZone: "UTC",
   }).format(new Date(`${iso}T00:00:00Z`));
 
-function SectionHeading({ title, intro, tone }: { title: string; intro?: string; tone: "cad" | "build" }) {
+function SectionHeading({ title, intro, tone, plain = false }: { title: string; intro?: string; tone: "cad" | "build"; plain?: boolean }) {
   return (
     <div>
-      <p className="type-label mb-3 !text-cad">{tone === "cad" ? "02" : "01"}</p>
+      {!plain && <p className="type-label mb-3 !text-cad">{tone === "cad" ? "02" : "01"}</p>}
       <h2 className="type-h2">{title}</h2>
       {intro && <p className="prose-width mt-2 text-fg-soft">{intro}</p>}
     </div>
@@ -113,11 +113,11 @@ export function DesignSection({ c, locale, dict }: { c: KartComponent; locale: L
 }
 
 /** Build: the fabrication steps in order, with photos */
-export function BuildSection({ c, locale, dict }: { c: KartComponent; locale: Locale; dict: Dictionary }) {
+export function BuildSection({ c, locale, dict, plain = false }: { c: KartComponent; locale: Locale; dict: Dictionary; plain?: boolean }) {
   return (
     <section aria-labelledby="build">
       <div id="build" className="scroll-mt-6">
-        <SectionHeading title={dict.components.build} tone="build" />
+        <SectionHeading title={dict.components.build} tone="build" plain={plain} />
       </div>
       <ol className="relative mt-8 max-w-3xl">
         {c.build.steps.map((s, i) => (

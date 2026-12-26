@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { L, Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { site } from "@/content/site";
 import { components } from "@/content/components";
@@ -20,12 +21,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** One photo per solved problem, in the order of `problems` */
-const problemImages = [
+const problemImages: (string | L)[] = [
   "/images/drivetrain/fardriver.jpg",
-  "/images/steering/column-and-tie-rods.jpg",
-  "/images/control-system/crimping.jpg",
-  "/images/drivetrain/motor-in-frame.jpg",
+  "/images/steering/column-mounts-cad.jpg",
+  "/images/control-system/current-sensor.jpg",
+  { en: "/images/drivetrain/datalog-en.jpg", de: "/images/drivetrain/datalog-de.jpg" },
 ];
+const problemImage = (i: number, locale: Locale) => {
+  const img = problemImages[i];
+  return typeof img === "string" ? img : img[locale];
+};
 
 export default async function KartPage() {
   const { locale, dict } = await getDictionary();
@@ -182,7 +187,7 @@ export default async function KartPage() {
             {problems.map((p, i) => (
               <li key={p.title.en} className="flex flex-col overflow-hidden rounded-card bg-panel sm:flex-row">
                 <div className="relative aspect-[16/10] shrink-0 sm:aspect-auto sm:w-[38%]">
-                  <Image src={problemImages[i]} alt="" fill sizes="(min-width: 768px) 240px, 100vw" className="object-cover" />
+                  <Image src={problemImage(i, locale)} alt="" fill sizes="(min-width: 768px) 240px, 100vw" className="object-cover" />
                 </div>
                 <div className="p-5 sm:p-6">
                   <p className="type-label !text-cad">{k.problem} {i + 1}</p>

@@ -40,6 +40,8 @@ export type ProjectPage = {
   viewer?: { title: L; text: L; steer: L; susp: L; steerNote: L; suspNote: L; hint: L };
   gallery?: { src: string; caption: L }[];
   video?: { id: string; title: string; channel: string; date: L; length: string; poster: string };
+  /** Own short clip next to the intro, muted and looping */
+  clip?: { src: string; poster: string; caption: L };
   stats?: { asOf: L; items: Fact[] };
   links?: { label: L; url: string }[];
 };
@@ -289,8 +291,8 @@ export const projects: Project[] = [
       en: "RC car with a fan that sucks the air from under the floor and presses the car onto the road.",
       de: "RC-Auto, bei dem ein Lüfter die Luft unter dem Boden absaugt und das Auto auf die Fahrbahn drückt.",
     },
-    cutout: "/images/projects/fan-car.webp",
-    cutoutAlt: { en: "The fan car from the side", de: "Das Fan-Car von der Seite" },
+    cutout: "/images/projects/fan-car-v2.webp",
+    cutoutAlt: { en: "The current fan car chassis from above", de: "Das aktuelle Fan-Car-Chassis von oben" },
     facts: [
       { value: { en: "2.4 kg", de: "2,4 kg" }, label: { en: "downforce", de: "Anpressdruck" } },
       { value: same("56 mm"), label: { en: "EDF fan", de: "EDF-Lüfter" } },
@@ -298,8 +300,8 @@ export const projects: Project[] = [
     page: {
       intro: [
         {
-          en: "Inspired by the fan cars of motor racing: a fan at the rear sucks the air out from under the floor. The low pressure underneath presses the car onto the road and gives grip without speed.",
-          de: "Inspiriert von den Fan-Cars im Motorsport: Ein Lüfter am Heck saugt die Luft unter dem Boden ab. Der Unterdruck darunter drückt das Auto auf die Fahrbahn und gibt Grip, auch ohne Tempo.",
+          en: "Inspired by the fan cars of motor racing: a fan sucks the air out from under the floor. The low pressure underneath presses the car onto the road and gives grip without speed.",
+          de: "Inspiriert von den Fan-Cars im Motorsport: Ein Lüfter saugt die Luft unter dem Boden ab. Der Unterdruck darunter drückt das Auto auf die Fahrbahn und gibt Grip, auch ohne Tempo.",
         },
         {
           en: "Floor and air duct are my own design in Fusion 360 and 3D-printed.",
@@ -324,7 +326,14 @@ export const projects: Project[] = [
           image: "/images/fan-car/cad.jpg",
         },
       ],
+      clip: {
+        src: "/video/fan-car.mp4",
+        poster: "/video/fan-car-poster.jpg",
+        caption: { en: "Test of the first version on the desk", de: "Test der ersten Version am Schreibtisch" },
+      },
       gallery: [
+        { src: "/images/fan-car/purple-top.jpg", caption: { en: "Current version: EDF fan in the middle of the chassis", de: "Aktuelle Version: EDF-Lüfter in der Mitte des Chassis" } },
+        { src: "/images/fan-car/purple-desk.jpg", caption: { en: "Current version with the body shell", de: "Aktuelle Version mit Karosserie" } },
         { src: "/images/fan-car/cad-top.jpg", caption: { en: "Duct in CAD", de: "Kanal im CAD" } },
         { src: "/images/fan-car/cad-duct.jpg", caption: { en: "Floor and duct", de: "Boden und Kanal" } },
       ],

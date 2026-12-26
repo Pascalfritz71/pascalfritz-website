@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getProject, projectHref, projects } from "@/content/projects";
+import { VideoClip } from "@/components/VideoClip";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { Chevron, Container, Eyebrow, Stripes } from "@/components/ui";
 import { imageSize } from "@/lib/imageSize";
@@ -38,6 +39,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
   // with a 3D model the video sits next to the intro, so the model follows right after
   const introVideo = !!(page.viewer && page.video);
+  const sideMedia = introVideo || !!page.clip;
   const galleryBlock = page.gallery && page.gallery.length > 0 && (
         <section className="py-24">
           <Container>
@@ -102,8 +104,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
       {/* Intro and what makes it special, each next to a photo */}
       <section className="py-24">
-        <Container className={introVideo ? "grid items-start gap-10 lg:grid-cols-12 lg:gap-12" : ""}>
-          <div className={introVideo ? "lg:col-span-6" : ""}>
+        <Container className={sideMedia ? "grid items-start gap-10 lg:grid-cols-12 lg:gap-12" : ""}>
+          <div className={sideMedia ? "lg:col-span-6" : ""}>
           <div className="max-w-[46rem] space-y-4 text-lead">
             {page.intro.map((line) => (
               <p key={line.en}>{line[locale]}</p>
@@ -135,8 +137,16 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               </figcaption>
             </figure>
           )}
+          {page.clip && (
+            <figure className="lg:col-span-6">
+              <div className="overflow-hidden rounded-card">
+                <VideoClip src={page.clip.src} poster={page.clip.poster} label={page.clip.caption[locale]} />
+              </div>
+              <figcaption className="mt-3 text-small text-fg-soft">{page.clip.caption[locale]}</figcaption>
+            </figure>
+          )}
           {page.highlights?.map((h, n) => (
-            <div key={h.title.en} className={`mt-16 flex flex-wrap items-center gap-x-14 gap-y-7 ${n % 2 ? "flex-row-reverse" : ""}`}>
+            <div key={h.title.en} className={`mt-16 flex flex-wrap items-center gap-x-14 gap-y-7 ${sideMedia ? "lg:col-span-12 lg:mt-6" : ""} ${n % 2 ? "flex-row-reverse" : ""}`}>
               {h.image && <HighlightImage src={h.image} />}
               <div className="flex-[1_1_24rem]">
                 <h2 className="type-h2 text-[clamp(1.5rem,2.4vw,2.125rem)]">{h.title[locale]}</h2>
