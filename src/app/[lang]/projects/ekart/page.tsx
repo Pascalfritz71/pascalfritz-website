@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** One photo per solved problem, in the order of `problems` */
 const problemImages = [
-  "/images/control-system/overview.jpg",
+  "/images/drivetrain/fardriver.jpg",
   "/images/steering/column-and-tie-rods.jpg",
   "/images/control-system/crimping.jpg",
   "/images/drivetrain/motor-in-frame.jpg",

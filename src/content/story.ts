@@ -23,8 +23,8 @@ export const problems: { title: L; problem: L; solution: L; icon: "bolt" | "wren
       de: "Die 3D-gedruckten Lenksäulenaufnahmen mit Sollbruchstelle haben den echten Lenkkräften nicht standgehalten.",
     },
     solution: {
-      en: "Redesigned the mount: rigid and bolted to the frame. Printed parts stay where they work well, like the TPU bushings.",
-      de: "Aufnahme neu konstruiert, jetzt starr mit dem Rahmen verschraubt. Gedruckte Teile bleiben dort, wo sie sich bewähren, etwa als TPU-Lager.",
+      en: "Redesigned the mount: rigid and welded to the frame.",
+      de: "Aufnahme neu konstruiert, jetzt starr mit dem Rahmen verschweißt.",
     },
   },
   {

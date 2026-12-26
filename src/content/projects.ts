@@ -242,19 +242,11 @@ export const projects: Project[] = [
           de: "Zum Driften braucht ein Mazda MX-5 eine Handbremse, die die Hinterräder auf Knopfdruck blockiert. Dafür habe ich an jedem Hinterrad einen zweiten, getrennten Bremssattel vorgesehen.",
         },
         {
-          en: "The bracket that holds the Wilwood caliper on the hub carrier is my own design in Fusion 360, fitted to the existing mounting points.",
-          de: "Den Halter, der den Wilwood-Sattel am Radträger hält, habe ich selbst in Fusion 360 konstruiert, passend zu den vorhandenen Befestigungspunkten.",
+          en: "The bracket that holds the Wilwood caliper on the hub carrier is my own design in Fusion 360, plasma-cut from steel and fitted to the existing mounting points.",
+          de: "Den Halter, der den Wilwood-Sattel am Radträger hält, habe ich selbst in Fusion 360 konstruiert und aus Stahl plasmaschneiden lassen, passend zu den vorhandenen Befestigungspunkten.",
         },
       ],
       highlights: [
-        {
-          title: { en: "Ready to fit", de: "Bereit für den Einbau" },
-          body: {
-            en: "Two Wilwood calipers, my own brackets, bolts and pads, laid out before fitting.",
-            de: "Zwei Wilwood-Sättel, die eigenen Halter, Schrauben und Beläge, vor dem Einbau bereitgelegt.",
-          },
-          image: "/images/mx5-handbrake/parts.jpg",
-        },
         {
           title: { en: "Designed around the existing parts", de: "Um die vorhandenen Teile herum konstruiert" },
           body: {
@@ -271,11 +263,14 @@ export const projects: Project[] = [
           },
           image: "/images/mx5-handbrake/installed.jpg",
         },
-      ],
-      specs: [
-        { label: { en: "Vehicle", de: "Fahrzeug" }, value: same("Mazda MX-5") },
-        { label: { en: "Caliper", de: "Bremssattel" }, value: same("Wilwood") },
-        { label: { en: "Bracket", de: "Halter" }, value: { en: "Own design, plasma-cut steel", de: "Eigene Konstruktion, plasmageschnittener Stahl" } },
+        {
+          title: { en: "Ready to fit", de: "Bereit für den Einbau" },
+          body: {
+            en: "Two Wilwood calipers, my own brackets, bolts and pads, laid out before fitting.",
+            de: "Zwei Wilwood-Sättel, die eigenen Halter, Schrauben und Beläge, vor dem Einbau bereitgelegt.",
+          },
+          image: "/images/mx5-handbrake/parts.jpg",
+        },
       ],
       gallery: [
         { src: "/images/mx5-handbrake/finished.jpg", caption: { en: "Finished: original and handbrake caliper side by side behind the wheel", de: "Fertig: Serien- und Handbremssattel nebeneinander hinter der Felge" } },
@@ -297,8 +292,8 @@ export const projects: Project[] = [
     cutout: "/images/projects/fan-car.webp",
     cutoutAlt: { en: "The fan car from the side", de: "Das Fan-Car von der Seite" },
     facts: [
-      { value: same("Fusion 360"), label: { en: "design", de: "Konstruktion" } },
-      { value: { en: "3D printing", de: "3D-Druck" }, label: { en: "floor, duct", de: "Boden, Kanal" } },
+      { value: { en: "2.4 kg", de: "2,4 kg" }, label: { en: "downforce", de: "Anpressdruck" } },
+      { value: same("56 mm"), label: { en: "EDF fan", de: "EDF-Lüfter" } },
     ],
     page: {
       intro: [

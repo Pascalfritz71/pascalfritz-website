@@ -71,21 +71,21 @@ export default async function Home() {
       {/* About me, kept short: who, what, portrait */}
       <section className="stage -mt-16 overflow-hidden pt-16">
         <Container className="flex flex-wrap items-center gap-x-14 gap-y-8 pt-8 pb-12 sm:pt-10 sm:pb-14">
-          <div className="relative aspect-[4/5] w-36 shrink-0 overflow-hidden rounded-card border-4 border-[#f4f4f5] shadow-[0_18px_40px_rgb(0_0_0/0.2)] sm:w-48">
-            <Image src={owner.portrait} alt={home.portraitAlt[locale]} fill preload sizes="224px" className="object-cover object-top" />
+          <div className="relative aspect-[4/5] w-44 shrink-0 overflow-hidden rounded-card border-4 border-[#f4f4f5] shadow-[0_18px_40px_rgb(0_0_0/0.2)] sm:w-64">
+            <Image src={owner.portrait} alt={home.portraitAlt[locale]} fill preload sizes="(min-width: 640px) 256px, 176px" className="object-cover object-top" />
           </div>
           <div className="min-w-0 flex-[1_1_28rem]">
             <h1 className="type-display text-[clamp(2.25rem,4.4vw,4rem)]">{home.title[locale]}</h1>
             <p className="mt-3 text-lead text-fg-soft">{home.lead[locale]}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href={`/${locale}/contact`} className="btn">{dict.nav.contact}</Link>
-            {owner.cv && (
-              <a href={owner.cv} target="_blank" className="btn-outline">
-                {dict.nav.cv}
-              </a>
-            )}
-            {owner.linkedin && <a href={owner.linkedin} className="btn-outline" rel="me">LinkedIn</a>}
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href={`/${locale}/contact`} className="btn">{dict.nav.contact}</Link>
+              {owner.cv && (
+                <a href={owner.cv} target="_blank" className="btn-outline">
+                  {dict.nav.cv}
+                </a>
+              )}
+              {owner.linkedin && <a href={owner.linkedin} className="btn-outline" rel="me">LinkedIn</a>}
+            </div>
           </div>
         </Container>
       </section>
@@ -147,10 +147,7 @@ export default async function Home() {
       {/* Defence projects: confidential, so only placeholders */}
       <section className="theme-dark py-24">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <h2 className="type-h2">{dict.home.defenceTitle}</h2>
-            <p className="max-w-[44ch] text-fg-soft">{dict.home.defenceIntro}</p>
-          </div>
+          <h2 className="type-h2">{dict.home.defenceTitle}</h2>
           <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {defence.tiles.map((t) => (
               <li key={t.image}>
@@ -180,6 +177,9 @@ export default async function Home() {
                 </Link>
               </li>
             ))}
+            <li className="flex items-center sm:col-span-2 lg:col-span-1 lg:pl-6">
+              <p className="max-w-[34ch] text-lead text-fg-soft">{dict.home.defenceIntro}</p>
+            </li>
           </ul>
         </Container>
       </section>

@@ -14,12 +14,12 @@ const formatDate = (iso: string, locale: Locale) =>
     timeZone: "UTC",
   }).format(new Date(`${iso}T00:00:00Z`));
 
-function SectionHeading({ title, intro, tone }: { title: string; intro: string; tone: "cad" | "build" }) {
+function SectionHeading({ title, intro, tone }: { title: string; intro?: string; tone: "cad" | "build" }) {
   return (
     <div>
       <p className="type-label mb-3 !text-cad">{tone === "cad" ? "02" : "01"}</p>
       <h2 className="type-h2">{title}</h2>
-      <p className="prose-width mt-2 text-fg-soft">{intro}</p>
+      {intro && <p className="prose-width mt-2 text-fg-soft">{intro}</p>}
     </div>
   );
 }
@@ -75,26 +75,27 @@ function PartAside({ c, locale, dict }: { c: KartComponent; locale: Locale; dict
 
 /** Design: where the part sits, the decisions behind it, drawings, specs */
 export function DesignSection({ c, locale, dict }: { c: KartComponent; locale: Locale; dict: Dictionary }) {
+  const main = c.designImage;
+  const mainSrc = main ? (main.srcByLang?.[locale] ?? main.src) : `/images/${c.slug}/overview.jpg`;
+  const mainCaption = main ? main.caption[locale] : dict.component.overviewCaption.replace("{name}", c.name[locale]);
   return (
     <section aria-labelledby="design">
       <div id="design" className="scroll-mt-6">
         <SectionHeading title={dict.components.design} intro={dict.components.designIntro} tone="cad" />
       </div>
+      {main?.wide && (
+        <div className="mt-8">
+          <Figure src={mainSrc} caption={mainCaption} pendingLabel={dict.component.photoPending} aspect="aspect-[45/28]" sizes="(min-width: 1024px) 1200px, 100vw" />
+        </div>
+      )}
       <div className="mt-8 grid gap-10 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-12">
         <div>
-          <div className="max-w-3xl">
-            <Figure
-              src={`/images/${c.slug}/overview.jpg`}
-              caption={dict.component.overviewCaption.replace("{name}", c.name[locale])}
-              pendingLabel={dict.component.photoPending}
-              aspect="aspect-[16/9]"
-              sizes="(min-width: 1024px) 768px, 100vw"
-            />
-          </div>
-          <p className="prose-width mt-8 text-lead text-fg-soft">
-            <GlossaryText text={c.summary[locale]} locale={locale} />
-          </p>
-          <div className="mt-8 space-y-7">
+          {!main?.wide && (
+            <div className="max-w-3xl">
+              <Figure src={mainSrc} caption={mainCaption} pendingLabel={dict.component.photoPending} aspect="aspect-[16/9]" sizes="(min-width: 1024px) 768px, 100vw" />
+            </div>
+          )}
+          <div className={`${main?.wide ? "" : "mt-8 "}space-y-7`}>
             {c.concept.decisions.map((d) => (
               <section key={d.title.en} className="prose-width border-t border-line-strong pt-4">
                 <h3 className="type-h3">{d.title[locale]}</h3>
@@ -116,7 +117,7 @@ export function BuildSection({ c, locale, dict }: { c: KartComponent; locale: Lo
   return (
     <section aria-labelledby="build">
       <div id="build" className="scroll-mt-6">
-        <SectionHeading title={dict.components.build} intro={dict.components.buildIntro} tone="build" />
+        <SectionHeading title={dict.components.build} tone="build" />
       </div>
       <ol className="relative mt-8 max-w-3xl">
         {c.build.steps.map((s, i) => (

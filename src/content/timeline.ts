@@ -20,7 +20,7 @@ export const timeline: Stage[] = [
     tags: [same("Fusion 360"), same("FEM"), { en: "Kinematics", de: "Kinematik" }, { en: "AI-assisted", de: "KI-gestützt" }],
   },
   {
-    when: { en: "Procurement", de: "Beschaffung" },
+    when: same("2025"),
     image: "/images/frame/parts-delivered.jpg",
     title: { en: "Parts sourced", de: "Teile beschafft" },
     body: {
@@ -34,8 +34,8 @@ export const timeline: Stage[] = [
     image: "/images/workshop/pascal-welding.jpg",
     title: { en: "Frame and suspension built", de: "Rahmen und Fahrwerk gebaut" },
     body: {
-      en: "Wishbones notched and welded in 3D-printed fixtures, frame welded, bearings printed in TPU, then coated in zinc-aluminium.",
-      de: "Querlenker in 3D-gedruckten Vorrichtungen bearbeitet und verschweißt, Rahmen geschweißt, Lager aus TPU gedruckt, danach zink-alu-beschichtet.",
+      en: "Wishbones notched and welded in 3D-printed fixtures, frame welded, bushings printed in TPU, then coated in zinc-aluminium.",
+      de: "Querlenker in 3D-gedruckten Vorrichtungen bearbeitet und verschweißt, Rahmen geschweißt, Buchsen aus TPU gedruckt, danach zink-alu-beschichtet.",
     },
     tags: [{ en: "Welding", de: "Schweißen" }, { en: "3D printing", de: "3D-Druck" }, { en: "CNC parts", de: "CNC-Teile" }],
   },

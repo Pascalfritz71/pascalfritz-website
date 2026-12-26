@@ -21,9 +21,7 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
     return (
       <>
         <section className="stage rounded-t-stage px-5 pt-14 pb-8 sm:px-10">
-          <p className="type-label text-center">{dict.components.ofEight.replace("{n}", String(c.pos))}</p>
-          <h2 id={`title-${c.slug}`} className="type-display mt-2 text-center text-[clamp(2.25rem,5vw,4rem)]">{c.name[locale]}</h2>
-          <p className="mx-auto mt-3 max-w-[46ch] text-center text-fg-soft">{c.summary[locale]}</p>
+          <h2 id={`title-${c.slug}`} className="type-display text-center text-[clamp(2.25rem,5vw,4rem)]">{c.name[locale]}</h2>
           <div className="relative mx-auto mt-2 aspect-[1100/480] w-full">
             <Link href={`${kart}/${previous.slug}`} replace scroll={false} aria-label={`${dict.components.previous}: ${previous.name[locale]}`} className="arrow absolute top-1/2 left-0 z-10 -translate-y-1/2">
               <Chevron dir="left" />
@@ -80,9 +78,7 @@ export function ComponentDetail({ c, locale, dict, inModal = false }: { c: KartC
         </nav>
 
         <div className="px-5 pt-10 text-center">
-          <p className="type-label">{dict.components.ofEight.replace("{n}", String(c.pos))}</p>
-          <h1 className="type-display mt-2">{c.name[locale]}</h1>
-          <p className="mx-auto mt-4 max-w-[46ch] text-lead text-fg-soft">{c.summary[locale]}</p>
+          <h1 className="type-display">{c.name[locale]}</h1>
         </div>
 
         <div className="relative mx-auto aspect-[1100/520] w-[min(1100px,94%)]">

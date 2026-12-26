@@ -30,6 +30,8 @@ export type KartComponent = {
   plain: L;
   /** Real photo next to the CAD render on the overview tile */
   tilePhoto: string;
+  /** Main picture of the design section, instead of the part highlighted in the CAD model */
+  designImage?: { caption: L; src?: string; srcByLang?: L; wide?: boolean };
   /** Two headline figures (technical details) */
   highlights: { value: L; label: L }[];
   specs: { label: L; value: L }[];
@@ -49,6 +51,7 @@ export const components: KartComponent[] = [
     slug: "frame",
     plain: { en: "The backbone: welded steel tubes that carry everything.", de: "Das Grundgerüst: geschweißte Stahlrohre, die alles tragen." },
     tilePhoto: "/images/frame/frame-finished.jpg",
+    designImage: { src: "/images/frame/frame-cad.png", caption: { en: "Frame without attachments (CAD)", de: "Rahmen ohne Anbauteile (CAD)" } },
     pos: 1,
     name: { en: "Frame", de: "Rahmen" },
     summary: {
@@ -61,7 +64,7 @@ export const components: KartComponent[] = [
     },
     highlights: [
       { value: same("25 mm"), label: { en: "Precision steel tube", de: "Präzisionsstahlrohr" } },
-      { value: same("120 kg"), label: { en: "Vehicle mass", de: "Fahrzeugmasse" } },
+      { value: same("32 kg"), label: { en: "Frame weight", de: "Rahmengewicht" } },
     ],
     specs: [
       {
@@ -95,42 +98,8 @@ export const components: KartComponent[] = [
     ],
     concept: {
       status: "done",
-      decisions: [
-        {
-          title: { en: "A stiff space frame", de: "Ein steifer Gitterrohrrahmen" },
-          body: {
-            en: "With suspension on all four wheels, the springs should move, not the frame. A triangulated space frame of thin tubes is stiff and light.",
-            de: "Bei Federung an allen vier Rädern sollen die Federn arbeiten, nicht der Rahmen. Ein verstrebtes Gitter aus dünnen Rohren ist steif und leicht.",
-          },
-        },
-        {
-          title: { en: "Simulated before any steel was cut", de: "Simuliert, bevor Stahl geschnitten wurde" },
-          body: {
-            en: "Torsional stiffness and load paths checked with FEM in Fusion 360. Changing a tube in CAD costs a click, after welding a day.",
-            de: "Torsionssteifigkeit und Lastpfade per FEM in Fusion 360 geprüft. Ein Rohr im CAD zu ändern kostet einen Klick, nach dem Schweißen einen Tag.",
-          },
-        },
-        {
-          title: { en: "Parts that arrive ready to weld", de: "Teile, die schweißfertig ankommen" },
-          body: {
-            en: "Every tube and sheet part is drawn in CAD and ordered laser-cut or bent to size. The hand work is left for fitting and welding.",
-            de: "Jedes Rohr und Blechteil ist im CAD gezeichnet und maßgenau gelasert oder gekantet bestellt. Die Handarbeit bleibt fürs Anpassen und Schweißen.",
-          },
-        },
-        {
-          title: { en: "Fits in an estate car", de: "Passt in einen Kombi" },
-          body: {
-            en: "Requirement for the overall size: the kart fits in the boot of an estate car.",
-            de: "Vorgabe für die Außenmaße: Das Kart passt in den Kofferraum eines Kombis.",
-          },
-        },
-      ],
-      figures: [
-        {
-          caption: { en: "Frame without attachments (CAD)", de: "Rahmen ohne Anbauteile (CAD)" },
-          src: "/images/frame/frame-cad.png",
-        },
-      ],
+      decisions: [],
+      figures: [],
     },
     build: {
       status: "done",
@@ -440,7 +409,7 @@ export const components: KartComponent[] = [
       { label: { en: "Max. lock", de: "Max. Einschlag" }, value: { en: "70° (drift setup)", de: "70° (Drift-Abstimmung)" } },
       {
         label: { en: "Column mounts", de: "Lenksäulenaufnahme" },
-        value: { en: "Rigid, bolted to the frame", de: "Starr, fest mit dem Rahmen verschraubt" },
+        value: { en: "Rigid, welded to the frame", de: "Starr, mit dem Rahmen verschweißt" },
       },
     ],
     skills: [
@@ -488,8 +457,8 @@ export const components: KartComponent[] = [
         {
           title: { en: "From printed to rigid column mounts", de: "Von gedruckten zu festen Lenksäulenaufnahmen" },
           body: {
-            en: "The first column mounts were printed from PLA+ with a breaking point. They didn't hold the steering forces, so the column is now bolted rigidly to the frame.",
-            de: "Die ersten Lenksäulenaufnahmen waren aus PLA+ gedruckt, mit Sollbruchstelle. Sie hielten den Lenkkräften nicht stand, jetzt ist die Säule fest mit dem Rahmen verschraubt.",
+            en: "The first column mounts were printed from PLA+ with a breaking point. They didn't hold the steering forces, so the column mounts are now welded rigidly to the frame.",
+            de: "Die ersten Lenksäulenaufnahmen waren aus PLA+ gedruckt, mit Sollbruchstelle. Sie hielten den Lenkkräften nicht stand, jetzt sind die Aufnahmen starr mit dem Rahmen verschweißt.",
           },
         },
         {
@@ -511,7 +480,7 @@ export const components: KartComponent[] = [
 
   {
     slug: "steering-wheel",
-    plain: { en: "Throttle and both brakes on the wheel, no pedals.", de: "Gas und beide Bremsen am Lenkrad, keine Pedale." },
+    plain: { en: "Throttle and both brakes on the wheel.", de: "Gas und beide Bremsen am Lenkrad." },
     tilePhoto: "/images/steering-wheel/final-wheel.jpg",
     pos: 5,
     name: { en: "Steering wheel and controls", de: "Lenkrad und Bedienung" },
@@ -622,7 +591,7 @@ export const components: KartComponent[] = [
 
   {
     slug: "rear-suspension",
-    plain: { en: "A sprung swingarm, driven by chain.", de: "Gefederte Schwinge, angetrieben per Kette." },
+    plain: { en: "A sprung swingarm.", de: "Gefederte Schwinge." },
     tilePhoto: "/images/rear-suspension/swingarm-finished.jpg",
     pos: 6,
     name: { en: "Rear suspension", de: "Hinterachse" },
@@ -739,7 +708,7 @@ export const components: KartComponent[] = [
   {
     slug: "drivetrain",
     plain: { en: "96-volt battery, motor controller and electric motor.", de: "96-Volt-Akku, Motorcontroller und Elektromotor." },
-    tilePhoto: "/images/drivetrain/motor-finished.jpg",
+    tilePhoto: "/images/drivetrain/motor-tile.jpg",
     pos: 7,
     name: { en: "Drivetrain electronics", de: "Antriebselektronik" },
     summary: {
@@ -868,8 +837,16 @@ export const components: KartComponent[] = [
     slug: "control-system",
     plain: { en: "My own electronics that switch the battery on safely.", de: "Eigene Elektronik, die den Akku sicher zuschaltet." },
     tilePhoto: "/images/control-system/electronics-box.jpg",
+    designImage: {
+      caption: {
+        en: "How it fits together: the safety controller on the 12 V side closes the three contactors through its relays, the emergency stop cuts their power, the current sensor reports back, and the motor controller only accepts throttle while the CAN heartbeat arrives.",
+        de: "So hängt alles zusammen: Die Sicherheitssteuerung auf der 12-V-Seite schließt über ihre Relais die drei Schütze, der Not-Aus nimmt ihnen den Strom, der Stromsensor meldet zurück, und der Motorcontroller nimmt nur Gas an, solange der CAN-Herzschlag ankommt.",
+      },
+      srcByLang: { en: "/images/diagrams/safety-en.png", de: "/images/diagrams/safety-de.png" },
+      wide: true,
+    },
     pos: 8,
-    name: { en: "Safety control", de: "Sicherheitssteuerung" },
+    name: { en: "12 V control hub", de: "12-V-Schaltzentrale" },
     summary: {
       en: "The electronics that switch 96 volts on safely, watch for faults and decide when the throttle may work.",
       de: "Die Elektronik, die 96 Volt sicher zuschaltet, Fehler überwacht und entscheidet, wann das Gas wirken darf.",
@@ -962,14 +939,6 @@ export const components: KartComponent[] = [
         },
       ],
       figures: [
-        {
-          caption: {
-            en: "How it fits together: the safety controller on the 12 V side closes the three contactors through its relays, the emergency stop cuts their power, the current sensor reports back, and the motor controller only accepts throttle while the CAN heartbeat arrives.",
-            de: "So hängt alles zusammen: Die Sicherheitssteuerung auf der 12-V-Seite schließt über ihre Relais die drei Schütze, der Not-Aus nimmt ihnen den Strom, der Stromsensor meldet zurück, und der Motorcontroller nimmt nur Gas an, solange der CAN-Herzschlag ankommt.",
-          },
-          srcByLang: { en: "/images/diagrams/safety-en.png", de: "/images/diagrams/safety-de.png" },
-          wide: true,
-        },
         { caption: { en: "Electronics box with contactors, main fuse and relay board", de: "Elektronikbox mit Schützen, Hauptsicherung und Relaisplatine" }, src: "/images/control-system/electronics-box.jpg" },
       ],
     },
