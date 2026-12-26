@@ -525,10 +525,10 @@ export const components: KartComponent[] = [
         {
           title: { en: "Only two buttons on the wheel", de: "Nur zwei Taster am Lenkrad" },
           body: {
-            en: "On the wheel: the red emergency stop, which shuts the system off, and reverse, active only while held. Drive mode, light and main switch are on the electronics box at the front and set before driving.",
-            de: "Am Lenkrad: der rote Not-Aus, der das System abschaltet, und der Rückwärtsgang, der nur gedrückt wirkt. Fahrmodus, Licht und Hauptschalter sitzen auf der Elektronikbox vorne und werden vor der Fahrt eingestellt.",
+            en: "On the wheel: the red emergency stop, which shuts the system off, and the yellow button for reverse, active only while held. Drive mode, light and main switch are on the electronics box at the front and set before driving.",
+            de: "Am Lenkrad: der rote Not-Aus, der das System abschaltet, und der gelbe Taster für den Rückwärtsgang, der nur gedrückt wirkt. Fahrmodus, Licht und Hauptschalter sitzen auf der Elektronikbox vorne und werden vor der Fahrt eingestellt.",
           },
-          figures: [{ caption: { en: "Steering wheel: brakes, buttons and thumb throttle", de: "Lenkrad: Bremsen, Taster und Daumengas" }, srcByLang: { en: "/images/steering-wheel/schematic-en.webp", de: "/images/steering-wheel/schematic-de.webp" }, aspect: "aspect-[60/41]" }],
+          figures: [{ caption: { en: "Steering wheel: brakes, buttons and thumb throttle", de: "Lenkrad: Bremsen, Taster und Daumengas" }, srcByLang: { en: "/images/steering-wheel/schematic-v2-en.webp", de: "/images/steering-wheel/schematic-v2-de.webp" }, aspect: "aspect-[60/41]" }],
         },
       ],
       figures: [],
@@ -563,7 +563,7 @@ export const components: KartComponent[] = [
         { caption: { en: "Prototype: printed steering wheel, fully assembled", de: "Prototyp: gedrucktes Lenkrad, komplett montiert" }, src: "/images/steering-wheel/printed-wheel.jpg" },
         { caption: { en: "Prototype: laser-cut steel plate, wired on the bench", de: "Prototyp: lasergeschnittene Stahlplatte, auf der Werkbank verdrahtet" }, src: "/images/steering-wheel/metal-plate-wired.jpg" },
         { caption: { en: "Prototype with its harness", de: "Prototyp mit Kabelbaum" }, src: "/images/steering-wheel/finished-wheel.jpg" },
-        { caption: { en: "The final steering wheel with buttons and paddle", de: "Das finale Lenkrad mit Tastern und Schaltwippe" }, src: "/images/steering-wheel/final-wheel.jpg" },
+        { caption: { en: "The final steering wheel with buttons and thumb throttle", de: "Das finale Lenkrad mit Tastern und Daumengas" }, src: "/images/steering-wheel/final-wheel.jpg" },
       ],
     },
     hotspot: [0.22, 0.6, 0],
