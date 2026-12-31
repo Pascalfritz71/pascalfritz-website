@@ -5,7 +5,7 @@ export const site = {
   owner: "Pascal Fritz",
   // Set to your profile URL to show it in the footer, or leave null.
   /** Public address, used for absolute links in the link preview */
-  url: "https://pascalfritz-website.vercel.app",
+  url: "https://pascalfritz.com",
   /** Code from Google Search Console (method "HTML tag"), only the value of content="…" */
   googleVerification: null as string | null,
   linkedin: "https://www.linkedin.com/in/pascal-fritz-84b270257/" as string | null,
