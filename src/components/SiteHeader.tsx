@@ -13,15 +13,16 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         <Link href={base} className="text-[1.125rem] leading-none font-[820] uppercase [font-stretch:112%]">
           {owner.name}
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-5 sm:gap-7">
+        <nav aria-label="Main" className="flex items-center gap-3 sm:gap-6">
           <ul className="hidden items-center gap-7 md:flex">
             <li><Link href={`${base}#projekte`} className="type-label transition-colors hover:!text-fg">{dict.nav.projects}</Link></li>
             <li><Link href={`${base}/contact`} className="type-label transition-colors hover:!text-fg">{dict.nav.contact}</Link></li>
           </ul>
-          <LanguageSwitch label={dict.nav.switchTo} ariaLabel={dict.nav.switchLabel} />
+          <LanguageSwitch label={dict.nav.language} />
           {owner.cv ? (
             <a href={owner.cv} target="_blank" className="rounded-md bg-fg px-3.5 py-2 text-label font-[760] tracking-[0.04em] text-night uppercase">
-              {dict.nav.cv}
+              <span className="max-sm:hidden">{dict.nav.cv}</span>
+              <span className="sm:hidden">CV</span>
             </a>
           ) : (
             <Link href={`${base}/contact`} className="rounded-md bg-fg px-3.5 py-2 text-label font-[760] tracking-[0.04em] text-night uppercase md:hidden">

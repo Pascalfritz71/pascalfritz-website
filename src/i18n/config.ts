@@ -1,6 +1,6 @@
-// Languages of the site. English is the default, German comes via the switcher.
+// Languages of the site. English is the default, German and French come via the flags in the header.
 // To add a language: add it here, in dictionaries.ts and in every `L` text.
-export const locales = ["en", "de"] as const;
+export const locales = ["en", "de", "fr"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 

@@ -26,7 +26,7 @@ const problemImages: (string | L)[] = [
   "/images/drivetrain/fardriver.jpg",
   "/images/steering/column-mounts-cad.jpg",
   "/images/control-system/current-sensor.jpg",
-  { en: "/images/drivetrain/datalog-en.jpg", de: "/images/drivetrain/datalog-de.jpg" },
+  { en: "/images/drivetrain/datalog-v2-en.jpg", de: "/images/drivetrain/datalog-v2-de.jpg", fr: "/images/drivetrain/datalog-v2-fr.jpg" },
 ];
 const problemImage = (i: number, locale: Locale) => {
   const img = problemImages[i];
@@ -113,22 +113,32 @@ export default async function KartPage() {
             suspensionLabel={k.suspensionButton}
           />
         </div>
-        <p className="mt-2 px-5 text-center text-small text-fg-soft">{k.viewerHint} {k.partsIntro}</p>
+        <p className="mt-2 px-5 text-center text-small text-fg-soft">{k.viewerHint}</p>
         <Container>
-          <ul id="baugruppen" className="mt-10 grid scroll-mt-24 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div id="baugruppen" className="mt-14 scroll-mt-24">
+            <h2 className="type-h2">{k.partsTitle}</h2>
+            <p className="mt-2 text-fg-soft">{k.partsIntro}</p>
+          </div>
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {components.map((c) => (
               <li key={c.slug}>
-                <Link href={`${base}/${c.slug}`} scroll={false} className="lift group flex h-full items-center gap-4 overflow-hidden rounded-card bg-panel p-3 pr-4">
-                  <span className="relative block aspect-square w-20 shrink-0 overflow-hidden rounded-md bg-panel-hi">
-                    <Image src={c.tilePhoto} alt="" fill sizes="80px" className="object-cover" />
+                <Link href={`${base}/${c.slug}`} scroll={false} className="lift group flex h-full flex-col overflow-hidden rounded-card border border-line-strong bg-panel transition-colors hover:border-accent focus-visible:border-accent">
+                  <span className="relative block aspect-[4/3] overflow-hidden bg-panel-hi">
+                    <Image src={c.tilePhoto} alt="" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.04] motion-reduce:transition-none" />
+                    <span aria-hidden className="absolute top-2.5 left-2.5 flex size-8 items-center justify-center rounded-full bg-accent text-small font-[800] text-white">{c.pos}</span>
                   </span>
-                  <span className="min-w-0">
-                    <span className="type-label !text-cad">{c.pos}</span>
-                    <span className="type-h3 block text-[0.9375rem]">
+                  <span className="flex flex-1 flex-col p-3 sm:p-5">
+                    <span className="type-h3 block text-[0.9375rem] hyphens-auto sm:text-[1.125rem]">
                       <span className="sr-only">{dict.parts.pos} {c.pos}: </span>
                       {c.name[locale]}
                     </span>
-                    <span className="mt-1 block text-small leading-snug text-fg-soft">{c.plain[locale]}</span>
+                    <span className="mt-1.5 block text-small leading-snug text-fg-soft max-sm:hidden">{c.plain[locale]}</span>
+                    <span className="mt-auto flex items-center justify-between gap-2 pt-4 text-small font-[680] text-cad">
+                      {k.openPart}
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-accent transition-colors group-hover:bg-accent group-hover:text-white">
+                        <Chevron dir="right" />
+                      </span>
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -161,7 +171,7 @@ export default async function KartPage() {
                   )}
                 </div>
                 {e.video && site.video ? (
-                  <figure id="video" className="scroll-mt-24">
+                  <figure>
                     <div className="overflow-hidden rounded-card">
                       <VideoClip src={site.video.src} poster={site.video.poster} label={k.videoCaption} />
                     </div>
@@ -177,6 +187,17 @@ export default async function KartPage() {
               </li>
             ))}
           </ol>
+          {site.powerVideo && (
+            <figure id="video" className="mt-20 scroll-mt-24">
+              <div className="overflow-hidden rounded-stage">
+                <VideoClip src={site.powerVideo.src} poster={site.powerVideo.poster} label={k.powerVideoCaption} />
+              </div>
+              <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <strong className="text-[1.75rem] leading-tight font-[800] [font-stretch:110%]">{k.powerVideoTitle}</strong>
+                <span className="text-fg-soft">{k.powerVideoCaption}</span>
+              </figcaption>
+            </figure>
+          )}
         </Container>
       </section>
 

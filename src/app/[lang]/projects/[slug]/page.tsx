@@ -235,7 +235,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                 <div className="lg:col-span-4">
                   <p className="type-label">{dict.video.by}</p>
                   <p className="type-h3 mt-1">{page.video.channel}</p>
-                  <p className="mt-3 text-fg-soft">{locale === "de" ? `„${page.video.title}“` : `“${page.video.title}”`}</p>
+                  <p className="mt-3 text-fg-soft">{{ en: `“${page.video.title}”`, de: `„${page.video.title}“`, fr: `« ${page.video.title} »` }[locale]}</p>
                   <p className="mt-2 text-small text-fg-soft">
                     {page.video.date[locale]}, {page.video.length} min
                   </p>

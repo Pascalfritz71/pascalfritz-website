@@ -3,11 +3,12 @@ import type React from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { KartComponent } from "@/content/components";
+import { Drawing } from "./Drawing";
 import { Figure } from "./Figure";
 import { GlossaryText } from "./GlossaryText";
 
 const formatDate = (iso: string, locale: Locale) =>
-  new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", {
+  new Intl.DateTimeFormat({ en: "en-GB", de: "de-DE", fr: "fr-FR" }[locale], {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -121,7 +122,9 @@ export function DesignSection({ c, locale, dict, numbered = true, children }: { 
                 </div>
                 {d.figures && (
                   <div className={`grid gap-4 ${d.figures.length > 1 ? "sm:grid-cols-2" : d.figures[0].aspect === "aspect-[5/6]" ? "max-w-sm" : ""}`}>
-                    {d.figures.map((f) => (
+                    {d.figures.map((f) => f.drawing ? (
+                      <Drawing key={f.caption.en} name={f.drawing} locale={locale} alt={f.caption[locale]} />
+                    ) : (
                       <Figure
                         key={f.caption.en}
                         src={f.srcByLang?.[locale] ?? f.src}

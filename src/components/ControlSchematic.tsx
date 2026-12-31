@@ -1,10 +1,8 @@
 // Wiring diagram of the 12 V control hub, with simple drawings of the real parts.
-import type { Locale } from "@/i18n/config";
+import type { L as Text, Locale } from "@/i18n/config";
 import { hub } from "@/content/controlHub";
+import { Battery, Contactor, Fuse, HV, INK, Motor, SOFT, Vesc } from "./schematic";
 
-const INK = "#26272b";
-const SOFT = "#6b6e75";
-const HV = "#ff5a1f";
 const PAPER = "#ffffff";
 
 /** Numbered marker next to a part */
@@ -19,20 +17,8 @@ function Num({ x, y, n }: { x: number; y: number; n: number }) {
   );
 }
 
-/** Contactor drawn from the side: cylinder body with two terminal bolts */
-function Contactor({ x, y }: { x: number; y: number }) {
-  return (
-    <g>
-      <rect x={x} y={y + 14} width={100} height={46} rx={23} fill="#dfe1e5" stroke={INK} strokeWidth={2.5} />
-      <ellipse cx={x + 77} cy={y + 37} rx={10} ry={21} fill="#eceef1" stroke={INK} strokeWidth={2} />
-      <rect x={x + 18} y={y + 2} width={16} height={14} rx={2} fill="#c8cacf" stroke={INK} strokeWidth={2} />
-      <rect x={x + 56} y={y + 2} width={16} height={14} rx={2} fill="#c8cacf" stroke={INK} strokeWidth={2} />
-    </g>
-  );
-}
-
 export function ControlSchematic({ locale }: { locale: Locale }) {
-  const t = (l: { en: string; de: string }) => l[locale];
+  const t = (l: Text) => l[locale];
   const L = hub.labels;
   const name = (n: number) => t(hub.parts[n - 1].name);
   return (
@@ -117,11 +103,7 @@ export function ControlSchematic({ locale }: { locale: Locale }) {
 
       {/* ---------- parts, 96 V side ---------- */}
       {/* 5 battery */}
-      <rect x={470} y={262} width={150} height={200} rx={12} fill="#2b2d33" stroke={INK} strokeWidth={2.5} />
-      <rect x={494} y={250} width={22} height={14} rx={3} fill="#c8cacf" stroke={INK} strokeWidth={2} />
-      <rect x={574} y={460} width={22} height={14} rx={3} fill="#c8cacf" stroke={INK} strokeWidth={2} />
-      <text x={545} y={350} textAnchor="middle" fontSize={30} fontWeight={800} fill="#fff">96 V</text>
-      <text x={545} y={376} textAnchor="middle" fontSize={14} fontWeight={600} fill="#b9bcc3">90 Ah · BMS</text>
+      <Battery x={470} y={262} plus={[35, 0]} minus={[115, 200]} />
       <text x={486} y={244} fontSize={18} fontWeight={800} fill={HV}>+</text>
       <text x={604} y={490} fontSize={20} fontWeight={800} fill={INK}>−</text>
       <text x={470} y={520} fontSize={18} fontWeight={750} fill={INK}>{name(5)}</text>
@@ -137,26 +119,15 @@ export function ControlSchematic({ locale }: { locale: Locale }) {
       <text x={700} y={292} fontSize={17} fontWeight={750} fill={INK}>{name(7)}</text>
       <Num x={806} y={220} n={7} />
       {/* 8 fuse */}
-      <rect x={860} y={118} width={100} height={44} rx={6} fill={PAPER} stroke={INK} strokeWidth={2.5} />
-      <path d="M872 140 H895 Q910 128 925 140 H948" fill="none" stroke={INK} strokeWidth={3} />
+      <Fuse x={860} y={118} />
       <text x={860} y={186} fontSize={17} fontWeight={750} fill={INK}>500 A</text>
       <Num x={966} y={114} n={8} />
       {/* 9 motor controller */}
-      <rect x={1010} y={104} width={152} height={148} rx={12} fill="#2b2d33" stroke={INK} strokeWidth={2.5} />
-      {Array.from({ length: 6 }, (_, i) => (
-        <rect key={i} x={1026 + i * 22} y={118} width={10} height={60} rx={3} fill="#3c3f46" />
-      ))}
-      <text x={1086} y={206} textAnchor="middle" fontSize={20} fontWeight={800} fill="#fff">VESC</text>
-      <text x={1086} y={228} textAnchor="middle" fontSize={13} fontWeight={600} fill="#b9bcc3">Maxim+ 120</text>
+      <Vesc x={1010} y={104} />
       <Num x={1162} y={104} n={9} />
       {/* 10 motor */}
-      <circle cx={1085} cy={392} r={70} fill="#3a3d44" stroke={INK} strokeWidth={2.5} />
-      {Array.from({ length: 12 }, (_, i) => {
-        const a = (i / 12) * Math.PI * 2;
-        return <line key={i} x1={1085 + Math.cos(a) * 34} y1={392 + Math.sin(a) * 34} x2={1085 + Math.cos(a) * 62} y2={392 + Math.sin(a) * 62} stroke="#565a62" strokeWidth={5} strokeLinecap="round" />;
-      })}
-      <circle cx={1085} cy={392} r={16} fill="#9a9da5" stroke={INK} strokeWidth={2} />
-      <text x={1085} y={492} textAnchor="middle" fontSize={18} fontWeight={750} fill={INK}>{name(10)}</text>
+      <Motor x={1085} y={392} />
+      <text x={1085} y={504} textAnchor="middle" fontSize={18} fontWeight={750} fill={INK}>{name(10)}</text>
       <Num x={1150} y={334} n={10} />
       {/* 11 HV- */}
       <Contactor x={820} y={553} />
