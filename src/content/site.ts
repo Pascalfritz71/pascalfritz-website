@@ -14,9 +14,9 @@ export const site = {
   /**
    * 3D model for the viewer on the home page.
    * null  -> simplified preview model built from simple shapes
-   * "/models/ekart.glb" -> your Fusion 360 assembly, converted to GLB
+   * "/models/ekart-v2.glb" -> the Fusion 360 STEP export, converted with scripts/step-to-glb.py
    */
-  modelUrl: "/models/ekart.glb" as string | null,
+  modelUrl: "/models/ekart-v2.glb" as string | null,
   /** Rotation of the model in radians [x, y, z], in case the export lies on its side. */
   modelRotation: [-Math.PI / 2, 0, Math.PI] as [number, number, number],
 

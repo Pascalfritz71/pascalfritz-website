@@ -1,6 +1,6 @@
 // Suspension demo for the 3D viewer: front double wishbones and the rear swingarm move through their travel.
 //
-// Everything is worked out once from the model's own geometry (Fusion 360 export, Z up, X to the rear,
+// Everything is worked out once from the model's own geometry (STEP from Fusion 360, Z up, X to the rear,
 // Y across the kart), so it follows the CAD instead of hard-coded numbers:
 // - rear: the swingarm turns up to REAR_ANGLE about the centre of its printed pivot bushings,
 //   which sit on the motor sprocket axis
@@ -90,6 +90,40 @@ function angleForLift(origin: Vector3, axis: Vector3, joint: Vector3, lift: numb
   return Math.abs(a1) < Math.abs(a2) ? a1 : a2;
 }
 
+/** Hangs a shock between its two eyes: returns a function that moves the lower eye to a new place */
+function stretchShock(model: Object3D, shock: Object3D): { bottom: Vector3; aim: (to: Vector3) => void } | null {
+  const shockTop = find(shock, "top");
+  const shockBottom = find(shock, "bottom");
+  if (!shockTop || !shockBottom) return null;
+
+  // Top eye on the frame, bottom eye on the moving part (far end of the bottom part)
+  const top = centroid(points(shockTop, model));
+  const bottomPts = points(shockBottom, model);
+  const far = maxOf(bottomPts.map((p) => p.distanceTo(top)));
+  const bottom = centroid(bottomPts.filter((p) => p.distanceTo(top) > far - 0.02));
+  const axis = bottom.clone().sub(top);
+  const length = axis.length();
+  axis.normalize();
+
+  const aim = new Group();
+  aim.position.copy(top);
+  model.add(aim);
+  const stretch = new Group();
+  stretch.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), axis);
+  aim.add(stretch);
+  aim.updateMatrixWorld(true);
+  stretch.attach(shock);
+
+  return {
+    bottom,
+    aim(to: Vector3) {
+      const now = to.clone().sub(top);
+      stretch.scale.y = now.length() / length;
+      aim.quaternion.setFromUnitVectors(axis, now.normalize());
+    },
+  };
+}
+
 /** Put `node` into a new group at `at`, keeping where it is */
 function pivot(model: Object3D, at: Vector3, node: Object3D, parent: Object3D = model): Group {
   const g = new Group();
@@ -120,9 +154,7 @@ function frontCorner(model: Object3D, names: {
   const upperMount = find(upright, "uppermount");
   const lowerMount = find(upright, "lowermount");
   const steeringMount = find(upright, "steeringmount");
-  const shockTop = find(shock, "top");
-  const shockBottom = find(shock, "bottom");
-  if (!upperMount || !lowerMount || !steeringMount || !shockTop || !shockBottom) return null;
+  if (!upperMount || !lowerMount || !steeringMount) return null;
 
   // Inboard bushing axis of a wishbone: the end closest to the centre line, front and rear bushing
   const bushingAxis = (arm: Object3D) => {
@@ -141,15 +173,6 @@ function frontCorner(model: Object3D, names: {
   const lowerJoint = centre(lowerMount, model);
   const steeringJoint = centre(steeringMount, model);
 
-  // Shock eyes: top eye on the frame, bottom eye on the lower wishbone (far end of the bottom part)
-  const top = centroid(points(shockTop, model));
-  const bottomPts = points(shockBottom, model);
-  const far = maxOf(bottomPts.map((p) => p.distanceTo(top)));
-  const bottom = centroid(bottomPts.filter((p) => p.distanceTo(top) > far - 0.02));
-  const shockAxis = bottom.clone().sub(top);
-  const shockLength = shockAxis.length();
-  shockAxis.normalize();
-
   // Tie rod inner joint: the end closest to the centre line
   const rodPts = points(tieRod, model);
   const rodInner = minOf(rodPts.map((p) => Math.abs(p.y)));
@@ -159,14 +182,7 @@ function frontCorner(model: Object3D, names: {
   const lowerPivot = pivot(model, low.origin, lower);
   const uprightPivot = pivot(model, lowerJoint, upright);
   const rodPivot = pivot(model, innerJoint, tieRod);
-  const shockAim = new Group();
-  shockAim.position.copy(top);
-  model.add(shockAim);
-  const shockStretch = new Group();
-  shockStretch.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), shockAxis);
-  shockAim.add(shockStretch);
-  shockAim.updateMatrixWorld(true);
-  shockStretch.attach(shock);
+  const spring = stretchShock(model, shock);
 
   const restUpright = upperJoint.clone().sub(lowerJoint).normalize();
   const restRod = steeringJoint.clone().sub(innerJoint).normalize();
@@ -187,9 +203,7 @@ function frontCorner(model: Object3D, names: {
     const newSteering = steeringJoint.clone().sub(lowerJoint).applyQuaternion(qUpright).add(newLower);
     rodPivot.quaternion.setFromUnitVectors(restRod, newSteering.sub(innerJoint).normalize());
 
-    const newBottom = rotateAbout(bottom, low.origin, qLow).sub(top);
-    shockStretch.scale.y = newBottom.length() / shockLength;
-    shockAim.quaternion.setFromUnitVectors(shockAxis, newBottom.normalize());
+    spring?.aim(rotateAbout(spring.bottom, low.origin, qLow));
   };
 }
 
@@ -204,7 +218,7 @@ export type SuspensionRig = {
  */
 export function buildSuspensionRig(model: Object3D): SuspensionRig | null {
   model.updateMatrixWorld(true);
-  const swingarm = find(model, "swingarmv60");
+  const swingarm = find(model, "swingarm");
   const bushing = swingarm && find(swingarm, "3dprintbushing");
   const axle = swingarm && find(swingarm, "achse");
   if (!swingarm || !bushing || !axle) return null;
@@ -225,11 +239,11 @@ export function buildSuspensionRig(model: Object3D): SuspensionRig | null {
 
   const corners = [
     frontCorner(model, {
-      upper: "tubularupperjarmv2v30",
-      lower: "tubularlowerarmv2v34",
-      upright: "spindlev3v71",
-      shock: "dnmdv22ar190mmv2",
-      tieRod: "tierodsimv32",
+      upper: "tubularupperjarmv21",
+      lower: "tubularlowerarmv21",
+      upright: "spindlev31",
+      shock: "dnmdv22ar190mm1",
+      tieRod: "tierodsim1",
     }),
     frontCorner(model, {
       upper: "tubularupperjarmv2spiegeln",
@@ -241,6 +255,10 @@ export function buildSuspensionRig(model: Object3D): SuspensionRig | null {
   ].filter((c): c is Corner => c !== null);
 
   const rear = pivot(model, ringCentre, swingarm);
+  // Rear shocks: upper eye on the frame, lower eye on the swingarm
+  const rearShocks = ["dnmdv22ar190mm2", "dnmdv22ar190mmspiegeln"]
+    .map((name) => find(model, name))
+    .map((shock) => (shock ? stretchShock(model, shock) : null));
 
   return {
     set(amount: number) {
@@ -248,6 +266,7 @@ export function buildSuspensionRig(model: Object3D): SuspensionRig | null {
       rear.quaternion.setFromAxisAngle(ACROSS, angle);
       const lift = rotateAbout(axleCentre, ringCentre, rear.quaternion).z - axleCentre.z;
       for (const corner of corners) corner(lift);
+      for (const shock of rearShocks) shock?.aim(rotateAbout(shock.bottom, ringCentre, rear.quaternion));
     },
   };
 }

@@ -667,7 +667,7 @@ export const components: KartComponent[] = [
       ],
     },
     hotspot: [-0.52, 0.2, 0.32],
-    modelNodes: ["Swing Arm v60"],
+    modelNodes: ["Swing Arm"],
   },
 
   {
