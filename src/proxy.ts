@@ -12,7 +12,8 @@ export function proxy(request: NextRequest) {
   if (hasLocale) return;
 
   request.nextUrl.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(request.nextUrl);
+  // 308 = permanent: otherwise Google keeps the address without a language as the main one
+  return NextResponse.redirect(request.nextUrl, 308);
 }
 
 export const config = {
